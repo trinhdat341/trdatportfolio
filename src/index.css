@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-shell-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-shell-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-shell-mono: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --surface-canvas: #0B0C0F;
+    --surface-paper: #14161B;
+    --ink-primary: #F5F4EF;
+    --ink-muted: #A1A6B0;
+    --line-hairline: rgba(255, 255, 255, 0.12);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-shell-body);
+    color: var(--ink-primary);
+    background-color: var(--surface-canvas);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Fine tactile grain overlay over the dark gallery brand aura */
+.atelier-paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='paper-grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23paper-grain)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* Subtle symmetric editorial column rails on wide desktop viewports */
+.atelier-frame-guides {
+  background-image: none;
+}
+
+@media (min-width: 1320px) {
+  .atelier-frame-guides {
+    background-image:
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06)),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06));
+    background-size: 1px 100%, 1px 100%;
+    background-position: calc(50% - 640px) top, calc(50% + 640px) top;
+    background-repeat: no-repeat;
+  }
+}
+
+.font-shell-display {
+  font-family: var(--font-shell-display);
+}
+
+.font-shell-body {
+  font-family: var(--font-shell-body);
+}
+
+.font-shell-mono {
+  font-family: var(--font-shell-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1, 'zero' 0;
+}
+
+/* Marquee divider animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 36s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Editorial Curtain Wipe & Page Settle Transitions */
+@keyframes curtain-wipe-in {
+  0% {
+    transform: translate3d(0, 100%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+@keyframes curtain-wipe-out {
+  0% {
+    transform: translate3d(0, 0%, 0);
+  }
+  100% {
+    transform: translate3d(0, -100%, 0);
+  }
+}
+
+@keyframes page-curtain-reveal {
+  0% {
+    opacity: 0.92;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.curtain-entering {
+  animation: curtain-wipe-in 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform;
+}
+
+.curtain-holding {
+  transform: translate3d(0, 0%, 0);
+}
+
+.curtain-exiting {
+  animation: curtain-wipe-out 380ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  will-change: transform;
+}
+
+.animate-page-enter {
+  animation: page-curtain-reveal 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-page-enter,
+  .curtain-entering,
+  .curtain-exiting {
+    animation: none;
+  }
+}

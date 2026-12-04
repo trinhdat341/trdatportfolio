@@ -50,13 +50,15 @@ const CREATIVE_JOURNEY = [
   },
 ];
 
+type AdobeSkillCode = 'Ps' | 'Ai' | 'Id' | 'Pr';
+
 function AdobeBadge({
   code,
   bgColor,
   accentColor,
   label,
 }: {
-  code: 'Ps' | 'Ai' | 'Id';
+  code: AdobeSkillCode;
   bgColor: string;
   accentColor: string;
   label: string;
@@ -85,8 +87,35 @@ function AdobeBadge({
   );
 }
 
-const SOFTWARE_SKILLS: Array<{
-  code: 'Ps' | 'Ai' | 'Id';
+function FigmaBadge() {
+  return (
+    <svg
+      viewBox="0 0 48 48"
+      className="h-10 w-10 shrink-0"
+      role="img"
+      aria-label="Logo Figma"
+    >
+      <rect
+        x="1.5"
+        y="1.5"
+        width="45"
+        height="45"
+        rx="9"
+        fill="#1E1E24"
+        stroke="rgba(255, 255, 255, 0.18)"
+        strokeWidth="1.6"
+      />
+      <path d="M19 9h5v10h-5a5 5 0 0 1 0-10z" fill="#F24E1E" />
+      <path d="M24 9h5a5 5 0 0 1 0 10h-5V9z" fill="#FF7262" />
+      <path d="M19 19h5v10h-5a5 5 0 0 1 0-10z" fill="#A259FF" />
+      <circle cx="29" cy="24" r="5" fill="#1ABCFE" />
+      <path d="M19 29h5v5a5 5 0 1 1-5-5z" fill="#0ACF83" />
+    </svg>
+  );
+}
+
+const PROFICIENT_ADOBE_SKILLS: Array<{
+  code: AdobeSkillCode;
   name: string;
   bgColor: string;
   accentColor: string;
@@ -108,6 +137,29 @@ const SOFTWARE_SKILLS: Array<{
     name: 'Adobe InDesign',
     bgColor: '#49021F',
     accentColor: '#FF3366',
+  },
+];
+
+const BASIC_SKILLS: Array<
+  | { kind: 'figma'; name: string }
+  | {
+      kind: 'adobe';
+      code: AdobeSkillCode;
+      name: string;
+      bgColor: string;
+      accentColor: string;
+    }
+> = [
+  {
+    kind: 'figma',
+    name: 'Figma',
+  },
+  {
+    kind: 'adobe',
+    code: 'Pr',
+    name: 'Adobe Premiere',
+    bgColor: '#00005B',
+    accentColor: '#9999FF',
   },
 ];
 
@@ -255,28 +307,65 @@ export function AboutView({ onExploreWorks, onOpenContact }: AboutViewProps) {
             <h2 className="font-shell-display text-2xl font-bold text-[#F5F4EF]">
               Kĩ năng chuyên môn
             </h2>
-            <div className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-              {SOFTWARE_SKILLS.map((skill) => (
-                <div
-                  key={skill.code}
-                  className="flex items-center gap-3.5 rounded-xl border border-white/12 bg-[#14161B]/90 px-4 py-3.5"
-                >
-                  <AdobeBadge
-                    code={skill.code}
-                    bgColor={skill.bgColor}
-                    accentColor={skill.accentColor}
-                    label={skill.name}
-                  />
-                  <span className="text-sm font-semibold text-[#F5F4EF]">
-                    {skill.name}
-                  </span>
-                </div>
-              ))}
+            <div className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2">
+              {/* Proficient Skills */}
+              <div>
+                <h3 className="border-b border-white/10 pb-2.5 text-sm font-semibold tracking-wide text-[#F5F4EF]">
+                  Thành thạo
+                </h3>
+                <div className="mt-3.5 flex flex-col gap-3">
+                  {PROFICIENT_ADOBE_SKILLS.map((skill) => (
+                    <div
+                      key={skill.code}
+                      className="flex min-h-[68px] items-center gap-3.5 rounded-xl border border-white/12 bg-[#14161B]/90 px-4 py-3.5"
+                    >
+                      <AdobeBadge
+                        code={skill.code}
+                        bgColor={skill.bgColor}
+                        accentColor={skill.accentColor}
+                        label={skill.name}
+                      />
+                      <span className="text-sm font-semibold text-[#F5F4EF]">
+                        {skill.name}
+                      </span>
+                    </div>
+                  ))}
 
-              <div className="flex items-center rounded-xl border border-white/12 bg-[#14161B]/90 px-4 py-3.5">
-                <span className="text-sm font-semibold text-[#F5F4EF]">
-                  AI-Assisted Design
-                </span>
+                  <div className="flex min-h-[68px] items-center rounded-xl border border-white/12 bg-[#14161B]/90 px-4 py-3.5">
+                    <span className="text-sm font-semibold text-[#F5F4EF]">
+                      AI-Assisted Design
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Basic Skills */}
+              <div>
+                <h3 className="border-b border-white/10 pb-2.5 text-sm font-semibold tracking-wide text-[#A1A6B0]">
+                  Cơ bản
+                </h3>
+                <div className="mt-3.5 flex flex-col gap-3">
+                  {BASIC_SKILLS.map((skill) => (
+                    <div
+                      key={skill.name}
+                      className="flex min-h-[68px] items-center gap-3.5 rounded-xl border border-white/12 bg-[#14161B]/90 px-4 py-3.5"
+                    >
+                      {skill.kind === 'figma' ? (
+                        <FigmaBadge />
+                      ) : (
+                        <AdobeBadge
+                          code={skill.code}
+                          bgColor={skill.bgColor}
+                          accentColor={skill.accentColor}
+                          label={skill.name}
+                        />
+                      )}
+                      <span className="text-sm font-semibold text-[#F5F4EF]">
+                        {skill.name}
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

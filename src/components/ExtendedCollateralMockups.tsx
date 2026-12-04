@@ -828,10 +828,10 @@ export function ExtendedCollateralMockups({
   const vuonSuongPosterMatrix = useMemo(
     () =>
       computePosterHomographyMatrix3d(380, 580, [
-        [118, 128],
-        [488, 162],
-        [488, 728],
-        [118, 752],
+        [114, 120],
+        [494, 160],
+        [494, 730],
+        [114, 755],
       ]),
     []
   );
@@ -843,10 +843,10 @@ export function ExtendedCollateralMockups({
         imagePath={customSignagePath}
         imageAlt={`Ảnh thực tế tranh thảo mộc A2 khung đồng thau mảnh và biển hiệu đồng thau xước mờ vòm cổ điển gắn tường đá ${project.brandName}`}
       >
-        {/* Left Slim Brushed-Brass Framed A2 Botanical Herbarium Plate Poster (Exact 4-Corner Homography) */}
+        {/* Left Slim Brushed-Brass Framed A2 Contemporary Fragrance Exhibition Poster (Exact 4-Corner Homography) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-0 overflow-hidden bg-[#EFE8D8] p-[16px]"
+          className="pointer-events-none absolute left-0 top-0 overflow-hidden bg-[#13261B]"
           style={{
             width: '380px',
             height: '580px',
@@ -854,139 +854,86 @@ export function ExtendedCollateralMockups({
             transform: vuonSuongPosterMatrix,
             color: '#13261B',
             boxShadow:
-              'inset 5px 6px 14px rgba(19, 26, 18, 0.22), inset -3px -3px 10px rgba(19, 26, 18, 0.10)',
+              'inset 5px 6px 14px rgba(19, 26, 18, 0.24), inset -3px -3px 10px rgba(19, 26, 18, 0.12)',
           }}
         >
-          <div className="relative flex h-full flex-col justify-between overflow-hidden border border-[#A8823A] p-[18px]">
-            {/* Inner botanical hairline frame with corner notches */}
+          <div className="relative flex h-full w-full flex-col justify-between overflow-hidden">
+            {/* Full-bleed Contemporary Studio Monolith Artwork */}
+            <img
+              src="./src/assets/images/poster_vuon_suong_1796394090958.jpg"
+              alt=""
+              referrerPolicy="no-referrer"
+              className="absolute inset-0 h-full w-full scale-[1.02] object-cover object-center"
+            />
+            {/* Top Subtle Light Veil for Effortless Serif Legibility */}
             <div
-              className="pointer-events-none absolute inset-[6px] border"
-              style={{ borderColor: 'rgba(19, 38, 27, 0.18)' }}
+              className="pointer-events-none absolute inset-x-0 top-0 h-[46%]"
+              style={{
+                background:
+                  'linear-gradient(180deg, rgba(239, 232, 216, 0.88) 0%, rgba(239, 232, 216, 0.54) 62%, transparent 100%)',
+              }}
+            />
+            {/* Bottom Subtle Pine Glaze for Footer Contrast */}
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[26%]"
+              style={{
+                background:
+                  'linear-gradient(0deg, rgba(13, 28, 19, 0.88) 0%, rgba(13, 28, 19, 0.45) 58%, transparent 100%)',
+              }}
             />
 
-            {/* Top Apothecary Archive Header */}
-            <div className="relative z-10 flex items-start justify-between border-b pb-[10px]" style={{ borderColor: 'rgba(19, 38, 27, 0.20)' }}>
-              <div className="text-left">
-                <div className="font-shell-mono text-[8px] font-bold tracking-[0.16em] text-[#7D5C1B]">
-                  MẪU THỰC VẬT № 14 · ĐÀ LẠT
-                </div>
-                <div className="font-shell-mono mt-[2px] text-[7.5px] italic text-[#314A3B]">
-                  Pinus kesiya · 1.500m cao nguyên
-                </div>
-              </div>
-              <div className="font-shell-mono border border-[#A8823A] px-[7px] py-[3px] text-[7.5px] font-bold text-[#7D5C1B]">
-                50ML EDP
-              </div>
-            </div>
-
-            {/* Central Bespoke Botanical Etching SVG (Pine Needles, Cedar Cone, Dewdrop Rings & Flacon) */}
-            <div className="relative z-10 my-[6px] flex flex-1 items-center justify-center">
-              {/* Vertical Latin Specimen Coordinate Rail */}
+            {/* Top Airy Editorial Header */}
+            <div className="relative z-10 px-[24px] pt-[22px]">
               <div
-                className="font-shell-mono absolute left-[-4px] top-1/2 -translate-y-1/2 -rotate-90 origin-center whitespace-nowrap text-[7px] tracking-[0.22em] text-[#7D5C1B]/80"
+                className="font-shell-mono flex items-center justify-between border-b pb-[9px] text-[8.5px] font-bold tracking-[0.16em] text-[#6B4F16]"
+                style={{ borderColor: 'rgba(19, 38, 27, 0.18)' }}
               >
-                11°56&apos;25&quot;N · CHƯNG CẤT HƠI NƯỚC
+                <span>CHIẾT XUẤT THÔNG BA LÁ · 1.500M</span>
+                <span>50ML EDP</span>
               </div>
 
-              <svg viewBox="0 0 260 320" className="h-[305px] w-[245px]" aria-hidden="true">
-                {/* Delicate botanical specimen hairline rectangle & misty halo */}
-                <rect
-                  x="38"
-                  y="14"
-                  width="184"
-                  height="252"
-                  fill="rgba(217, 179, 108, 0.07)"
-                  stroke="rgba(168, 130, 58, 0.55)"
-                  strokeWidth="1"
-                  strokeDasharray="4 3"
-                />
-                <circle cx="130" cy="118" r="56" fill="none" stroke="rgba(19, 38, 27, 0.16)" strokeWidth="0.9" strokeDasharray="3 3" />
-
-                {/* Minimalist apothecary glass flacon outline behind botanical branch */}
-                <rect x="115" y="132" width="30" height="18" rx="2" fill="none" stroke="#8C671F" strokeWidth="1.4" />
-                <path
-                  d="M 106 150 L 154 150 L 166 168 L 166 254 C 166 260 161 264 155 264 L 105 264 C 99 264 94 260 94 254 L 94 168 Z"
-                  fill="rgba(245, 241, 232, 0.72)"
-                  stroke="#13261B"
-                  strokeWidth="1.6"
-                />
-                <rect x="108" y="188" width="44" height="46" fill="none" stroke="#A8823A" strokeWidth="1" />
-
-                {/* Curved Pinus kesiya pine twig & 3-needle clusters */}
-                <path
-                  d="M 68 242 C 92 204, 118 164, 168 74"
-                  fill="none"
-                  stroke="#13261B"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                />
-                {/* Needle clusters */}
-                <g stroke="#13261B" strokeWidth="1.25" strokeLinecap="round">
-                  <line x1="168" y1="74" x2="140" y2="28" />
-                  <line x1="168" y1="74" x2="176" y2="24" />
-                  <line x1="168" y1="74" x2="208" y2="42" />
-                  <line x1="145" y1="112" x2="104" y2="70" />
-                  <line x1="145" y1="112" x2="118" y2="56" />
-                  <line x1="145" y1="112" x2="196" y2="82" />
-                  <line x1="120" y1="154" x2="72" y2="122" />
-                  <line x1="120" y1="154" x2="80" y2="104" />
-                  <line x1="120" y1="154" x2="178" y2="132" />
-                </g>
-
-                {/* Engraved cedar pine cone */}
-                <g transform="translate(152,138) rotate(22)">
-                  <ellipse cx="0" cy="0" rx="13" ry="19" fill="#EFE8D8" stroke="#13261B" strokeWidth="1.5" />
-                  <path d="M -9 -8 Q 0 -2 9 -8 M -11 0 Q 0 6 11 0 M -9 8 Q 0 13 9 8" fill="none" stroke="#8C671F" strokeWidth="1.2" />
-                </g>
-
-                {/* Morning dewdrop suspended from lower needle */}
-                <path
-                  d="M 86 196 C 86 196 93 207 93 212 A 7 7 0 1 1 79 212 C 79 207 86 196 86 196 Z"
-                  fill="rgba(19, 38, 27, 0.14)"
-                  stroke="#13261B"
-                  strokeWidth="1.3"
-                />
-              </svg>
-
-              {/* Overlapping Expressive Italic Brand Title Across Lower Stem */}
-              <div className="pointer-events-none absolute inset-x-0 bottom-[8px] text-center">
+              <div className="mt-[18px]">
                 <div
-                  className="font-bold italic leading-none text-[#13261B]"
-                  style={{
-                    fontFamily: project.artisticFontFamily,
-                    fontSize: '42px',
-                    textShadow: '0 2px 10px rgba(239, 232, 216, 0.95)',
-                  }}
+                  className="font-bold italic leading-[0.88] text-[#13261B]"
+                  style={{ fontFamily: project.artisticFontFamily, fontSize: '50px', letterSpacing: '-0.02em' }}
                 >
-                  Vườn Sương
+                  Vườn
                 </div>
-                <div className="font-shell-mono mt-[4px] text-[8.5px] font-semibold tracking-[0.14em] text-[#7D5C1B]">
-                  THÔNG BA LÁ · RÊU ĐÁ · SƯƠNG SỚM
+                <div
+                  className="ml-[36px] font-bold italic leading-[0.9] text-[#13261B]"
+                  style={{ fontFamily: project.artisticFontFamily, fontSize: '50px', letterSpacing: '-0.02em' }}
+                >
+                  Sương
+                </div>
+                <div className="font-shell-mono mt-[10px] text-[8.5px] font-semibold tracking-[0.2em] text-[#7D5C1B]">
+                  PINUS KESIYA · ĐÀ LẠT
                 </div>
               </div>
             </div>
 
-            {/* Bottom Exact Brand Crest & Atelier Footer */}
-            <div
-              className="relative z-10 flex items-center justify-between border-t pt-[10px]"
-              style={{ borderColor: 'rgba(19, 38, 27, 0.22)' }}
-            >
-              <ProjectLogo
-                projectId={project.id}
-                inkColor="#13261B"
-                accentColor="#8C671F"
-                surfaceColor="#EFE8D8"
-                decorative
-                className="h-[40px] w-[40px]"
-              />
-              <div className="text-right">
-                <div className="font-shell-mono text-[8.5px] font-bold text-[#13261B]">
-                  CHƯNG CẤT THỦ CÔNG ĐÀ LẠT
-                </div>
-                <div className="font-shell-mono text-[7.5px] text-[#7D5C1B]">
-                  14 TRẦN HƯNG ĐẠO · {project.year}
+            {/* Bottom Contemporary Gallery Mark & Metadata Bar */}
+            <div className="relative z-10 flex items-end justify-between px-[24px] pb-[20px] text-[#EFE8D8]">
+              <div className="flex items-center gap-[11px]">
+                <ProjectLogo
+                  projectId={project.id}
+                  inkColor="#EFE8D8"
+                  accentColor="#D9B36C"
+                  surfaceColor="#13261B"
+                  decorative
+                  className="h-[38px] w-[38px] shrink-0"
+                />
+                <div>
+                  <div className="font-shell-mono text-[8.5px] font-bold tracking-[0.14em] text-[#D9B36C]">
+                    CHƯNG CẤT HƠI NƯỚC
+                  </div>
+                  <div className="font-shell-mono mt-[2px] text-[8px] text-[#EFE8D8]/90">
+                    14 TRẦN HƯNG ĐẠO · {project.year}
+                  </div>
                 </div>
               </div>
+              <span className="font-shell-mono text-[9px] font-bold tracking-[0.18em] text-[#D9B36C]">
+                № 14
+              </span>
             </div>
 
             {/* Ambient stone-wall lighting gradient matching right-side gallery sheen */}
@@ -1066,134 +1013,101 @@ export function ExtendedCollateralMockups({
         imagePath={customSignagePath}
         imageAlt={`Ảnh thực tế biển gỗ óc chó khắc chìm khung đồng mặt tiền và áp phích triển lãm A2 ${project.brandName}`}
       >
-        {/* Left Sunlit Brushed-Brass Framed A2 Tây Nguyên Woodcut & Thổ Cẩm Cacao Poster (Exact inner bounds 227..451, 200..535) */}
+        {/* Left Sunlit Brushed-Brass Framed A2 Contemporary Editorial Cacao Exhibition Poster (Exact inner bounds 224..453, 198..537) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute overflow-hidden bg-[#2A150F] text-[#FDF6EE]"
+          className="pointer-events-none absolute overflow-hidden bg-[#1D0F0A] text-[#FDF6EE]"
           style={{
-            left: '227px',
-            top: '200px',
-            width: '224px',
-            height: '335px',
+            left: '224px',
+            top: '198px',
+            width: '229px',
+            height: '339px',
             boxShadow:
-              'inset 4px 5px 12px rgba(18, 9, 5, 0.30), inset -2px -2px 8px rgba(18, 9, 5, 0.14)',
+              'inset 4px 5px 12px rgba(18, 9, 5, 0.36), inset -2px -2px 8px rgba(18, 9, 5, 0.16)',
           }}
         >
-          <div className="relative flex h-full w-full flex-col justify-between">
-            {/* Top Terracotta Brocade Woven Pattern Band */}
-            <div className="bg-[#C24123] px-[10px] py-[7px]">
-              <svg viewBox="0 0 204 12" className="h-[10px] w-full" aria-hidden="true">
-                {[12, 36, 60, 84, 108, 132, 156, 180, 196].map((cx, i) => (
-                  <polygon
-                    key={cx}
-                    points={`${cx},1 ${cx + 6},6 ${cx},11 ${cx - 6},6`}
-                    fill={i % 2 === 0 ? '#FDF6EE' : '#2A150F'}
-                  />
-                ))}
-              </svg>
-            </div>
+          <div className="relative flex h-full w-full flex-col justify-between overflow-hidden">
+            {/* Full-bleed Contemporary Sculptural Chocolate & Basalt Macro Photography */}
+            <img
+              src="./src/assets/images/poster_dat_do_1796394088514.jpg"
+              alt=""
+              referrerPolicy="no-referrer"
+              className="absolute inset-0 h-full w-full scale-[1.02] object-cover object-center"
+            />
+            <div
+              className="pointer-events-none absolute inset-x-0 top-0 h-[40%]"
+              style={{
+                background:
+                  'linear-gradient(180deg, rgba(20, 10, 6, 0.86) 0%, rgba(20, 10, 6, 0.35) 70%, transparent 100%)',
+              }}
+            />
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[28%]"
+              style={{
+                background:
+                  'linear-gradient(0deg, rgba(20, 10, 6, 0.94) 0%, rgba(20, 10, 6, 0.55) 60%, transparent 100%)',
+              }}
+            />
 
-            {/* Bold Carved Headline & Oversized 75% Percentage */}
-            <div className="flex items-end justify-between px-[14px] pt-[10px]">
-              <div>
-                <div className="font-shell-mono text-[7px] font-bold tracking-[0.14em] text-[#F47C5B]">
-                  BAZAN ĐẮK LẮK · 600M
-                </div>
+            {/* Top Minimal Modernist Display Header */}
+            <div className="relative z-10 px-[16px] pt-[15px]">
+              <div className="flex items-center justify-between border-b border-white/15 pb-[7px]">
+                <span className="font-shell-mono text-[7px] font-bold tracking-[0.18em] text-[#F47C5B]">
+                  ĐẮK LẮK · BAZAN
+                </span>
+                <span
+                  className="font-bold leading-none text-[#F47C5B]"
+                  style={{ fontFamily: project.artisticFontFamily, fontSize: '15px' }}
+                >
+                  75%
+                </span>
+              </div>
+
+              <div className="mt-[10px] flex items-baseline justify-between gap-[8px]">
                 <div
-                  className="mt-[2px] font-bold leading-[0.95] text-[#FDF6EE]"
-                  style={{ fontFamily: project.artisticFontFamily, fontSize: '26px' }}
+                  className="font-bold leading-[0.9] tracking-[-0.02em] text-[#FDF6EE]"
+                  style={{ fontFamily: project.artisticFontFamily, fontSize: '30px' }}
                 >
                   ĐẤT ĐỎ
                 </div>
+                <span className="h-[2px] flex-1 bg-[#C24123]" />
               </div>
-              <div
-                className="font-bold leading-none text-[#F47C5B]"
-                style={{ fontFamily: project.artisticFontFamily, fontSize: '28px' }}
-              >
-                75%
+              <div className="font-shell-mono mt-[4px] text-[6.8px] tracking-[0.16em] text-[#FDF6EE]/75">
+                CACAO ĐƠN VÙNG TÂY NGUYÊN
               </div>
             </div>
 
-            {/* Center Woodcut Cacao Pod & Scored Bar Illustration on Warm Cream (Non-diamond frame to preserve Đất Đỏ logo identity) */}
-            <div className="relative mx-[14px] my-[6px] flex flex-1 items-center justify-center border-2 border-[#C24123] bg-[#FAF0E2] px-[10px]">
-              <svg viewBox="0 0 180 140" className="h-[132px] w-[172px]" aria-hidden="true">
-                {/* Carved botanical print corner ticks */}
-                <rect x="8" y="8" width="164" height="124" fill="none" stroke="#2A150F" strokeWidth="1" strokeDasharray="3 2" />
-                {/* Woodcut split cacao pod silhouette */}
-                <path
-                  d="M 42 74 C 44 42, 82 28, 126 52 C 142 61, 144 84, 126 94 C 82 118, 44 104, 42 74 Z"
-                  fill="#2A150F"
-                />
-                {/* Inner carved pulp cavity */}
-                <path
-                  d="M 55 74 C 58 53, 86 42, 118 60 C 128 66, 128 80, 118 86 C 86 104, 58 93, 55 74 Z"
-                  fill="#FAF0E2"
-                />
-                {/* Clustered woodcut cacao beans inside pod */}
-                {[
-                  [74, 66],
-                  [89, 63],
-                  [104, 67],
-                  [74, 81],
-                  [90, 84],
-                  [105, 80],
-                ].map(([bx, by], idx) => (
-                  <ellipse
-                    key={idx}
-                    cx={bx}
-                    cy={by}
-                    rx="6"
-                    ry="4.4"
-                    fill="#C24123"
-                    stroke="#2A150F"
-                    strokeWidth="1"
-                  />
-                ))}
-                {/* Cacao branch leaf */}
-                <path
-                  d="M 34 52 C 20 36, 36 20, 54 34 C 48 44, 40 50, 34 52 Z"
-                  fill="#C24123"
-                />
-                {/* Scored artisan chocolate bar squares bottom-right */}
-                <g transform="translate(122,86)">
-                  <rect x="0" y="0" width="38" height="28" fill="#2A150F" stroke="#FAF0E2" strokeWidth="1" />
-                  <line x1="19" y1="2" x2="19" y2="26" stroke="#C24123" strokeWidth="1.2" />
-                  <line x1="2" y1="14" x2="36" y2="14" stroke="#C24123" strokeWidth="1.2" />
-                </g>
-              </svg>
-            </div>
-
-            {/* Bottom Brocade Terroir Footer with Exact Đất Đỏ Logo */}
-            <div className="px-[14px] pb-[10px]">
-              <div className="flex items-center justify-between">
+            {/* Bottom Architectural Identity Lockup */}
+            <div className="relative z-10 flex items-center justify-between px-[16px] pb-[14px]">
+              <div className="flex items-center gap-[9px]">
                 <ProjectLogo
                   projectId={project.id}
                   inkColor="#FDF6EE"
                   accentColor="#F47C5B"
-                  surfaceColor="#2A150F"
+                  surfaceColor="#1A0D09"
                   decorative
-                  className="h-[34px] w-[34px]"
+                  className="h-[30px] w-[30px] shrink-0"
                 />
-                <div className="text-right">
-                  <div className="font-shell-mono text-[8px] font-bold text-[#F47C5B]">
-                    LÊN MEN THÙNG GỖ SAO 6 NGÀY
+                <div className="leading-tight">
+                  <div className="font-shell-mono text-[7px] font-bold tracking-[0.14em] text-[#F47C5B]">
+                    BEAN TO BAR
                   </div>
-                  <div className="font-shell-mono text-[7px] text-[#E5CFC3]">
-                    SÔ-CÔ-LA ĐƠN VÙNG TÂY NGUYÊN
+                  <div className="font-shell-mono text-[6.5px] text-[#FDF6EE]/85">
+                    600M · THUẦN MỘC
                   </div>
                 </div>
               </div>
+              <span className="font-shell-mono text-[7px] font-bold text-[#FDF6EE]/75">
+                {project.year}
+              </span>
             </div>
-
-            {/* Bottom stepped terracotta rule */}
-            <div className="h-[6px] w-full bg-[#C24123]" />
 
             {/* Natural diagonal sunlight beam matching the sunlit plaster wall */}
             <div
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(132deg, rgba(0,0,0,0.08) 0%, transparent 48%, rgba(255,240,210,0.16) 72%, rgba(0,0,0,0.08) 100%)',
+                  'linear-gradient(132deg, rgba(0,0,0,0.06) 0%, transparent 48%, rgba(255,240,210,0.16) 72%, rgba(0,0,0,0.06) 100%)',
               }}
             />
           </div>
@@ -1325,116 +1239,92 @@ export function ExtendedCollateralMockups({
           </div>
         </div>
 
-        {/* Right Framed Bauhaus Acoustic Soundwave Constructivism Poster (Exact inner bounds 775..1028, 229..589) */}
+        {/* Right Framed Avant-Garde Acoustic Ceramic Exhibition Poster (Exact inner bounds 773..1032, 225..592) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute overflow-hidden bg-[#111214] text-[#F7F7F5]"
           style={{
-            left: '775px',
-            top: '229px',
-            width: '253px',
-            height: '360px',
+            left: '773px',
+            top: '225px',
+            width: '259px',
+            height: '367px',
             boxShadow:
-              'inset 4px 5px 12px rgba(0, 0, 0, 0.34), inset -2px -2px 8px rgba(0, 0, 0, 0.16)',
+              'inset 4px 5px 12px rgba(0, 0, 0, 0.36), inset -2px -2px 8px rgba(0, 0, 0, 0.16)',
           }}
         >
-          <div className="relative flex h-full w-full items-stretch">
-            {/* Left Narrow Vertical Orange Technical Ruler Strip */}
-            <div className="flex w-[34px] shrink-0 flex-col items-center justify-between bg-[#FF4D1C] py-[14px] text-[#111214]">
-              <span className="font-shell-mono text-[8px] font-extrabold">01</span>
-              <span
-                className="font-shell-mono whitespace-nowrap text-[8px] font-extrabold tracking-[0.2em]"
-                style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
-              >
-                1.240°C · 38HZ–22KHZ
-              </span>
-              <div className="flex flex-col gap-[3px]">
-                {[12, 8, 12, 6, 12].map((w, idx) => (
-                  <span key={idx} className="h-[1.5px] bg-[#111214]" style={{ width: `${w}px` }} />
-                ))}
-              </div>
-            </div>
+          <div className="relative flex h-full w-full flex-col justify-between overflow-hidden">
+            {/* Full-bleed Avant-Garde Ribbed Ceramic Sphere & Vermilion Plane Studio Art */}
+            <img
+              src="./src/assets/images/poster_khora_1796394089649.jpg"
+              alt=""
+              referrerPolicy="no-referrer"
+              className="absolute inset-0 h-full w-full scale-[1.02] object-cover object-center"
+            />
+            <div
+              className="pointer-events-none absolute inset-x-0 top-0 h-[34%]"
+              style={{
+                background:
+                  'linear-gradient(180deg, rgba(14, 15, 17, 0.88) 0%, rgba(14, 15, 17, 0.35) 68%, transparent 100%)',
+              }}
+            />
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[28%]"
+              style={{
+                background:
+                  'linear-gradient(0deg, rgba(14, 15, 17, 0.92) 0%, rgba(14, 15, 17, 0.48) 65%, transparent 100%)',
+              }}
+            />
 
-            {/* Right Asymmetric Matte Charcoal Graphic Field */}
-            <div className="relative flex flex-1 flex-col justify-between overflow-hidden p-[16px]">
-              {/* Massive Cropped Geometric Header */}
-              <div>
-                <div className="font-shell-mono text-[8px] font-bold tracking-[0.14em] text-[#FF4D1C]">
-                  ÂM HỌC ĐIÊU KHẮC GỐM
+            {/* Top Asymmetric Swiss Display Header */}
+            <div className="relative z-10 px-[18px] pt-[18px]">
+              <div className="flex items-center justify-between border-b border-white/15 pb-[7px]">
+                <div className="flex items-center gap-[6px]">
+                  <span className="inline-block h-[7px] w-[7px] bg-[#FF4D1C]" />
+                  <span className="font-shell-mono text-[7.5px] font-bold tracking-[0.18em] text-[#FF4D1C]">
+                    ÂM HỌC ĐIÊU KHẮC GỐM
+                  </span>
                 </div>
+                <span className="font-shell-mono text-[7px] text-[#F7F7F5]/70">01</span>
+              </div>
+
+              <div className="mt-[10px] flex items-end justify-between">
                 <div
-                  className="mt-[4px] font-bold leading-[0.88] text-[#F7F7F5]"
-                  style={{ fontFamily: project.artisticFontFamily, letterSpacing: '-0.04em', fontSize: '42px' }}
+                  className="font-bold leading-[0.86] text-[#F7F7F5]"
+                  style={{ fontFamily: project.artisticFontFamily, letterSpacing: '-0.04em', fontSize: '34px' }}
                 >
                   KHORA
                 </div>
+                <div className="text-right font-shell-mono text-[6.5px] leading-tight text-[#D4D7DF]">
+                  <div>1.240°C</div>
+                  <div className="text-[#FF4D1C]">38HZ–22KHZ</div>
+                </div>
               </div>
+            </div>
 
-              {/* Center Sculptural Monolithic Ceramic Speaker Wireframe & Acoustic Waves (Clearly an object illustration, preserving KHORA's authentic logo) */}
-              <div className="relative my-[6px] flex flex-1 items-center justify-center">
-                <svg viewBox="0 0 180 180" className="h-[176px] w-[176px]" aria-hidden="true">
-                  {/* Horizontal acoustic soundwave arcs radiating from speaker face */}
-                  {[16, 44, 72, 100, 128, 156].map((y, idx) => (
-                    <line
-                      key={y}
-                      x1="6"
-                      y1={y}
-                      x2="174"
-                      y2={y}
-                      stroke={idx === 2 || idx === 3 ? 'rgba(255,77,28,0.28)' : 'rgba(247,247,245,0.12)'}
-                      strokeWidth="0.9"
-                      strokeDasharray={idx % 2 === 0 ? '4 4' : undefined}
-                    />
-                  ))}
-                  {/* Sculpted chamfered monolithic ceramic speaker body (3D elevation) */}
-                  <polygon
-                    points="54,22 126,22 138,36 138,144 126,158 54,158 42,144 42,36"
-                    fill="#18191C"
-                    stroke="#F7F7F5"
-                    strokeWidth="2"
+            {/* Bottom Swiss Grid Footer + Authentic KHORA Logo */}
+            <div className="relative z-10 px-[18px] pb-[16px]">
+              <div className="flex items-center justify-between border-t border-white/15 pt-[10px]">
+                <div className="flex items-center gap-[9px]">
+                  <ProjectLogo
+                    projectId={project.id}
+                    inkColor="#F7F7F5"
+                    accentColor="#FF4D1C"
+                    surfaceColor="#111214"
+                    decorative
+                    className="h-[32px] w-[32px] shrink-0"
                   />
-                  {/* Side bevel shading */}
-                  <polygon
-                    points="126,22 138,36 138,144 126,158"
-                    fill="rgba(255, 77, 28, 0.16)"
-                  />
-                  {/* Upper silk-dome tweeter recess */}
-                  <circle cx="90" cy="54" r="14" fill="#111214" stroke="#FF4D1C" strokeWidth="1.8" />
-                  <circle cx="90" cy="54" r="4.5" fill="#FF4D1C" />
-                  {/* Lower sculpted ceramic woofer cone */}
-                  <circle cx="90" cy="112" r="28" fill="#111214" stroke="#F7F7F5" strokeWidth="1.6" />
-                  <circle cx="90" cy="112" r="18" fill="none" stroke="rgba(247,247,245,0.45)" strokeWidth="1" />
-                  <circle cx="90" cy="112" r="8" fill="#FF4D1C" />
-                </svg>
-              </div>
-
-              {/* Bottom Frequency Spectrum Bar & Exact Brand Logo */}
-              <div className="flex items-end justify-between border-t border-white/15 pt-[10px]">
-                <div>
-                  <div className="flex items-end gap-[2.5px]">
-                    {[8, 14, 10, 18, 22, 12, 16, 9].map((h, idx) => (
-                      <span
-                        key={idx}
-                        style={{
-                          width: '3px',
-                          height: `${h}px`,
-                          backgroundColor: idx === 4 ? '#FF4D1C' : 'rgba(247,247,245,0.55)',
-                        }}
-                      />
-                    ))}
-                  </div>
-                  <div className="font-shell-mono mt-[4px] text-[7.5px] font-bold text-[#D4D7DF]">
-                    LOA GỐM HI-FI · SERI 01
+                  <div>
+                    <div className="font-shell-mono text-[7.5px] font-bold tracking-[0.14em] text-[#F7F7F5]">
+                      LOA GỐM HI-FI
+                    </div>
+                    <div className="font-shell-mono mt-[2px] text-[6.8px] text-[#FF4D1C]">
+                      SERI 01 · TP.HCM
+                    </div>
                   </div>
                 </div>
-                <ProjectLogo
-                  projectId={project.id}
-                  inkColor="#F7F7F5"
-                  accentColor="#FF4D1C"
-                  surfaceColor="#111214"
-                  decorative
-                  className="h-[36px] w-[36px]"
-                />
+                <span className="font-shell-mono text-[7px] font-bold tracking-[0.14em] text-[#F7F7F5]/65">
+                  {project.year}
+                </span>
               </div>
             </div>
           </div>
@@ -1490,108 +1380,106 @@ export function ExtendedCollateralMockups({
           </div>
         </div>
 
-        {/* Right Slim Dark Frame Tea-House S-Curve Contour Wave & Hanko Seal Poster (Exact inner bounds 775..1024, 107..485) */}
+        {/* Right Slim Dark Frame Contemporary Neo-Modernist Tea Gallery Poster (Exact inner bounds 773..1026, 105..487) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute overflow-hidden bg-[#F6F4EC]"
+          className="pointer-events-none absolute overflow-hidden bg-[#F6F4EC] text-[#064E3B]"
           style={{
-            left: '775px',
-            top: '107px',
-            width: '249px',
-            height: '378px',
+            left: '773px',
+            top: '105px',
+            width: '253px',
+            height: '382px',
             boxShadow:
-              'inset 4px 5px 12px rgba(0, 0, 0, 0.22), inset -2px -2px 8px rgba(0, 0, 0, 0.08)',
+              'inset 4px 5px 12px rgba(0, 0, 0, 0.24), inset -2px -2px 8px rgba(0, 0, 0, 0.10)',
           }}
         >
-          <div className="relative h-full w-full overflow-hidden">
-            {/* Full-poster SVG split sky/mountain wave & tall cold-brew bottle silhouette */}
-            <svg viewBox="0 0 249 378" className="absolute inset-0 h-full w-full" aria-hidden="true">
-              {/* Upper Warm Rice Ivory Sky */}
-              <rect x="0" y="0" width="249" height="378" fill="#F6F4EC" />
-              {/* Lower Deep Emerald S-Curve Highland Ridge */}
-              <path
-                d="M 0 182 C 58 148, 128 228, 249 166 L 249 378 L 0 378 Z"
-                fill="#064E3B"
-              />
-              {/* Mist contour lines above & across the ridge */}
-              <path
-                d="M 0 162 C 62 128, 134 206, 249 144"
-                fill="none"
-                stroke="#064E3B"
-                strokeWidth="1.2"
-                strokeOpacity="0.45"
-              />
-              <path
-                d="M 0 206 C 68 176, 136 248, 249 192"
-                fill="none"
-                stroke="#A7F3D0"
-                strokeWidth="1.1"
-                strokeOpacity="0.4"
-              />
-              {/* Large Vermilion Sun Circle in Upper Left */}
-              <circle cx="76" cy="84" r="44" fill="#B91C1C" />
-              {/* Minimalist Tall Cold-Brew Glass Bottle Illustration Rising Over Ridge */}
-              <g>
-                <rect x="150" y="92" width="24" height="10" rx="2" fill="#064E3B" />
-                <path
-                  d="M 154 102 L 170 102 L 182 126 L 182 222 C 182 227 178 230 173 230 L 151 230 C 146 230 142 227 142 222 L 142 126 Z"
-                  fill="#F6F4EC"
-                  stroke="#064E3B"
-                  strokeWidth="2"
-                />
-                <rect x="145" y="144" width="34" height="52" fill="#B91C1C" />
-                <line x1="151" y1="154" x2="173" y2="154" stroke="#F6F4EC" strokeWidth="1.4" />
-                <line x1="151" y1="186" x2="173" y2="186" stroke="#F6F4EC" strokeWidth="1.4" />
-              </g>
-            </svg>
+          <div className="relative flex h-full w-full flex-col justify-between overflow-hidden">
+            {/* Full-bleed Kyoto/Bảo Lộc Inspired Cold-Brew Carafe & Lacquer Sphere Studio Art */}
+            <img
+              src="./src/assets/images/poster_tram_may_1796394091362.jpg"
+              alt=""
+              referrerPolicy="no-referrer"
+              className="absolute inset-0 h-full w-full scale-[1.02] object-cover object-center"
+            />
+            <div
+              className="pointer-events-none absolute inset-x-0 top-0 h-[34%]"
+              style={{
+                background:
+                  'linear-gradient(180deg, rgba(246, 244, 236, 0.88) 0%, rgba(246, 244, 236, 0.45) 68%, transparent 100%)',
+              }}
+            />
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[24%]"
+              style={{
+                background:
+                  'linear-gradient(0deg, rgba(246, 244, 236, 0.94) 0%, rgba(246, 244, 236, 0.72) 65%, transparent 100%)',
+              }}
+            />
 
-            {/* Foreground Expressive Poster Typography */}
-            <div className="relative z-10 flex h-full flex-col justify-between p-[16px]">
-              {/* Top Row: Vermilion Seal Text + Vertical Stamp */}
-              <div className="flex items-start justify-between">
-                <div className="ml-[12px] mt-[32px] text-center text-[#FAF9F5]">
-                  <div className="font-shell-mono text-[13px] font-extrabold leading-none">18H</div>
-                  <div className="font-shell-mono mt-[2px] text-[9px] font-bold">4°C</div>
-                </div>
-                <div
-                  className="font-shell-mono border border-[#064E3B] bg-[#F6F4EC]/90 px-[5px] py-[7px] text-[8px] font-bold tracking-[0.2em] text-[#064E3B]"
-                  style={{ writingMode: 'vertical-rl' }}
-                >
-                  Ô LONG BẢO LỘC · 1.100M
-                </div>
-              </div>
-
-              {/* Bottom Emerald Field: Staggered Display Typography + Exact Brand Logo */}
-              <div className="mt-auto text-[#F6F4EC]">
-                <div className="font-shell-mono text-[8.5px] font-bold tracking-[0.14em] text-[#A7F3D0]">
-                  VỤ XUÂN · Ủ LẠNH NƯỚC SUỐI
-                </div>
-                <div
-                  className="mt-[4px] font-bold leading-[1.02] text-[#F6F4EC]"
-                  style={{ fontFamily: project.artisticFontFamily, fontSize: '27px' }}
-                >
-                  Lục Trà
-                  <br />
-                  Hồng Trà
-                </div>
-                <div className="mt-[10px] flex items-center justify-between border-t border-white/20 pt-[8px]">
-                  <div className="flex items-center gap-[8px]">
-                    <ProjectLogo
-                      projectId={project.id}
-                      inkColor="#F6F4EC"
-                      accentColor="#B91C1C"
-                      surfaceColor="#064E3B"
-                      decorative
-                      className="h-[34px] w-[34px]"
-                    />
-                    <span className="font-shell-mono text-[9.5px] font-bold tracking-wider">
-                      TRẠM MÂY
-                    </span>
-                  </div>
-                  <span className="font-shell-mono text-[7.5px] text-[#FDE68A]">
-                    28 LÝ THƯỜNG KIỆT
+            {/* Top Editorial Lockup Over Calm Ivory Space */}
+            <div className="relative z-10 px-[16px] pt-[16px]">
+              <div className="flex items-center justify-between border-b border-[#064E3B]/18 pb-[7px]">
+                <div className="flex items-center gap-[5px]">
+                  <span className="inline-block h-[7px] w-[7px] rounded-full bg-[#B91C1C]" />
+                  <span className="font-shell-mono text-[7px] font-bold tracking-[0.14em] text-[#B91C1C]">
+                    VỤ XUÂN · Ủ LẠNH 18H
                   </span>
                 </div>
+                <span className="font-shell-mono text-[7px] font-bold text-[#064E3B]">
+                  4°C
+                </span>
+              </div>
+
+              <div className="mt-[10px] flex items-start justify-between">
+                <div>
+                  <div
+                    className="font-bold leading-[0.95] text-[#064E3B]"
+                    style={{ fontFamily: project.artisticFontFamily, fontSize: '26px' }}
+                  >
+                    Lục Trà
+                  </div>
+                  <div
+                    className="font-bold leading-[0.95] text-[#B91C1C]"
+                    style={{ fontFamily: project.artisticFontFamily, fontSize: '26px' }}
+                  >
+                    Hồng Trà
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Asymmetric Vertical Highland Coordinate Rail on Clean Left Plaster Band */}
+            <div
+              className="font-shell-mono relative z-10 ml-[14px] self-start whitespace-nowrap text-[7.5px] font-bold tracking-[0.2em] text-[#064E3B]/80"
+              style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
+            >
+              Ô LONG BẢO LỘC · 1.100M
+            </div>
+
+            {/* Bottom Architectural Identity Strip */}
+            <div className="relative z-10 px-[16px] pb-[14px]">
+              <div className="flex items-center justify-between border-t border-[#064E3B]/22 pt-[9px]">
+                <div className="flex items-center gap-[8px]">
+                  <ProjectLogo
+                    projectId={project.id}
+                    inkColor="#064E3B"
+                    accentColor="#B91C1C"
+                    surfaceColor="#F6F4EC"
+                    decorative
+                    className="h-[30px] w-[30px] shrink-0"
+                  />
+                  <div>
+                    <div className="font-shell-mono text-[8.5px] font-bold tracking-[0.1em] text-[#064E3B]">
+                      TRẠM MÂY
+                    </div>
+                    <div className="font-shell-mono text-[6.5px] font-semibold text-[#B91C1C]">
+                      28 LÝ THƯỜNG KIỆT
+                    </div>
+                  </div>
+                </div>
+                <span className="font-shell-mono text-[7px] font-bold text-[#064E3B]/75">
+                  {project.year}
+                </span>
               </div>
             </div>
           </div>
@@ -1664,85 +1552,86 @@ export function ExtendedCollateralMockups({
           </div>
         </div>
 
-        {/* Right Framed Brutalist CAD Blueprint & 45° Luminous Cone Poster (Exact inner bounds 791..1011, 297..604) */}
+        {/* Right Framed Brutalist Architectural Design Exhibition Poster (Exact inner bounds 787..1013, 291..604) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute overflow-hidden bg-[#181A1E] p-[12px] text-[#F4F4F6]"
+          className="pointer-events-none absolute overflow-hidden bg-[#181A1E] text-[#F4F4F6]"
           style={{
-            left: '791px',
-            top: '297px',
-            width: '220px',
-            height: '307px',
+            left: '787px',
+            top: '291px',
+            width: '226px',
+            height: '313px',
             boxShadow:
               'inset 4px 5px 12px rgba(0, 0, 0, 0.36), inset -2px -2px 8px rgba(0, 0, 0, 0.16)',
           }}
         >
-          <div className="relative flex h-full w-full flex-col justify-between overflow-hidden border border-white/15">
-            {/* Blueprint Hairline Grid + 45° Luminous Yellow Beam Cone + Isometric Lamp CAD SVG */}
-            <svg viewBox="0 0 196 283" className="absolute inset-0 h-full w-full" aria-hidden="true">
-              {/* Hairline architectural blueprint grid */}
-              {[40, 80, 120, 160].map((x) => (
-                <line key={x} x1={x} y1="0" x2={x} y2="283" stroke="rgba(244,244,246,0.08)" strokeWidth="0.8" />
-              ))}
-              {[48, 96, 144, 192, 240].map((y) => (
-                <line key={y} x1="0" y1={y} x2="196" y2={y} stroke="rgba(244,244,246,0.08)" strokeWidth="0.8" />
-              ))}
-              {/* Diagonal 45° beam cone emanating from lamp head */}
-              <polygon points="106,88 196,178 196,283 46,283" fill="#FACC15" fillOpacity="0.92" />
-              {/* Isometric cantilevered concrete lamp CAD drawing */}
-              <g stroke="#F4F4F6" strokeWidth="1.6" fill="#181A1E">
-                {/* Heavy concrete base block */}
-                <polygon points="34,202 82,190 98,202 50,214" />
-                <polygon points="34,202 50,214 50,232 34,220" />
-                <polygon points="50,214 98,202 98,220 50,232" />
-                {/* Vertical concrete column */}
-                <polygon points="54,84 68,80 68,204 54,208" />
-                {/* Cantilevered beam head */}
-                <polygon points="54,72 132,60 144,70 68,84" />
-                <polygon points="68,84 144,70 144,86 68,100" />
-              </g>
-              {/* Luminous LED emitter line */}
-              <line x1="94" y1="95" x2="138" y2="87" stroke="#FACC15" strokeWidth="3.2" />
-              {/* CAD dimension callouts */}
-              <line x1="34" y1="62" x2="144" y2="50" stroke="#FACC15" strokeWidth="0.9" strokeDasharray="2 2" />
-            </svg>
+          <div className="relative flex h-full w-full flex-col justify-between overflow-hidden">
+            {/* Full-bleed Sculptural Concrete & Steel Cantilevered Lamp Photography */}
+            <img
+              src="./src/assets/images/khoi_poster_modern_1796395003436.jpg"
+              alt=""
+              referrerPolicy="no-referrer"
+              className="absolute inset-0 h-full w-full scale-[1.28] object-cover object-[50%_46%]"
+            />
+            <div
+              className="pointer-events-none absolute inset-x-0 top-0 h-[34%]"
+              style={{
+                background:
+                  'linear-gradient(180deg, rgba(16, 17, 20, 0.94) 0%, rgba(16, 17, 20, 0.48) 68%, transparent 100%)',
+              }}
+            />
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[28%]"
+              style={{
+                background:
+                  'linear-gradient(0deg, rgba(16, 17, 20, 0.96) 0%, rgba(16, 17, 20, 0.72) 52%, transparent 100%)',
+              }}
+            />
 
-            {/* Top Technical CAD Stamp & Authentic KHỐI 09 Logo */}
-            <div className="relative z-10 flex items-start justify-between px-[10px] pt-[10px] font-shell-mono text-[7.5px] font-bold">
-              <div>
-                <span className="inline-block bg-[#181A1E] px-[4px] py-[2px] text-[#FACC15]">K09-A · 2700K</span>
-                <div className="mt-[2px] text-[6.8px] text-[#F4F4F6]/80">CRI 96+ · ĐÀ NẴNG</div>
+            {/* Top Brutalist Technical Header + Unified KHỐI 09 Lockup & Authentic Logo */}
+            <div className="relative z-10 px-[14px] pt-[13px]">
+              <div className="flex items-center justify-between border-b border-white/20 pb-[6px] font-shell-mono">
+                <span className="text-[6.8px] font-bold tracking-[0.14em] text-[#FACC15]">
+                  K09-A · 2700K
+                </span>
+                <span className="text-[6.5px] tracking-[0.1em] text-[#F4F4F6]/75">
+                  ĐÀ NẴNG · {project.year}
+                </span>
               </div>
-              <div className="bg-[#181A1E] p-[3px] border border-white/15">
+
+              <div className="mt-[11px] flex items-center justify-between gap-[8px]">
+                <div
+                  className="flex items-baseline gap-[6px] font-extrabold uppercase leading-[1.15]"
+                  style={{ fontFamily: project.artisticFontFamily, fontSize: '32px', letterSpacing: '0.02em' }}
+                >
+                  <span className="text-[#F4F4F6]">KHỐI</span>
+                  <span className="text-[#FACC15]">09</span>
+                </div>
                 <ProjectLogo
                   projectId={project.id}
                   inkColor="#F4F4F6"
                   accentColor="#FACC15"
                   surfaceColor="#181A1E"
                   decorative
-                  className="h-[28px] w-[28px]"
+                  className="h-[28px] w-[28px] shrink-0"
                 />
               </div>
             </div>
 
-            {/* Bottom Brutalist Typography & Bleeding Oversized "09" */}
-            <div className="relative z-10 mt-auto flex items-end justify-between px-[10px] pb-[8px]">
-              <div className="bg-[#181A1E] px-[7px] py-[5px]">
-                <div className="font-shell-mono text-[7px] font-bold text-[#FACC15]">
-                  ∠ 45° ĐÈN BÊ TÔNG
+            {/* Bottom Architectural Specification Footer Strip */}
+            <div className="relative z-10 px-[14px] pb-[12px]">
+              <div className="flex items-end justify-between border-t border-white/20 pt-[8px] font-shell-mono">
+                <div>
+                  <div className="text-[7px] font-bold tracking-[0.12em] text-[#F4F4F6]">
+                    ĐÈN BÊ TÔNG ĐÚC KHUÔN
+                  </div>
+                  <div className="mt-[2px] text-[6.2px] text-[#F4F4F6]/70">
+                    09 BẠCH ĐẰNG · KIẾN TRÚC ÁNH SÁNG
+                  </div>
                 </div>
-                <div
-                  className="font-bold uppercase leading-[0.9] text-[#F4F4F6]"
-                  style={{ fontFamily: project.artisticFontFamily, fontSize: '26px' }}
-                >
-                  KHỐI
+                <div className="bg-[#FACC15] px-[6px] py-[3px] text-[6.8px] font-extrabold text-[#141518]">
+                  CRI 96+
                 </div>
-              </div>
-              <div
-                className="font-bold leading-[0.78] text-[#141518]"
-                style={{ fontFamily: project.artisticFontFamily, fontSize: '58px' }}
-              >
-                09
               </div>
             </div>
           </div>
@@ -1858,116 +1747,92 @@ export function ExtendedCollateralMockups({
           </div>
         </div>
 
-        {/* Right Brushed-Cobalt Framed Swiss Kinetic Beat-Grid & Vinyl Op-Art Concert Poster (Exact inner bounds 688..953, 236..621) */}
+        {/* Right Brushed-Cobalt Framed Contemporary Kinetic Sound Exhibition Poster (Exact inner bounds 686..956, 233..623) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute overflow-hidden bg-[#0E2459] p-[12px] text-[#F8FAFC]"
+          className="pointer-events-none absolute overflow-hidden bg-[#0E2459] text-[#F8FAFC]"
           style={{
-            left: '688px',
-            top: '236px',
-            width: '265px',
-            height: '385px',
+            left: '686px',
+            top: '233px',
+            width: '270px',
+            height: '390px',
             boxShadow:
               'inset 4px 5px 14px rgba(4, 10, 28, 0.38), inset -2px -2px 8px rgba(4, 10, 28, 0.16)',
           }}
         >
-          <div className="relative flex h-full w-full flex-col justify-between overflow-hidden border border-[#F8FAFC]/30">
-            {/* Strict 4x6 Swiss Rhythm Grid Underlay */}
-            <div className="pointer-events-none absolute inset-0 grid grid-cols-4 grid-rows-6">
-              {Array.from({ length: 24 }).map((_, idx) => {
-                const isCoral = idx === 3 || idx === 8 || idx === 21;
-                const isIvory = idx === 2 || idx === 16;
-                return (
-                  <div
-                    key={idx}
-                    className="border-b border-r border-[#F8FAFC]/18"
-                    style={{
-                      backgroundColor: isCoral
-                        ? 'rgba(255, 107, 125, 0.92)'
-                        : isIvory
-                          ? 'rgba(248, 250, 252, 0.92)'
-                          : 'transparent',
-                    }}
-                  />
-                );
-              })}
-            </div>
+          <div className="relative flex h-full w-full flex-col justify-between overflow-hidden">
+            {/* Full-bleed Kinetic Translucent Cobalt & Coral Disc Arcs Studio Photography */}
+            <img
+              src="./src/assets/images/poster_vong_am_1796394091222.jpg"
+              alt=""
+              referrerPolicy="no-referrer"
+              className="absolute inset-0 h-full w-full scale-[1.02] object-cover object-center"
+            />
+            <div
+              className="pointer-events-none absolute inset-x-0 top-0 h-[36%]"
+              style={{
+                background:
+                  'linear-gradient(180deg, rgba(9, 21, 54, 0.90) 0%, rgba(9, 21, 54, 0.38) 68%, transparent 100%)',
+              }}
+            />
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[28%]"
+              style={{
+                background:
+                  'linear-gradient(0deg, rgba(9, 21, 54, 0.94) 0%, rgba(9, 21, 54, 0.50) 64%, transparent 100%)',
+              }}
+            />
 
-            {/* Geometric Analog Turntable Platter, Tonearm & Soundwave Illustration (Distinct from Vọng Âm logo) */}
-            <svg
-              viewBox="0 0 241 260"
-              className="pointer-events-none absolute bottom-[36px] right-[-10px] h-[210px] w-[210px]"
-              aria-hidden="true"
-            >
-              {/* Turntable brushed aluminum plinth */}
-              <rect
-                x="18"
-                y="34"
-                width="196"
-                height="182"
-                rx="6"
-                fill="#09183E"
-                stroke="#F8FAFC"
-                strokeWidth="1.5"
-              />
-              {/* Vinyl Platter (cropped slightly to read as turntable hardware) */}
-              <circle cx="96" cy="130" r="64" fill="#0E2459" stroke="#F8FAFC" strokeWidth="1.4" />
-              <circle cx="96" cy="130" r="46" fill="none" stroke="rgba(248,250,252,0.35)" strokeWidth="1" />
-              <circle cx="96" cy="130" r="18" fill="#FF6B7D" />
-              <circle cx="96" cy="130" r="4" fill="#0E2459" />
-              {/* Pivot & S-shaped Tonearm + Cartridge */}
-              <circle cx="186" cy="68" r="11" fill="#F8FAFC" />
-              <circle cx="186" cy="68" r="4" fill="#0E2459" />
-              <polyline
-                points="186,68 182,126 144,162"
-                fill="none"
-                stroke="#F8FAFC"
-                strokeWidth="3.2"
-                strokeLinejoin="round"
-              />
-              <rect x="134" y="156" width="12" height="16" transform="rotate(42 140 164)" fill="#FF6B7D" />
-              {/* Analog pitch fader slider */}
-              <line x1="186" y1="110" x2="186" y2="194" stroke="rgba(248,250,252,0.45)" strokeWidth="2" />
-              <rect x="180" y="148" width="12" height="8" fill="#FF6B7D" />
-            </svg>
-
-            {/* Staggered Swiss Typographic Layer + Authentic Brand Logo */}
-            <div className="relative z-10 flex h-full flex-col justify-between p-[12px]">
-              <div className="flex items-start justify-between">
-                <div>
-                  <div className="font-shell-mono text-[8px] font-bold tracking-[0.14em] text-[#FF6B7D]">
-                    33⅓ RPM · VA-014
-                  </div>
-                  <div
-                    className="mt-[4px] font-bold leading-[0.9] text-[#F8FAFC]"
-                    style={{ fontFamily: project.artisticFontFamily, fontSize: '34px' }}
-                  >
-                    VỌNG
-                  </div>
-                  <div
-                    className="ml-[32px] font-bold leading-[0.9] text-[#FF6B7D]"
-                    style={{ fontFamily: project.artisticFontFamily, fontSize: '34px' }}
-                  >
-                    ÂM
-                  </div>
-                </div>
-                <ProjectLogo
-                  projectId={project.id}
-                  inkColor="#F8FAFC"
-                  accentColor="#FF6B7D"
-                  surfaceColor="#0E2459"
-                  decorative
-                  className="h-[38px] w-[38px] shrink-0"
-                />
+            {/* Top Contemporary Editorial Sound Header */}
+            <div className="relative z-10 px-[18px] pt-[18px]">
+              <div className="flex items-center justify-between border-b border-white/20 pb-[7px]">
+                <span className="font-shell-mono text-[7.5px] font-bold tracking-[0.18em] text-[#FF6B7D]">
+                  33⅓ RPM · VA-014
+                </span>
+                <span className="font-shell-mono text-[7px] text-[#F8FAFC]/80">
+                  HÀ NỘI
+                </span>
               </div>
 
-              <div className="mt-auto">
-                <div className="font-shell-mono mb-[6px] inline-block bg-[#0E2459]/90 px-[6px] py-[3px] text-[7.5px] font-bold tracking-wider text-[#F8FAFC]">
-                  500 BẢN 180G VINYL · THU TRỰC TIẾP
+              <div className="mt-[10px]">
+                <div
+                  className="font-bold leading-[0.88] text-[#F8FAFC]"
+                  style={{ fontFamily: project.artisticFontFamily, fontSize: '34px' }}
+                >
+                  VỌNG
                 </div>
-                <div className="flex items-center justify-between bg-[#FF6B7D] px-[10px] py-[7px] font-shell-mono text-[8.5px] font-extrabold text-[#0E2459]">
-                  <span>NHÀ MÁY CŨ HÀ NỘI</span>
-                  <span>18.04 · 20:00</span>
+                <div
+                  className="ml-[36px] font-bold leading-[0.9] text-[#FF6B7D]"
+                  style={{ fontFamily: project.artisticFontFamily, fontSize: '34px' }}
+                >
+                  ÂM
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Exhibition Schedule Strip & Authentic Vọng Âm Logo */}
+            <div className="relative z-10 px-[18px] pb-[16px]">
+              <div className="flex items-center justify-between border-t border-white/20 pt-[10px]">
+                <div className="flex items-center gap-[9px]">
+                  <ProjectLogo
+                    projectId={project.id}
+                    inkColor="#F8FAFC"
+                    accentColor="#FF6B7D"
+                    surfaceColor="#0E2459"
+                    decorative
+                    className="h-[34px] w-[34px] shrink-0"
+                  />
+                  <div>
+                    <div className="font-shell-mono text-[7.5px] font-bold tracking-[0.12em] text-[#F8FAFC]">
+                      500 BẢN 180G VINYL
+                    </div>
+                    <div className="font-shell-mono mt-[2px] text-[6.8px] text-[#FF6B7D]">
+                      NHÀ MÁY CŨ · THU TRỰC TIẾP
+                    </div>
+                  </div>
+                </div>
+                <div className="bg-[#FF6B7D] px-[7px] py-[4px] font-shell-mono text-[7.5px] font-extrabold text-[#0E2459]">
+                  18.04
                 </div>
               </div>
             </div>

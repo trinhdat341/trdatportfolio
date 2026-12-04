@@ -723,61 +723,37 @@ function renderBannerArtwork(project: CaseStudy, imagePath: string) {
                   </div>
                 </div>
 
-                {/* Right Heritage Woodcut Cacao Pod & Scored Bar Artwork (Rectangular print plate to keep Đất Đỏ diamond logo distinct) */}
+                {/* Right Editorial Đắk Lắk Harvest Cacao & Dark Chocolate Still-Life Panel */}
                 <div className="col-span-7">
-                  <div className="relative flex h-[224px] w-full items-center justify-between overflow-hidden border-2 border-[#C24123] bg-[#2A150F] px-[22px] text-[#FDF6EE] shadow-sm">
-                    <svg viewBox="0 0 230 180" className="h-[188px] w-[236px]" aria-hidden="true">
-                      <rect x="12" y="14" width="206" height="152" fill="none" stroke="#C24123" strokeWidth="1.4" strokeDasharray="4 3" />
-                      {/* Woodcut split cacao pod */}
-                      <path
-                        d="M 46 90 C 48 52, 94 34, 146 64 C 164 74, 166 106, 146 116 C 94 146, 48 128, 46 90 Z"
-                        fill="#FAF4EB"
-                      />
-                      <path
-                        d="M 60 90 C 63 64, 96 52, 136 73 C 147 80, 147 100, 136 107 C 96 128, 63 116, 60 90 Z"
-                        fill="#C24123"
-                      />
-                      {[
-                        [84, 81],
-                        [102, 78],
-                        [120, 82],
-                        [84, 99],
-                        [103, 102],
-                        [121, 98],
-                      ].map(([bx, by], idx) => (
-                        <ellipse
-                          key={idx}
-                          cx={bx}
-                          cy={by}
-                          rx="7"
-                          ry="5"
-                          fill="#2A150F"
-                          stroke="#FAF4EB"
-                          strokeWidth="1"
-                        />
-                      ))}
-                      {/* Scored artisan chocolate bar */}
-                      <g transform="translate(154,104)">
-                        <rect x="0" y="0" width="52" height="38" fill="#FAF4EB" stroke="#C24123" strokeWidth="1.6" />
-                        <line x1="26" y1="2" x2="26" y2="36" stroke="#2A150F" strokeWidth="1.4" />
-                        <line x1="2" y1="19" x2="50" y2="19" stroke="#2A150F" strokeWidth="1.4" />
-                      </g>
-                    </svg>
-
-                    <div className="flex flex-col items-end text-right">
-                      <div
+                  <div className="relative h-[224px] w-full overflow-hidden border-2 border-[#C24123] bg-[#2A150F] shadow-sm">
+                    <img
+                      src="./src/assets/images/dat_do_banner_cacao_harvest_1796393899379.jpg"
+                      alt=""
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover object-center"
+                    />
+                    <div
+                      className="pointer-events-none absolute inset-0"
+                      style={{
+                        background:
+                          'linear-gradient(to top, rgba(34,16,11,0.88) 0%, rgba(34,16,11,0.22) 48%, transparent 100%)',
+                      }}
+                    />
+                    <div className="absolute inset-x-[16px] bottom-[12px] flex items-end justify-between text-[#FAF4EB]">
+                      <div>
+                        <div className="font-shell-mono text-[9.5px] font-bold tracking-wider text-[#F47C5B]">
+                          THU HOẠCH ĐƠN VÙNG ĐẮK LẮK
+                        </div>
+                        <div className="text-[12px] font-semibold text-[#FDF6EE]">
+                          Hạt cacao lên men 6 ngày &amp; Sô-cô-la đen thủ công
+                        </div>
+                      </div>
+                      <span
                         className="font-bold leading-none text-[#F47C5B]"
-                        style={{ fontFamily: project.artisticFontFamily, fontSize: '46px' }}
+                        style={{ fontFamily: project.artisticFontFamily, fontSize: '30px' }}
                       >
                         75%
-                      </div>
-                      <div className="font-shell-mono mt-[6px] text-[10px] font-bold tracking-wider text-[#FAF4EB]">
-                        CA CAO ĐƠN VÙNG
-                      </div>
-                      <div className="font-shell-mono mt-[3px] text-[9px] text-[#D6BFB4]">
-                        THUNG LŨNG ĐẮK LẮK
-                      </div>
-                      <div className="mt-[12px] h-[3px] w-[72px] bg-[#C24123]" />
+                      </span>
                     </div>
                   </div>
                 </div>

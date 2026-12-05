@@ -7,6 +7,7 @@ export const CREST_RGB_BY_PROJECT: Record<string, [number, number, number]> = {
   'khoi-09': [253, 224, 102],
   'dat-do': [252, 165, 141],
   'vong-am': [147, 197, 253],
+  skycamping: [125, 211, 252],
 };
 
 interface KineticHeadlineProps {

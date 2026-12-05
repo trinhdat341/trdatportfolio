@@ -51,6 +51,13 @@ const AURA_THEMES: Record<string, AuraTheme> = {
     secondary: 'rgba(255, 107, 125, 0.22)',
     stroke: 'rgba(96, 165, 250, 0.22)',
   },
+  skycamping: {
+    id: 'skycamping',
+    wash: 'rgba(14, 165, 233, 0.038)',
+    primary: 'rgba(56, 189, 248, 0.24)',
+    secondary: 'rgba(16, 185, 129, 0.19)',
+    stroke: 'rgba(56, 189, 248, 0.22)',
+  },
 };
 
 const ABOUT_AURA: AuraTheme = {

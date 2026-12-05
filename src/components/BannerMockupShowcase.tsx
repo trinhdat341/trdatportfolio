@@ -109,6 +109,61 @@ function BannerPhotoStage({
   );
 }
 
+type Point2D = [number, number];
+
+function computeBannerHomographyMatrix3d(
+  width: number,
+  height: number,
+  dst: [Point2D, Point2D, Point2D, Point2D]
+): string {
+  const src: [Point2D, Point2D, Point2D, Point2D] = [
+    [0, 0],
+    [width, 0],
+    [width, height],
+    [0, height],
+  ];
+  const A: number[][] = [];
+  const b: number[] = [];
+  for (let i = 0; i < 4; i += 1) {
+    const [sx, sy] = src[i];
+    const [dx, dy] = dst[i];
+    A.push([sx, sy, 1, 0, 0, 0, -dx * sx, -dx * sy]);
+    b.push(dx);
+    A.push([0, 0, 0, sx, sy, 1, -dy * sx, -dy * sy]);
+    b.push(dy);
+  }
+  const n = 8;
+  for (let i = 0; i < n; i += 1) {
+    let pivot = i;
+    for (let r = i + 1; r < n; r += 1) {
+      if (Math.abs(A[r][i]) > Math.abs(A[pivot][i])) pivot = r;
+    }
+    [A[i], A[pivot]] = [A[pivot], A[i]];
+    [b[i], b[pivot]] = [b[pivot], b[i]];
+    const div = A[i][i] || 1e-12;
+    for (let j = i; j < n; j += 1) A[i][j] /= div;
+    b[i] /= div;
+    for (let r = 0; r < n; r += 1) {
+      if (r !== i) {
+        const factor = A[r][i];
+        for (let j = i; j < n; j += 1) A[r][j] -= factor * A[i][j];
+        b[r] -= factor * b[i];
+      }
+    }
+  }
+  const [h11, h12, h13, h21, h22, h23, h31, h32] = b;
+  return `matrix3d(${[h11, h21, 0, h31, h12, h22, 0, h32, 0, 0, 1, 0, h13, h23, 0, 1]
+    .map((v) => Number(v.toFixed(8)))
+    .join(', ')})`;
+}
+
+const SKYCAMPING_BANNER_MATRIX = computeBannerHomographyMatrix3d(220, 440, [
+  [276, 170],
+  [466, 179],
+  [495, 595],
+  [322, 628],
+]);
+
 function renderBannerArtwork(project: CaseStudy, imagePath: string) {
   switch (project.id) {
     /* ------------------------------------------------------------------------
@@ -882,6 +937,123 @@ function renderBannerArtwork(project: CaseStudy, imagePath: string) {
                 style={{
                   background:
                     'radial-gradient(ellipse at 24% 8%, rgba(255,196,142,0.18), transparent 44%), radial-gradient(ellipse at 76% 8%, rgba(255,196,142,0.18), transparent 44%)',
+                }}
+              />
+            </div>
+          </div>
+        </BannerPhotoStage>
+      );
+
+    /* ------------------------------------------------------------------------
+       7. SKYCAMPING ADVENTURE — Cedar Overlook Glamping Deck Banner (1376x768)
+       4-corner homography onto taut vertical-leaning sky-mist canvas on wood deck
+       ------------------------------------------------------------------------ */
+    case 'skycamping':
+      return (
+        <BannerPhotoStage
+          project={project}
+          imagePath={imagePath}
+          imageAlt={`Banner đứng khung gỗ thực tế in ảnh cao nguyên Mộc Châu tại đài ngắm mây ${project.brandName}`}
+        >
+          <div
+            className="absolute left-0 top-0 overflow-hidden bg-[#ECF4F6] text-[#0F3931]"
+            style={{
+              width: '220px',
+              height: '440px',
+              transformOrigin: '0 0',
+              transform: SKYCAMPING_BANNER_MATRIX,
+              opacity: 0.97,
+              boxShadow: 'inset 0 2px 10px rgba(15, 57, 49, 0.16)',
+            }}
+          >
+            <div className="relative flex h-full w-full flex-col justify-between">
+              {/* Crisp Sky-Mist Architectural Header */}
+              <div className="border-b border-[#0F3931]/16 bg-[#ECF4F6] px-[14px] pb-[11px] pt-[14px]">
+                <div className="flex items-center justify-between font-shell-mono text-[8px] font-bold">
+                  <span className="tracking-[0.14em] text-[#0369A1]">SCP · 1.450M</span>
+                  <span className="text-[#0F3931]">MỘC CHÂU</span>
+                </div>
+
+                <div className="mt-[9px] flex items-center gap-[9px]">
+                  <ProjectLogo
+                    projectId="skycamping"
+                    inkColor="#0F3931"
+                    accentColor="#0369A1"
+                    surfaceColor="#ECF4F6"
+                    decorative
+                    className="h-[34px] w-[34px] shrink-0"
+                  />
+                  <div className="min-w-0 leading-none">
+                    <div
+                      className="font-bold tracking-tight text-[#0F3931]"
+                      style={{ fontFamily: project.artisticFontFamily, fontSize: '18.5px' }}
+                    >
+                      SKYCAMPING
+                    </div>
+                    <div className="font-shell-mono mt-[2px] text-[8.2px] font-bold tracking-[0.2em] text-[#0369A1]">
+                      ADVENTURE
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Center Real Mộc Châu Glamping & Mountain Ridge Photograph */}
+              <div className="relative flex-1 overflow-hidden bg-[#0F3931]">
+                <img
+                  src="./src/assets/images/skycamping_banner_mocchau_1796496194146.jpg"
+                  alt=""
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full scale-[1.03] object-cover object-center"
+                />
+                <div
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[28%]"
+                  style={{
+                    background:
+                      'linear-gradient(180deg, rgba(15, 57, 49, 0.62) 0%, transparent 100%)',
+                  }}
+                />
+                <div
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[44%]"
+                  style={{
+                    background:
+                      'linear-gradient(0deg, rgba(15, 57, 49, 0.94) 0%, rgba(15, 57, 49, 0.45) 56%, transparent 100%)',
+                  }}
+                />
+
+                <div className="font-shell-mono absolute left-[12px] right-[12px] top-[9px] flex items-center justify-between text-[7.5px] font-bold text-[#F8FCFE]">
+                  <span className="bg-[#0369A1] px-[6px] py-[2px]">BẢN ÁNG · PHA LUÔNG</span>
+                  <span className="text-[#BAE6FD]">05:30 AM</span>
+                </div>
+
+                <div className="absolute bottom-[11px] left-[13px] right-[13px] text-[#F8FCFE]">
+                  <div
+                    className="font-bold leading-[1.08] tracking-tight"
+                    style={{ fontFamily: project.artisticFontFamily, fontSize: '15px' }}
+                  >
+                    CHẠM TẦNG MÂY
+                    <br />
+                    <span className="text-[#7DD3FC]">CAO NGUYÊN MỘC CHÂU</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Deep-Pine Structural Base Footer */}
+              <div className="space-y-[6px] bg-[#0F3931] px-[14px] pb-[13px] pt-[10px] font-shell-mono text-[#ECF4F6]">
+                <div className="bg-[#0369A1] py-[4.5px] text-center text-[8px] font-bold tracking-[0.08em] text-[#F8FCFE]">
+                  TRẠM SĂN MÂY MỘC CHÂU · SƠN LA
+                </div>
+                <div className="flex justify-between text-[7.2px] font-semibold text-[#BAE6FD]">
+                  <span>20°50&apos;N 104°38&apos;E</span>
+                  <span>SCP · 2026</span>
+                </div>
+              </div>
+
+              {/* Natural Timber-Deck Daylight Glaze Overlay */}
+              <div
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    'linear-gradient(115deg, rgba(255, 255, 255, 0.13) 0%, transparent 45%, rgba(15, 57, 49, 0.12) 100%)',
                 }}
               />
             </div>

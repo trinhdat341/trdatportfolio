@@ -56,7 +56,7 @@ export function CaseStudyDetail({
 
         <div className="flex items-center gap-3 text-xs font-medium text-[#A1A6B0]">
           <span className="font-shell-mono">
-            {t.caseStudyCounter} {project.index} / 06
+            {t.caseStudyCounter} {project.index} / {String(allProjects.length).padStart(2, '0')}
           </span>
           <span aria-hidden="true">·</span>
           <span>{project.clientLocation}</span>

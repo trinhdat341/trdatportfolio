@@ -639,6 +639,114 @@ export function BrandedProductMockup({
               </div>
             </>
           )}
+
+          {project.id === 'skycamping' && (
+            <>
+              {/* Deep-Pine Insulated Aluminum Flask Overlay */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute flex flex-col items-center justify-between py-[2.8cqw] px-[0.8cqw] text-center"
+                style={{ left: '22.25%', top: '34.6%', width: '12.4%', height: '51.3%' }}
+              >
+                <span
+                  className="font-shell-mono font-semibold tracking-[0.14em]"
+                  style={{ fontSize: '0.62cqw', color: 'rgba(236,244,246,0.72)' }}
+                >
+                  SCP · 1.450M
+                </span>
+
+                <div className="flex flex-col items-center">
+                  <ProjectLogo
+                    projectId="skycamping"
+                    inkColor="#ECF4F6"
+                    accentColor="#7DD3FC"
+                    surfaceColor="#143D30"
+                    className="h-[5.4cqw] w-[5.4cqw]"
+                  />
+                  <div
+                    className="mt-[0.9cqw] font-bold leading-none"
+                    style={{
+                      fontFamily: project.artisticFontFamily,
+                      letterSpacing: '-0.03em',
+                      fontSize: '1.15cqw',
+                      color: '#ECF4F6',
+                    }}
+                  >
+                    SKYCAMPING
+                  </div>
+                  <div
+                    className="font-shell-mono mt-[0.25cqw] tracking-[0.12em]"
+                    style={{ fontSize: '0.52cqw', color: '#7DD3FC' }}
+                  >
+                    ADVENTURE
+                  </div>
+                </div>
+
+                <span
+                  className="font-shell-mono border-t pt-[0.55cqw]"
+                  style={{
+                    fontSize: '0.56cqw',
+                    color: 'rgba(236,244,246,0.72)',
+                    borderColor: 'rgba(236,244,246,0.2)',
+                  }}
+                >
+                  MỘC CHÂU · 750ML
+                </span>
+              </div>
+
+              {/* Sky-Blue Rigid Expedition Kit Box Overlay */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute flex flex-col items-center justify-between px-[2.4cqw] py-[2.6cqw] text-center"
+                style={{
+                  left: '39.83%',
+                  top: '45.8%',
+                  width: '39.25%',
+                  height: '29.2%',
+                  mixBlendMode: 'multiply',
+                  opacity: 0.92,
+                }}
+              >
+                <div className="flex w-full items-center justify-between font-shell-mono font-bold" style={{ fontSize: '0.68cqw', color: '#0369A1' }}>
+                  <span>BỘ CHÀO ĐÓN · 01</span>
+                  <span>20°50&apos;N 104°38&apos;E</span>
+                </div>
+
+                <div className="flex flex-col items-center">
+                  <ProjectLogo
+                    projectId="skycamping"
+                    inkColor="#0F3931"
+                    accentColor="#0369A1"
+                    surfaceColor="#9DC5DF"
+                    className="h-[6.8cqw] w-[6.8cqw]"
+                  />
+                  <div
+                    className="mt-[0.8cqw] font-bold leading-none"
+                    style={{
+                      fontFamily: project.artisticFontFamily,
+                      letterSpacing: project.artisticFontTracking,
+                      fontSize: '2.15cqw',
+                      color: '#0F3931',
+                    }}
+                  >
+                    SKYCAMPING ADVENTURE
+                  </div>
+                </div>
+
+                <div
+                  className="font-shell-mono flex w-full items-center justify-between border-t pt-[0.6cqw] font-semibold"
+                  style={{
+                    fontSize: '0.64cqw',
+                    color: '#0F3931',
+                    borderColor: 'rgba(15, 57, 49, 0.24)',
+                  }}
+                >
+                  <span>DU LỊCH CAO NGUYÊN</span>
+                  <span style={{ color: '#0369A1' }}>SKY &amp; PINE · 2026</span>
+                </div>
+              </div>
+            </>
+          )}
         </div>
       ) : (
         <div

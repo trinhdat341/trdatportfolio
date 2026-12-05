@@ -172,7 +172,7 @@ export function BrandCollateralMockups({
               {renderSlotMockup(project, slot, plan.photoFilterClass)}
             </div>
 
-            {index === 0 && (
+            {index === 0 && Boolean(project.collateralCaption) && (
               <div
                 className="flex flex-wrap items-center justify-between gap-3 border-t px-6 py-3.5 text-xs"
                 style={{ borderColor: project.palette.border }}

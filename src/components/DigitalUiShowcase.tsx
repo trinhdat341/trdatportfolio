@@ -1513,6 +1513,219 @@ function VongAmSwissPlayerUi({ project }: { project: CaseStudy }) {
   );
 }
 
+/* 07. SKYCAMPING ADVENTURE — Modern Designer Trail Elevation & Glamping Booking Tablet UI (1376x768, screen at 369..1007 x 156..612) */
+function SkycampingExpeditionUi({ project }: { project: CaseStudy }) {
+  const [routeIdx, setRouteIdx] = useState(0);
+  const [booked, setBooked] = useState(false);
+
+  const routes = useMemo(
+    () => [
+      {
+        code: 'SCP-01',
+        name: 'Đỉnh Pha Luông',
+        elevation: '2.000m',
+        cloudChance: '96%',
+        temp: '13°C',
+        tentsLeft: '03 Lều Dome',
+        distance: '10.4 km · Cấp 3',
+        path: 'M8,76 C45,74 78,48 124,42 C164,37 196,18 240,22 C276,26 300,48 336,54',
+      },
+      {
+        code: 'SCP-02',
+        name: 'Rừng Thông Bản Áng',
+        elevation: '1.050m',
+        cloudChance: '88%',
+        temp: '16°C',
+        tentsLeft: '05 Lều Khung Gỗ',
+        distance: '4.8 km · Cấp 1',
+        path: 'M8,78 C52,70 96,58 142,40 C186,24 222,34 268,38 C298,42 316,58 336,62',
+      },
+      {
+        code: 'SCP-03',
+        name: 'Đồi Chè Cao Nguyên',
+        elevation: '1.250m',
+        cloudChance: '92%',
+        temp: '15°C',
+        tentsLeft: '04 Lều Thung Lũng',
+        distance: '6.2 km · Cấp 2',
+        path: 'M8,72 C48,66 86,32 134,36 C178,40 218,22 256,28 C292,34 318,52 336,58',
+      },
+    ],
+    []
+  );
+
+  const active = routes[routeIdx] ?? routes[0];
+
+  return (
+    <MockupPhotoStage
+      project={project}
+      imagePath={PROJECT_CUSTOM_DIGITAL.skycamping}
+      imageAlt={`Mockup máy tính bảng hiển thị bản đồ độ cao và đặt lịch cắm trại ${project.brandName} đặt cạnh la bàn đồng và bản đồ địa hình`}
+      naturalWidth={1376}
+      naturalHeight={768}
+    >
+      <div
+        className="absolute flex flex-col justify-between overflow-hidden bg-[#ECF4F6] text-[#0F3931]"
+        style={{
+          left: '369px',
+          top: '156px',
+          width: '638px',
+          height: '456px',
+          borderRadius: '16px',
+          padding: '18px 20px',
+          border: '2px solid #091B20',
+        }}
+      >
+        {/* Top Bar */}
+        <div className="flex items-center justify-between border-b border-[#0F3931]/14 pb-[10px]">
+          <div className="flex items-center gap-[9px]">
+            <ProjectLogo
+              projectId={project.id}
+              inkColor="#0F3931"
+              accentColor="#0369A1"
+              surfaceColor="#ECF4F6"
+              decorative
+              className="h-[24px] w-[24px] shrink-0"
+            />
+            <div>
+              <div
+                className="font-bold leading-none"
+                style={{ fontFamily: project.artisticFontFamily, fontSize: '13.5px', letterSpacing: '-0.02em' }}
+              >
+                SKYCAMPING ADVENTURE
+              </div>
+              <div className="font-shell-mono text-[8px] font-semibold text-[#0369A1]">
+                CỔNG ĐẶT TRẠI &amp; BẢN ĐỒ ĐỊA HÌNH · MỘC CHÂU
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-[6px]">
+            <span className="rounded bg-[#0369A1]/12 px-[8px] py-[4px] font-shell-mono text-[8.5px] font-bold text-[#0369A1]">
+              BÌNH MINH 05:30
+            </span>
+            <span className="rounded bg-[#0F3931] px-[8px] py-[4px] font-shell-mono text-[8.5px] font-bold text-[#ECF4F6]">
+              {active.elevation}
+            </span>
+          </div>
+        </div>
+
+        {/* Route Selector Tabs */}
+        <div className="grid grid-cols-3 gap-[8px] pt-[10px]">
+          {routes.map((r, i) => {
+            const selected = i === routeIdx;
+            return (
+              <button
+                key={r.code}
+                type="button"
+                onClick={() => {
+                  setRouteIdx(i);
+                  setBooked(false);
+                }}
+                className={`rounded-lg border px-[10px] py-[7px] text-left cursor-pointer transition-colors ${
+                  selected
+                    ? 'border-[#0369A1] bg-[#0369A1] text-[#F8FCFE]'
+                    : 'border-[#0F3931]/16 bg-white/65 text-[#0F3931] hover:bg-white'
+                }`}
+              >
+                <div className="flex items-center justify-between font-shell-mono text-[8px] font-bold">
+                  <span className={selected ? 'text-[#BAE6FD]' : 'text-[#0369A1]'}>{r.code}</span>
+                  <span>{r.elevation}</span>
+                </div>
+                <div className="mt-[2px] truncate text-[11px] font-bold">{r.name}</div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Interactive Middle Stage: Topographic Profile + Atmospheric Metrics */}
+        <div className="grid flex-1 grid-cols-12 gap-[12px] py-[10px]">
+          <div className="col-span-8 flex flex-col justify-between rounded-xl border border-[#0F3931]/14 bg-white/80 p-[12px]">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-[6px] font-shell-mono text-[8.5px] font-bold text-[#0369A1]">
+                <MapPin className="h-[11px] w-[11px]" aria-hidden="true" />
+                <span>BIỂU ĐỒ ĐỘ CAO · {active.distance}</span>
+              </div>
+              <span className="font-shell-mono text-[8.5px] text-[#2C564D]">20°50&apos;N 104°38&apos;E</span>
+            </div>
+
+            <svg viewBox="0 0 344 92" className="my-auto h-[108px] w-full" aria-hidden="true">
+              <defs>
+                <linearGradient id="scpElevFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#0369A1" stopOpacity="0.28" />
+                  <stop offset="100%" stopColor="#0F3931" stopOpacity="0.04" />
+                </linearGradient>
+              </defs>
+              <line x1="8" y1="24" x2="336" y2="24" stroke="rgba(15,57,49,0.10)" strokeDasharray="3 3" />
+              <line x1="8" y1="54" x2="336" y2="54" stroke="rgba(15,57,49,0.10)" strokeDasharray="3 3" />
+              <path d={`${active.path} L336,88 L8,88 Z`} fill="url(#scpElevFill)" />
+              <path d={active.path} fill="none" stroke="#0369A1" strokeWidth="2.5" strokeLinecap="round" />
+              <circle cx="240" cy="24" r="5" fill="#0F3931" stroke="#F8FCFE" strokeWidth="2" />
+            </svg>
+
+            <div className="flex items-center justify-between border-t border-[#0F3931]/12 pt-[7px] font-shell-mono text-[8.5px]">
+              <span>TRẠM XUẤT PHÁT · 1.050M</span>
+              <span className="font-bold text-[#0369A1]">ĐỈNH SĂN MÂY · {active.elevation}</span>
+            </div>
+          </div>
+
+          {/* Right Live Telemetry Column */}
+          <div className="col-span-4 flex flex-col justify-between gap-[8px]">
+            <div className="rounded-xl border border-[#0369A1]/22 bg-[#0369A1]/10 p-[10px]">
+              <div className="font-shell-mono text-[8px] font-bold text-[#0369A1]">XÁC SUẤT BIỂN MÂY</div>
+              <div
+                className="mt-[2px] font-bold leading-none text-[#0F3931]"
+                style={{ fontFamily: project.artisticFontFamily, fontSize: '26px' }}
+              >
+                {active.cloudChance}
+              </div>
+              <div className="mt-[4px] font-shell-mono text-[8px] text-[#2C564D]">Gió Đông Nam · 8 km/h</div>
+            </div>
+
+            <div className="rounded-xl border border-[#0F3931]/15 bg-[#0F3931] p-[10px] text-[#ECF4F6]">
+              <div className="font-shell-mono text-[8px] text-[#7DD3FC]">NHIỆT ĐỘ ĐÊM &amp; SỨC CHỨA</div>
+              <div className="mt-[4px] flex items-baseline justify-between">
+                <span className="font-bold text-[19px]" style={{ fontFamily: project.artisticFontFamily }}>
+                  {active.temp}
+                </span>
+                <span className="font-shell-mono text-[8.5px] font-bold text-[#7DD3FC]">
+                  {active.tentsLeft}
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-[6px] rounded-xl border border-[#0F3931]/14 bg-white/75 px-[10px] py-[8px] font-shell-mono text-[8.5px]">
+              <Calendar className="h-[12px] w-[12px] shrink-0 text-[#0369A1]" aria-hidden="true" />
+              <span className="truncate font-semibold">Thứ 7 · 23/05/2026</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Interactive Footer CTA */}
+        <div className="flex items-center justify-between border-t border-[#0F3931]/14 pt-[10px]">
+          <div className="font-shell-mono text-[9px] font-semibold text-[#2C564D]">
+            {booked
+              ? `ĐÃ GIỮ CHỖ TẠI ${active.name.toUpperCase()} (${active.elevation})`
+              : `BAO GỒM LỀU GLAMPING, BỮA TỐI RỪNG THÔNG & HƯỚNG DẪN VIÊN SCP`}
+          </div>
+          <button
+            type="button"
+            onClick={() => setBooked((b) => !b)}
+            className={`inline-flex items-center gap-[6px] rounded-lg px-[14px] py-[8px] font-shell-mono text-[9.5px] font-bold cursor-pointer transition-colors ${
+              booked
+                ? 'bg-[#0F3931] text-[#ECF4F6]'
+                : 'bg-[#0369A1] text-[#F8FCFE] hover:bg-[#0284C7]'
+            }`}
+          >
+            {booked && <Check className="h-[12px] w-[12px]" aria-hidden="true" />}
+            <span>{booked ? 'ĐÃ XÁC NHẬN CHUYẾN ĐI' : 'ĐẶT LỊCH CẮM TRẠI'}</span>
+          </button>
+        </div>
+      </div>
+    </MockupPhotoStage>
+  );
+}
+
 export function DigitalUiShowcase({ project }: DigitalUiShowcaseProps) {
   switch (project.id) {
     case 'khora':
@@ -1527,6 +1740,8 @@ export function DigitalUiShowcase({ project }: DigitalUiShowcaseProps) {
       return <DatDoTabletOriginUi project={project} />;
     case 'vong-am':
       return <VongAmSwissPlayerUi project={project} />;
+    case 'skycamping':
+      return <SkycampingExpeditionUi project={project} />;
     default:
       return <KhoraAcousticUi project={project} />;
   }

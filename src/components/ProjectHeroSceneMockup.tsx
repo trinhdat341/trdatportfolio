@@ -796,6 +796,105 @@ export function ProjectHeroSceneMockup({ project }: ProjectHeroSceneMockupProps)
           </div>
         </>
       )}
+
+      {project.id === 'skycamping' && (
+        <>
+          {/* Left Square Deep Forest-Green Rugged Expedition Kit Case */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute flex flex-col items-center justify-between px-[4.2cqw] py-[4.8cqw] text-center"
+            style={{
+              left: '7.42%',
+              top: '22.99%',
+              width: '41.58%',
+              height: '51.45%',
+              color: '#ECF4F6',
+            }}
+          >
+            <div className="flex w-full items-center justify-between font-shell-mono font-bold" style={{ fontSize: '0.68cqw', color: '#7DD3FC' }}>
+              <span>EXPEDITION KIT</span>
+              <span>01</span>
+            </div>
+
+            <div className="flex flex-col items-center">
+              <ProjectLogo
+                projectId={project.id}
+                inkColor="#ECF4F6"
+                accentColor="#7DD3FC"
+                surfaceColor="#284A39"
+                decorative
+                className="h-[9.6cqw] w-[9.6cqw]"
+              />
+              <div
+                className="mt-[1.3cqw] font-bold leading-none"
+                style={{
+                  fontFamily: project.artisticFontFamily,
+                  letterSpacing: project.artisticFontTracking,
+                  fontSize: '2.2cqw',
+                }}
+              >
+                SKYCAMPING
+              </div>
+              <div className="font-shell-mono mt-[0.35cqw] tracking-[0.14em]" style={{ fontSize: '0.72cqw', color: '#7DD3FC' }}>
+                ADVENTURE · MỘC CHÂU
+              </div>
+            </div>
+
+            <div className="font-shell-mono w-full border-t pt-[0.75cqw] opacity-80" style={{ borderColor: 'rgba(236, 244, 246, 0.22)', fontSize: '0.65cqw' }}>
+              BỘ TRANG BỊ DÃ NGOẠI CAO NGUYÊN
+            </div>
+          </div>
+
+          {/* Top-Right Sky-Azure Anodized Aluminum Coordinate Plate */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute flex flex-col justify-between px-[2.4cqw] py-[2.2cqw]"
+            style={{
+              left: '62.83%',
+              top: '12.17%',
+              width: '26.42%',
+              height: '30.58%',
+              mixBlendMode: 'multiply',
+              opacity: 0.92,
+              color: '#0F3931',
+            }}
+          >
+            <div className="flex items-start justify-between">
+              <ProjectLogo
+                projectId={project.id}
+                inkColor="#0F3931"
+                accentColor="#0369A1"
+                surfaceColor="#74B4DF"
+                decorative
+                className="h-[4.6cqw] w-[4.6cqw]"
+              />
+              <span className="font-shell-mono font-bold" style={{ fontSize: '0.68cqw', color: '#0F3931' }}>
+                1.450M
+              </span>
+            </div>
+
+            <div>
+              <div className="font-shell-mono font-bold" style={{ fontSize: '0.62cqw', color: '#0369A1' }}>
+                20°50&apos;N · 104°38&apos;E
+              </div>
+              <div
+                className="mt-[0.3cqw] font-bold leading-none"
+                style={{
+                  fontFamily: project.artisticFontFamily,
+                  letterSpacing: project.artisticFontTracking,
+                  fontSize: '1.35cqw',
+                }}
+              >
+                {project.brandName}
+              </div>
+              <div className="font-shell-mono mt-[0.35cqw]" style={{ fontSize: '0.56cqw', opacity: 0.8 }}>
+                CHỐT ĐỊNH VỊ KHU TRẠI · 2026
+              </div>
+            </div>
+          </div>
+
+        </>
+      )}
     </RealPhotoFrame>
   );
 }

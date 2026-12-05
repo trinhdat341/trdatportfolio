@@ -2,7 +2,8 @@ export type ProjectCategory =
   | 'all'
   | 'product-packaging'
   | 'architecture-space'
-  | 'culture-publishing';
+  | 'culture-publishing'
+  | 'travel-experience';
 
 export type LayoutPattern =
   | 'asymmetric-split'
@@ -10,7 +11,8 @@ export type LayoutPattern =
   | 'botanical-centered'
   | 'brutalist-modular'
   | 'foil-framed'
-  | 'swiss-grid';
+  | 'swiss-grid'
+  | 'alpine-horizon';
 
 export interface ColorSwatch {
   name: string;
@@ -106,16 +108,113 @@ export interface CaseStudy {
 }
 
 export const CATEGORY_FILTERS: Array<{ id: ProjectCategory; label: string }> = [
-  { id: 'all', label: 'Tất cả (06)' },
+  { id: 'all', label: 'Tất cả (07)' },
   { id: 'product-packaging', label: 'Sản phẩm & Bao bì' },
   { id: 'architecture-space', label: 'Kiến trúc & Vật liệu' },
   { id: 'culture-publishing', label: 'Văn hóa & Ấn phẩm' },
+  { id: 'travel-experience', label: 'Du lịch & Trải nghiệm' },
 ];
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    id: 'khora',
+    id: 'skycamping',
     index: '01',
+    brandName: 'SKYCAMPING ADVENTURE',
+    tagline: 'Du lịch cắm trại cao nguyên',
+    category: 'travel-experience',
+    categoryLabel: 'Du lịch & Trải nghiệm',
+    year: '2026',
+    clientLocation: 'Mộc Châu — Sơn La',
+    imagePath: './src/assets/images/skycamping_studio_kit_1796495568984.jpg',
+    imageAlt: 'Bình giữ nhiệt và hộp chào mừng',
+    collateralCaption: '',
+    collateralSpecs: {
+      contactEmail: 'hanhtrinh@skycamping.vn',
+      contactPhone: '+84 212 386 7200',
+      studioAddress: 'Rừng Thông Bản Áng, Đông Sang, Mộc Châu, Sơn La',
+      stationeryTitle: 'Thẻ thành viên & Thẻ treo hành lý du lịch',
+      letterheadHeadline: 'Cẩm nang an toàn cung đường & Lịch trình săn mây',
+      letterheadBody: 'Tuyến cắm trại nghỉ dưỡng cao nguyên ở độ cao 1.450m giữa đồi chè xanh ngát, rừng thông Bản Áng và biển mây sáng sớm Mộc Châu, thiết kế cân bằng giữa khám phá thiên nhiên và tiện nghi tinh gọn.',
+      packagingTitle: 'Bảng định danh kim loại & Thẻ độ cao',
+      packagingSpec: 'Nhôm sơn tĩnh điện xanh trời 1.5mm · Khắc tọa độ khu trại',
+      bagAndBoxTitle: 'Hộp kit chào mừng & Bộ dụng cụ dã ngoại',
+      bagAndBoxSpec: 'Carton ép lì 1200gsm · Bình giữ nhiệt xanh thông',
+      digitalOrPrintTitle: 'Ứng dụng bản đồ cung đường & Đặt lều trực tuyến',
+      editionTag: 'Mùa săn mây 2026 · Mộc Châu',
+      appWidgetLabel: 'Tọa độ bãi trại cao nguyên',
+      appWidgetValue: '1.450m · Biển mây 05:30',
+      appCtaLabel: 'Đặt lịch cắm trại & Lịch trình',
+      uniformItemTitle: 'Áo nỉ dã ngoại xanh thông & Túi đeo vải canvas trời mây',
+      uniformMaterialSpec: 'Cotton nỉ 340gsm · Túi ripstop chống ẩm',
+      signageTitle: 'Biển cột chỉ dẫn cung đường & Áp phích sảnh đón khách',
+      signageSpec: 'Thép sơn xanh 3mm · Khung nhôm in ảnh thực tế',
+      posterHeadline: 'Chạm tầng mây đại ngàn giữa thảo nguyên Mộc Châu',
+      staffRoleLabel: 'Hướng dẫn viên bản địa · Mộc Châu',
+      tapeRepeatLabel: 'SKYCAMPING ADVENTURE · SCP MOC CHAU EXPEDITION',
+    },
+    artisticFontFamily: "'Quicksand', sans-serif",
+    artisticFontName: 'Quicksand',
+    artisticFontStyle: 'Nét bo tròn mềm mại, thoáng đãng',
+    artisticFontTracking: '-0.01em',
+    specimenSample: 'Săn mây trên đỉnh đại ngàn giữa trời xanh.',
+    palette: {
+      surface: '#ECF4F6',
+      surfaceElevated: '#DCE9EE',
+      ink: '#0F3931',
+      inkMuted: '#2C564D',
+      accent: '#0369A1',
+      inkOnAccent: '#F8FCFE',
+      border: 'rgba(15, 57, 49, 0.16)',
+    },
+    swatches: [
+      { name: 'Mây', hex: '#ECF4F6', role: 'Nền chính & Giấy cẩm nang', textOnSwatch: '#0F3931' },
+      { name: 'Bầu Trời', hex: '#0369A1', role: 'Bầu trời & Điểm nhấn nhận diện', textOnSwatch: '#F8FCFE' },
+      { name: 'Rừng Thông', hex: '#0F3931', role: 'Rừng thông, Chữ chính & Khung chỉ dẫn', textOnSwatch: '#ECF4F6' },
+    ],
+    logoAnalysis: {
+      conceptTitle: 'Biểu trưng chữ nghệ thuật SCP',
+      symbolism:
+        'Ba chữ S-C-P đại diện cho tên thương hiệu, uốn mềm như lối mòn thảo nguyên, vòm mây từ chữ P.',
+      geometryRule:
+        'Dựng chỉ từ 4 nét cong đồng độ dày với đầu nét bo tròn thân thiện, chân chữ hoàn toàn thoáng sạch để tập trung ánh nhìn hướng lên vòm trời cao nguyên, sắc nét ở mọi tỷ lệ in ấn.',
+      clearspaceRule: 'Vùng an toàn tối thiểu xung quanh bằng bề dày một nét chữ S-C-P.',
+      usageVariants: [
+        'In nổi sắc nét trên hộp chào đón và bình giữ nhiệt đồng bộ',
+        'Thêu đồng bộ bên ngực trái áo nỉ hướng dẫn viên và mặt túi vải dã ngoại',
+        'Tích hợp làm dấu hiệu định vị trên cột chỉ dẫn cung đường và bản đồ số 3D',
+      ],
+    },
+    layoutAnalysis: {
+      title: 'Bố cục chân trời địa hình phân tầng',
+      gridSpec: 'Khối tọa độ kỹ thuật & Đường chân trời ngang',
+      hierarchy:
+        'Thanh tọa độ độ cao 1.450m Mộc Châu mở đầu ở đỉnh khung, nhường khoảng thở rộng cho tên SKYCAMPING ADVENTURE bằng Quicksand bo tròn mềm mại kết hợp ảnh thực tế trước khi dẫn xuống điểm nhấn màu xanh bầu trời.',
+      whitespaceShare: '44%',
+      columnsCount: 'Đa phân khu',
+      focalAnchor: 'Khối chữ nghệ thuật SCP vươn vòm mây',
+      pattern: 'alpine-horizon',
+    },
+    summary:
+      'Xây dựng toàn diện bản sắc thương hiệu, biểu trưng SCP và hệ thống ứng dụng thực địa cho doanh nghiệp du lịch trải nghiệm — glamping cao nguyên SKYCAMPING ADVENTURE.',
+    challenge:
+      'Thị trường du lịch cắm trại thường dùng hình ảnh lều tam giác rập khuôn hoặc phông chữ cứng nhắc thiếu hơi thở thiên nhiên. SKYCAMPING ADVENTURE cần một nhận diện mềm mại, tối giản chuẩn hãng du lịch trải nghiệm hiện đại.',
+    direction:
+      'Biến thể 3 chữ cái SCP theo dòng chảy mềm mại kết hợp cùng phông chữ Quicksand hiện đại, đặt trên bảng màu Mây — Bầu Trời — Rừng Thông tạo cảm giác tự do và thư thái.',
+    deliverables: [
+      'Biểu trưng chữ nghệ thuật SCP & Cẩm nang nhận diện',
+      'Bộ kit chào đón dã ngoại & Bình giữ nhiệt đồng bộ',
+      'Hệ thống thẻ thành viên, thẻ hành lý & Cẩm nang cung đường',
+      'Biển chỉ dẫn khu trại, đồng phục hướng dẫn viên & App đặt lịch',
+    ],
+    metrics: [
+      { value: '2.400+', label: 'Lượt khách trải nghiệm mùa săn mây đầu tiên' },
+      { value: '96%', label: 'Tỷ lệ nhận diện biểu trưng SCP trên mạng xã hội' },
+      { value: '04', label: 'Điểm cắm trại cao nguyên áp dụng đồng bộ' },
+    ],
+  },
+  {
+    id: 'khora',
+    index: '02',
     brandName: 'KHORA',
     tagline: 'Loa điêu khắc gốm thủ công & Hệ thống nhận diện tối giản',
     category: 'product-packaging',
@@ -211,7 +310,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     id: 'vuon-suong',
-    index: '02',
+    index: '03',
     brandName: 'VƯỜN SƯƠNG',
     tagline: 'Nước hoa thực vật cao nguyên & Hộp quà dập nổi thủ công',
     category: 'product-packaging',
@@ -308,7 +407,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     id: 'tram-may',
-    index: '03',
+    index: '04',
     brandName: 'TRẠM MÂY',
     tagline: 'Trà Ô Long ủ lạnh đóng chai & Bao bì quà tặng đương đại',
     category: 'product-packaging',
@@ -404,7 +503,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     id: 'khoi-09',
-    index: '04',
+    index: '05',
     brandName: 'KHỐI 09',
     tagline: 'Đèn kiến trúc bê tông đúc khuôn & Bộ ấn phẩm kỹ thuật',
     category: 'architecture-space',
@@ -500,7 +599,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     id: 'dat-do',
-    index: '05',
+    index: '06',
     brandName: 'ĐẤT ĐỎ',
     tagline: 'Sô-cô-la vùng Tây Nguyên',
     category: 'product-packaging',
@@ -596,7 +695,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     id: 'vong-am',
-    index: '06',
+    index: '07',
     brandName: 'VỌNG ÂM',
     tagline: 'Hãng đĩa than độc lập & Ấn phẩm lưu trữ âm nhạc',
     category: 'culture-publishing',

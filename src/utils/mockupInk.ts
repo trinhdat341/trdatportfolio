@@ -31,6 +31,7 @@ export const PROJECT_CUSTOM_SCENES: Record<string, string> = {
   'khoi-09': './src/assets/images/mockup_scene_khoi_09_architect_1796182329584.jpg',
   'dat-do': './src/assets/images/mockup_scene_dat_do_cacao_1796182330331.jpg',
   'vong-am': './src/assets/images/mockup_scene_vong_am_vinyl_1796182331660.jpg',
+  skycamping: './src/assets/images/skycamping_flatlay_clean_1796499094748.jpg',
 };
 
 export const PROJECT_CUSTOM_PACKAGING: Record<string, string> = {
@@ -44,6 +45,7 @@ export const PROJECT_CUSTOM_APPAREL: Record<string, string> = {
   'khoi-09': './src/assets/images/khoi09_workwear_a3bag_1796217071355.jpg',
   'dat-do': './src/assets/images/dat_do_apron_kraft_1796215830677.jpg',
   'vong-am': './src/assets/images/vong_am_apparel_cobalt_tote_1796222697248.jpg',
+  skycamping: './src/assets/images/skycamping_apparel_gear_1796495610996.jpg',
 };
 
 export const PROJECT_CUSTOM_DIGITAL: Record<string, string> = {
@@ -53,6 +55,7 @@ export const PROJECT_CUSTOM_DIGITAL: Record<string, string> = {
   'khoi-09': './src/assets/images/khoi09_ui_workstation_mockup_1796325291535.jpg',
   'dat-do': './src/assets/images/dat_do_ui_tablet_mockup_1796325293256.jpg',
   'vong-am': './src/assets/images/vong_am_ui_console_mockup_1796325293322.jpg',
+  skycamping: './src/assets/images/skycamping_ui_tablet_1796495612689.jpg',
 };
 
 export const PROJECT_CUSTOM_STATIONERY: Record<string, string> = {
@@ -61,6 +64,7 @@ export const PROJECT_CUSTOM_STATIONERY: Record<string, string> = {
   'khoi-09': './src/assets/images/khoi09_stationery_tag_1796217071534.jpg',
   'dat-do': './src/assets/images/dat_do_stationery_cacao_v2_1796293919714.jpg',
   'vong-am': './src/assets/images/vong_am_stationery_vinyl_v2_1796293917289.jpg',
+  skycamping: './src/assets/images/skycamping_stationery_v2_1796498747362.jpg',
 };
 
 export const PROJECT_CUSTOM_SIGNAGE: Record<string, string> = {
@@ -70,6 +74,7 @@ export const PROJECT_CUSTOM_SIGNAGE: Record<string, string> = {
   'khoi-09': './src/assets/images/khoi09_concrete_signage_1796217070099.jpg',
   'dat-do': './src/assets/images/dat_do_signage_walnut_brass_1796223072168.jpg',
   'vong-am': './src/assets/images/vong_am_signage_neon_facade_1796293919344.jpg',
+  skycamping: './src/assets/images/skycamping_signage_trail_1796495610887.jpg',
 };
 
 export const PROJECT_CUSTOM_LETTERHEAD: Record<string, string> = {
@@ -77,6 +82,7 @@ export const PROJECT_CUSTOM_LETTERHEAD: Record<string, string> = {
   'tram-may': './src/assets/images/tram_may_letterhead_tea_1796218217898.jpg',
   'khoi-09': './src/assets/images/khoi09_letterhead_a4_v2_1796292577252.jpg',
   'vong-am': './src/assets/images/vong_am_letterhead_vinyl_a4_1796222420949.jpg',
+  skycamping: './src/assets/images/skycamping_a4_mocchau_1796498478758.jpg',
 };
 
 export const PROJECT_CUSTOM_BANNER: Record<string, string> = {
@@ -86,6 +92,7 @@ export const PROJECT_CUSTOM_BANNER: Record<string, string> = {
   'khoi-09': './src/assets/images/khoi_standee_showroom_1796456243441.jpg',
   'dat-do': './src/assets/images/dat_do_banner_expo_mockup_1796330694866.jpg',
   'vong-am': './src/assets/images/vong_am_banner_stage_mockup_1796330696289.jpg',
+  skycamping: './src/assets/images/skycamping_banner_camp_1796495613427.jpg',
 };
 
 export type ProjectMockupKind =
@@ -681,6 +688,98 @@ export function buildProjectMockupPlans(
         },
       ],
     },
+    skycamping: {
+      heroScenePath: PROJECT_CUSTOM_SCENES.skycamping,
+      photoFilterClass: 'contrast-[1.04] saturate-[1.04]',
+      slots: [
+        {
+          number: '02',
+          kind: 'stationery',
+          group: 'packaging-stationery',
+          title: `${byId.skycamping?.collateralSpecs.stationeryTitle} & ${byId.skycamping?.collateralSpecs.packagingTitle}`,
+          summaryLabel: isEn
+            ? 'Member cards & Highland luggage hangtag'
+            : 'Thẻ thành viên & Thẻ treo hành lý cao nguyên',
+          spec: isEn
+            ? 'Heavy cotton card · Luggage hangtag'
+            : 'Giấy cotton · Thẻ treo hành lý',
+        },
+        {
+          number: '03',
+          kind: 'hero-scene',
+          group: 'packaging-stationery',
+          title: isEn
+            ? 'Expedition Case & Coordinate Plate'
+            : 'Hộp dã ngoại & Bảng tọa độ',
+          summaryLabel: isEn
+            ? 'Expedition case & Coordinate plate'
+            : 'Hộp dã ngoại & Bảng tọa độ',
+          spec: isEn
+            ? 'Rugged outdoor case · Powder-coated aluminum plate'
+            : 'Vỏ hộp dã ngoại · Bảng nhôm sơn định vị',
+        },
+        {
+          number: '04',
+          kind: 'letterhead',
+          group: 'packaging-stationery',
+          title: isEn
+            ? 'Highland Cloud-Hunting Trail Brief & Safety Sheet (A4)'
+            : 'Cẩm nang an toàn cung đường & Lịch trình săn mây chuẩn A4',
+          summaryLabel: isEn
+            ? 'A4 trail safety & itinerary sheet'
+            : 'Cẩm nang cung đường & Lịch trình A4',
+          spec: isEn
+            ? '1,450m Moc Chau plateau'
+            : 'Độ cao 1.450m Mộc Châu',
+        },
+        {
+          number: '05',
+          kind: 'signage',
+          group: 'space-digital',
+          title: `${byId.skycamping?.collateralSpecs.signageTitle}`,
+          summaryLabel: isEn
+            ? 'Trailhead monolith & Photo-editorial poster'
+            : 'Cột chỉ dẫn cung đường & Áp phích ảnh thực tế',
+          spec: byId.skycamping?.collateralSpecs.signageSpec ?? (isEn ? '3mm pine-coated steel' : 'Thép sơn xanh thông 3mm'),
+        },
+        {
+          number: '06',
+          kind: 'apparel',
+          group: 'space-digital',
+          title: byId.skycamping?.collateralSpecs.uniformItemTitle ?? (isEn ? 'Pine Crew Pullover & Sky Ripstop Tote' : 'Áo nỉ dã ngoại & Túi canvas trời mây'),
+          summaryLabel: isEn
+            ? 'Crew pullover & Sky ripstop tote'
+            : 'Áo nỉ hướng dẫn viên & Túi ripstop',
+          spec: byId.skycamping?.collateralSpecs.uniformMaterialSpec ?? '340gsm Heavy cotton',
+        },
+        {
+          number: '07',
+          kind: 'digital',
+          group: 'space-digital',
+          title: byId.skycamping?.collateralSpecs.digitalOrPrintTitle ?? (isEn ? 'Trail Elevation & Glamping Booking App UI' : 'Ứng dụng bản đồ cung đường & Đặt lều trực tuyến'),
+          summaryLabel: isEn
+            ? 'Trail elevation & Booking app UI'
+            : 'Bản đồ cung đường & Đặt lều trực tuyến',
+          spec: isEn
+            ? '1,450m Moc Chau · Sunrise Cloud Sea Forecast'
+            : 'Độ cao 1.450m Mộc Châu · Dự báo biển mây bình minh',
+        },
+        {
+          number: '08',
+          kind: 'banner',
+          group: 'space-digital',
+          title: isEn
+            ? 'Moc Chau Cloud Overlook Deck Outdoor Welcome Banner'
+            : 'Banner gỗ chào đón tại đài ngắm mây cao nguyên Mộc Châu',
+          summaryLabel: isEn
+            ? 'Moc Chau cloud deck banner'
+            : 'Banner đài ngắm mây Mộc Châu',
+          spec: isEn
+            ? 'Timber deck frame · Photo-editorial weatherproof canvas'
+            : 'Khung gỗ ngoài trời · Bạt canvas in ảnh thực tế chống ẩm',
+        },
+      ],
+    },
   };
 }
 
@@ -729,6 +828,12 @@ const PRINT_COLOR_MAP: Record<string, Omit<MockupBrandColors, 'lightMaterialBase
     printAccent: '#C62840',
     darkCardInk: '#F8FAFC',
     darkCardAccent: '#FF6B7D',
+  },
+  skycamping: {
+    printInk: '#0F3931',
+    printAccent: '#0369A1',
+    darkCardInk: '#ECF4F6',
+    darkCardAccent: '#7DD3FC',
   },
 };
 

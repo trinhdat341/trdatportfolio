@@ -209,6 +209,7 @@ export function ExtendedCollateralMockups({
     const isKhoi09Workwear = project.id === 'khoi-09' && Boolean(customApparelPath);
     const isTramMayBarista = project.id === 'tram-may' && Boolean(customApparelPath);
     const isVongAmApparel = project.id === 'vong-am' && Boolean(customApparelPath);
+    const isSkycampingApparel = project.id === 'skycamping' && Boolean(customApparelPath);
 
     return (
       <RealPhotoFrame
@@ -225,7 +226,9 @@ export function ExtendedCollateralMockups({
                   ? `Ảnh thực tế áo sơ mi pha chế cổ tàu cotton linen và túi giữ nhiệt quầy trà ${project.brandName}`
                   : isVongAmApparel
                     ? `Ảnh thực tế áo thun lưu diễn cotton nặng 300gsm xanh coban và túi đựng đĩa than 12 inch canvas thô ${project.brandName}`
-                    : `Ảnh thực tế áo cotton đồng phục và túi vải canvas ${project.brandName}`
+                    : isSkycampingApparel
+                      ? `Ảnh thực tế áo nỉ dã ngoại xanh thông và túi vải ripstop trời mây ${project.brandName}`
+                      : `Ảnh thực tế áo cotton đồng phục và túi vải canvas ${project.brandName}`
         }
         imageClassName={customApparelPath ? '' : photoFilterClass}
       >
@@ -615,6 +618,92 @@ export function ExtendedCollateralMockups({
               </div>
             </div>
           </>
+        ) : isSkycampingApparel ? (
+          <>
+            {/* Deep-Pine Pullover Left-Chest Embroidery Lockup */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute flex items-center gap-[0.65cqw]"
+              style={{
+                left: '27.8%',
+                top: '33.6%',
+                width: '11.4%',
+                height: '6.8%',
+                color: '#ECF4F6',
+              }}
+            >
+              <ProjectLogo
+                projectId={project.id}
+                inkColor="#ECF4F6"
+                accentColor="#7DD3FC"
+                surfaceColor="#193C2C"
+                decorative
+                className="h-[2.8cqw] w-[2.8cqw] shrink-0"
+              />
+              <div className="min-w-0 leading-none">
+                <div
+                  className="font-bold whitespace-nowrap"
+                  style={{
+                    fontFamily: project.artisticFontFamily,
+                    letterSpacing: '-0.02em',
+                    fontSize: '0.96cqw',
+                  }}
+                >
+                  SKYCAMPING
+                </div>
+                <div className="font-shell-mono mt-[0.22cqw] font-semibold" style={{ fontSize: '0.46cqw', color: '#7DD3FC' }}>
+                  SCP · 1.450M
+                </div>
+              </div>
+            </div>
+
+            {/* Sky-Blue Ripstop Gear Tote Center Front Panel (strictly between vertical grey straps) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute flex flex-col items-center justify-between px-[0.9cqw] py-[1.6cqw] text-center"
+              style={{
+                left: '68.75%',
+                top: '51.5%',
+                width: '14.33%',
+                height: '29.5%',
+                mixBlendMode: 'multiply',
+                opacity: 0.92,
+                color: '#0F3931',
+              }}
+            >
+              <span className="font-shell-mono font-bold" style={{ fontSize: '0.48cqw', color: '#0369A1' }}>
+                MỘC CHÂU · EXPEDITION
+              </span>
+
+              <div className="flex flex-col items-center">
+                <ProjectLogo
+                  projectId={project.id}
+                  inkColor="#0F3931"
+                  accentColor="#0369A1"
+                  surfaceColor="#B5D7EB"
+                  decorative
+                  className="h-[5.4cqw] w-[5.4cqw]"
+                />
+                <div
+                  className="mt-[0.65cqw] font-bold leading-none"
+                  style={{
+                    fontFamily: project.artisticFontFamily,
+                    letterSpacing: '-0.02em',
+                    fontSize: '1.1cqw',
+                  }}
+                >
+                  SKYCAMPING
+                </div>
+                <div className="font-shell-mono mt-[0.2cqw] font-semibold" style={{ fontSize: '0.45cqw', color: '#0369A1' }}>
+                  ADVENTURE
+                </div>
+              </div>
+
+              <span className="font-shell-mono border-t pt-[0.4cqw]" style={{ fontSize: '0.45cqw', borderColor: 'rgba(15, 57, 49, 0.28)' }}>
+                RIPSTOP · 1.450M
+              </span>
+            </div>
+          </>
         ) : (
           <>
             {/* T-Shirt Left-Chest Embroidery Lockup */}
@@ -834,6 +923,7 @@ export function ExtendedCollateralMockups({
   const isTramMaySignage = project.id === 'tram-may' && Boolean(customSignagePath);
   const isDatDoSignage = project.id === 'dat-do' && Boolean(customSignagePath);
   const isVongAmSignage = project.id === 'vong-am' && Boolean(customSignagePath);
+  const isSkycampingSignage = project.id === 'skycamping' && Boolean(customSignagePath);
 
   const vuonSuongPosterMatrix = useMemo(
     () =>
@@ -1853,6 +1943,203 @@ export function ExtendedCollateralMockups({
               style={{
                 background:
                   'radial-gradient(ellipse at 50% 0%, rgba(255, 224, 178, 0.22) 0%, transparent 62%)',
+              }}
+            />
+          </div>
+        </div>
+      </SignagePhotoStage>
+    );
+  }
+
+  if (isSkycampingSignage) {
+    return (
+      <SignagePhotoStage
+        project={project}
+        imagePath={customSignagePath}
+        imageAlt={`Ảnh thực tế biển cột chỉ dẫn cung đường Mộc Châu và áp phích in ảnh nghệ thuật sảnh đón khách ${project.brandName}`}
+      >
+        {/* Left Vertical Deep-Pine Powder-Coated Aluminum Trailhead Monolith (x=223..396, y=190..815) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute flex flex-col justify-between bg-[#0F3931]/94 px-[15px] py-[22px] text-[#ECF4F6]"
+          style={{
+            left: '223px',
+            top: '190px',
+            width: '173px',
+            height: '625px',
+            boxShadow: 'inset 2px 0 8px rgba(0, 0, 0, 0.18), inset -2px 0 10px rgba(125, 211, 252, 0.08)',
+          }}
+        >
+          <div>
+            <div className="flex items-center justify-between border-b border-[#ECF4F6]/20 pb-[8px]">
+              <span className="font-shell-mono text-[7.5px] font-bold tracking-[0.14em] text-[#7DD3FC]">
+                TRAILHEAD 01
+              </span>
+              <span className="font-shell-mono text-[7.5px] opacity-85">1.450M</span>
+            </div>
+
+            <div className="mt-[14px] flex flex-col items-center text-center">
+              <ProjectLogo
+                projectId={project.id}
+                inkColor="#ECF4F6"
+                accentColor="#7DD3FC"
+                surfaceColor="#0F3931"
+                decorative
+                className="h-[52px] w-[52px]"
+              />
+              <div
+                className="mt-[9px] font-bold leading-tight tracking-tight"
+                style={{ fontFamily: project.artisticFontFamily, fontSize: '16px' }}
+              >
+                SKYCAMPING
+              </div>
+              <div className="font-shell-mono text-[7.5px] font-semibold tracking-[0.22em] text-[#7DD3FC]">
+                ADVENTURE
+              </div>
+            </div>
+
+            {/* Real Mộc Châu Glamping Photography Window inside Monolith */}
+            <div className="relative mt-[14px] h-[112px] w-full overflow-hidden rounded-[6px] border border-[#7DD3FC]/35">
+              <img
+                src="./src/assets/images/skycamping_banner_mocchau_1796496194146.jpg"
+                alt=""
+                referrerPolicy="no-referrer"
+                className="h-full w-full object-cover object-center"
+              />
+              <div
+                className="absolute inset-x-0 bottom-0 h-[44%]"
+                style={{
+                  background: 'linear-gradient(0deg, rgba(15, 57, 49, 0.88) 0%, transparent 100%)',
+                }}
+              />
+              <div className="font-shell-mono absolute bottom-[5px] left-[7px] right-[7px] flex items-center justify-between text-[6.8px] font-bold text-[#ECF4F6]">
+                <span className="text-[#7DD3FC]">MỘC CHÂU</span>
+                <span>20°50&apos;N</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-[12px] border-y border-[#ECF4F6]/18 py-[15px] font-shell-mono text-[8px]">
+            <div>
+              <div className="text-[#7DD3FC]">↗ ĐỈNH PHA LUÔNG</div>
+              <div className="mt-[2px] text-[9.5px] font-bold">2.000M · CUNG TREK</div>
+            </div>
+            <div>
+              <div className="text-[#7DD3FC]">↑ RỪNG THÔNG BẢN ÁNG</div>
+              <div className="mt-[2px] text-[9.5px] font-bold">850M · KHU LỀU A–C</div>
+            </div>
+            <div>
+              <div className="text-[#7DD3FC]">↙ ĐỒI CHÈ &amp; ĐÀI MÂY</div>
+              <div className="mt-[2px] text-[9.5px] font-bold">420M · 05:30 AM</div>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between font-shell-mono text-[7.2px] opacity-85">
+            <span>MỘC CHÂU · SƠN LA</span>
+            <span className="font-bold text-[#7DD3FC]">SCP · 2026</span>
+          </div>
+        </div>
+
+        {/* Right Brushed-Aluminum Framed Lodge Editorial Photography Poster (x=759..1046, y=200..614) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute overflow-hidden bg-[#0B222A]"
+          style={{
+            left: '759px',
+            top: '200px',
+            width: '287px',
+            height: '414px',
+            boxShadow:
+              'inset 3px 4px 12px rgba(6, 20, 26, 0.36), inset -2px -2px 8px rgba(6, 20, 26, 0.14)',
+          }}
+        >
+          <div className="relative flex h-full w-full flex-col justify-between overflow-hidden">
+            {/* Full-bleed Mộc Châu Sea of Clouds & Tea Hills Real Photography */}
+            <img
+              src="./src/assets/images/skycamping_poster_mocchau_1796496194614.jpg"
+              alt=""
+              referrerPolicy="no-referrer"
+              className="absolute inset-0 h-full w-full scale-[1.02] object-cover object-center"
+            />
+            <div
+              className="pointer-events-none absolute inset-x-0 top-0 h-[44%]"
+              style={{
+                background:
+                  'linear-gradient(180deg, rgba(11, 34, 42, 0.88) 0%, rgba(11, 34, 42, 0.44) 62%, transparent 100%)',
+              }}
+            />
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%]"
+              style={{
+                background:
+                  'linear-gradient(0deg, rgba(11, 34, 42, 0.94) 0%, rgba(11, 34, 42, 0.54) 64%, transparent 100%)',
+              }}
+            />
+
+            {/* Top Contemporary Studio Travel Editorial Header */}
+            <div className="relative z-10 px-[20px] pt-[20px] text-[#F8FCFE]">
+              <div className="flex items-center justify-between border-b border-white/25 pb-[7px] font-shell-mono text-[7.5px]">
+                <span className="font-bold tracking-[0.14em] text-[#7DD3FC]">
+                  MỘC CHÂU · 20°50&apos;N 104°38&apos;E
+                </span>
+                <span className="font-bold opacity-85">01</span>
+              </div>
+
+              <div className="mt-[12px]">
+                <div
+                  className="font-bold leading-[0.94] tracking-tight"
+                  style={{ fontFamily: project.artisticFontFamily, fontSize: '28px' }}
+                >
+                  SKYCAMPING
+                </div>
+                <div className="font-shell-mono mt-[4px] flex items-center justify-between">
+                  <span className="text-[10.5px] font-bold tracking-[0.24em] text-[#7DD3FC]">
+                    ADVENTURE
+                  </span>
+                  <span className="text-[7.5px] font-semibold text-white/80">
+                    1.450M · SƠN LA
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Photo-Editorial Crest Strip */}
+            <div className="relative z-10 px-[20px] pb-[18px] text-[#F8FCFE]">
+              <p className="mb-[10px] text-[10px] font-medium leading-snug text-[#E0F2FE]/95">
+                {project.collateralSpecs.posterHeadline}
+              </p>
+
+              <div className="flex items-center justify-between border-t border-white/25 pt-[10px]">
+                <div className="flex items-center gap-[9px]">
+                  <ProjectLogo
+                    projectId={project.id}
+                    inkColor="#F8FCFE"
+                    accentColor="#7DD3FC"
+                    surfaceColor="#0B222A"
+                    decorative
+                    className="h-[32px] w-[32px] shrink-0"
+                  />
+                  <div className="font-shell-mono leading-tight">
+                    <div className="text-[7.5px] font-bold tracking-[0.12em] text-[#F8FCFE]">
+                      BẢN ÁNG · PHA LUÔNG
+                    </div>
+                    <div className="mt-[2px] text-[6.8px] text-[#7DD3FC]">
+                      MÙA SĂN MÂY 2026
+                    </div>
+                  </div>
+                </div>
+                <span className="bg-[#0369A1] px-[8px] py-[4px] font-shell-mono text-[8px] font-extrabold tracking-[0.12em] text-[#F8FCFE]">
+                  SCP
+                </span>
+              </div>
+            </div>
+
+            {/* Subtle Daylight Glaze Across Glass Frame */}
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, transparent 48%, rgba(11, 34, 42, 0.08) 100%)',
               }}
             />
           </div>

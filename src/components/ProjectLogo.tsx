@@ -4,7 +4,8 @@ export type ProjectId =
   | 'tram-may'
   | 'khoi-09'
   | 'dat-do'
-  | 'vong-am';
+  | 'vong-am'
+  | 'skycamping';
 
 interface ProjectLogoProps {
   projectId: string;
@@ -256,6 +257,50 @@ export function ProjectLogo({
           <rect x="14" y="54.5" width="92" height="11" fill={accentColor} />
           <circle cx="60" cy="60" r="14" fill={accentColor} />
           <circle cx="60" cy="60" r="4.5" fill={surfaceColor} />
+        </g>
+      )}
+
+      {projectId === 'skycamping' && (
+        <g>
+          {/* SKYCAMPING ADVENTURE: Pure Monoline Connected-Rhythm SCP Travel Monogram (Option 1C) */}
+          {/* S — sinuous winding highland trail curve with soft rounded caps */}
+          <path
+            d="M36 55 C32 49, 19 50, 18 58 C17 66, 38 65, 38 74 C38 81, 23 83, 17 76"
+            fill="none"
+            stroke={inkColor}
+            strokeWidth="6.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+
+          {/* C — open rounded crescent embracing sky horizon */}
+          <path
+            d="M64 56 C58 50, 46 52, 46 66 C46 78, 58 81, 65 75"
+            fill="none"
+            stroke={inkColor}
+            strokeWidth="6.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+
+          {/* P — upright rounded stem */}
+          <path
+            d="M77 80 C77 67, 77 55, 77 42"
+            fill="none"
+            stroke={inkColor}
+            strokeWidth="6.6"
+            strokeLinecap="round"
+          />
+
+          {/* Sweeping sky-cloud & highland crest arch extending gracefully over C into the P loop */}
+          <path
+            d="M51 41 C66 36, 102 38, 102 57 C102 68, 90 70, 82 68"
+            fill="none"
+            stroke={accentColor}
+            strokeWidth="6.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </g>
       )}
     </svg>

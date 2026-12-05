@@ -436,6 +436,71 @@ const EN_PROJECT_PATCHES: Record<string, LocalizedProjectPatch> = {
       { label: 'Visual continuity from sleeve to stage' },
     ],
   },
+  skycamping: {
+    tagline: 'Highland Camping Tourism',
+    categoryLabel: 'Travel & Experience',
+    clientLocation: 'Moc Chau — Son La',
+    imageAlt: 'Insulated flask and welcome kit box',
+    collateralCaption: '',
+    collateralSpecsOutsideImage: {
+      stationeryTitle: 'Member Pass & Highland Luggage Hangtag',
+      packagingTitle: 'Metallic Expedition Plate & Elevation Marker',
+      bagAndBoxTitle: 'Welcome Kit Box & Insulated Trail Flask',
+      bagAndBoxSpec: '1200gsm matte board · Deep pine powder coat',
+      digitalOrPrintTitle: 'Trail Elevation & Glamping Booking App UI',
+      uniformItemTitle: 'Pine Crew Pullover & Ripstop Gear Tote',
+      uniformMaterialSpec: '340gsm heavy cotton · Water-resistant canvas-ripstop',
+      signageTitle: 'Pine Monolith Trailhead Sign & Lodge Poster Frame',
+      signageSpec: '3mm powder-coated steel · Photo-printed aluminum frame',
+    },
+    artisticFontStyle: 'Soft rounded terminals, open and airy',
+    specimenSample: 'Chasing cloud seas above emerald Moc Chau tea ridges.',
+    swatches: [
+      { name: 'Cloud', role: 'Primary Surface & Field Guide Stock' },
+      { name: 'Open Sky', role: 'Sky Zenith & Signature Accent' },
+      { name: 'Pine Forest', role: 'Typography, Trail Monoliths & Flask' },
+    ],
+    logoAnalysis: {
+      conceptTitle: 'Artistic SCP Monogram',
+      symbolism:
+        'Three letters S-C-P represent the brand name, curving gently like plateau trails with a cloud arch rising from letter P.',
+      geometryRule:
+        'Built strictly from four balanced round-capped curves with clean negative space beneath the baseline, staying crisp across print formats.',
+      clearspaceRule: 'Minimum clearspace equal to one stroke width of the S-C-P letterform.',
+      usageVariants: [
+        'Stamped prominently across welcome kit boxes and insulated trail flasks',
+        'Embroidered on the left chest of expedition crew pullovers and gear totes',
+        'Integrated as navigation markers on trailhead monoliths and interactive trail maps',
+      ],
+    },
+    layoutAnalysis: {
+      title: 'Layered Alpine Horizon Composition',
+      gridSpec: 'Technical elevation coordinates & horizontal ridge line',
+      hierarchy:
+        'Top-row 1,450m Moc Chau coordinates frame generous negative space around soft rounded Quicksand headlines paired with real plateau photography.',
+      whitespaceShare: '44%',
+      columnsCount: 'Multi-section',
+      focalAnchor: 'Artistic SCP sky-arch monogram',
+      pattern: 'alpine-horizon',
+    },
+    summary:
+      'Complete visual identity, bespoke SCP monogram, field collateral, and digital trail companion for highland travel & glamping brand SKYCAMPING ADVENTURE.',
+    challenge:
+      'Outdoor tourism identities frequently rely on generic triangle-tent clichés or rigid typography lacking warmth. SKYCAMPING ADVENTURE demanded a minimal, soft, contemporary experiential-travel aesthetic.',
+    direction:
+      'Transformed the three letters SCP into fluid curves paired with airy Quicksand display type, dressed in Cloud, Open Sky, and Pine Forest.',
+    deliverables: [
+      'Artistic SCP Monogram & Identity System',
+      'Outdoor Welcome Kit Box & Vacuum Trail Flask',
+      'Member Passes, Luggage Hangtags & A4 Field Guides',
+      'Trailhead Signage, Crew Uniforms & Expedition Booking App',
+    ],
+    metrics: [
+      { label: 'Guests hosted in the opening cloud-hunting season' },
+      { label: 'Organic recognition of the SCP crest across social channels' },
+      { label: 'Highland glamping outposts unified under one system' },
+    ],
+  },
 };
 
 export function getLocalizedProjects(lang: Language): CaseStudy[] {

@@ -6,16 +6,18 @@ export const CATEGORY_FILTERS_I18N: Record<
   Array<{ id: ProjectCategory; label: string }>
 > = {
   vi: [
-    { id: 'all', label: 'Tất cả (06)' },
+    { id: 'all', label: 'Tất cả (07)' },
     { id: 'product-packaging', label: 'Sản phẩm & Bao bì' },
     { id: 'architecture-space', label: 'Kiến trúc & Vật liệu' },
     { id: 'culture-publishing', label: 'Văn hóa & Ấn phẩm' },
+    { id: 'travel-experience', label: 'Du lịch & Trải nghiệm' },
   ],
   en: [
-    { id: 'all', label: 'All (06)' },
+    { id: 'all', label: 'All (07)' },
     { id: 'product-packaging', label: 'Product & Packaging' },
     { id: 'architecture-space', label: 'Architecture & Material' },
     { id: 'culture-publishing', label: 'Culture & Publishing' },
+    { id: 'travel-experience', label: 'Travel & Experience' },
   ],
 };
 
@@ -94,7 +96,7 @@ export const UI_TEXT = {
     },
     curtain: {
       portfolioEyebrow: 'Trịnh Tiến Đạt · Portfolio',
-      sixProjectsTitle: '06 Hồ Sơ Dự Án',
+      sixProjectsTitle: '07 Hồ Sơ Dự Án',
       homeTitle: 'Trang Chủ',
       aboutEyebrow: 'Trịnh Tiến Đạt · Graphic Design',
       processTitle: 'Quy Trình 4 Giai Đoạn',
@@ -104,7 +106,7 @@ export const UI_TEXT = {
     hero: {
       headline: 'Kiến tạo bản sắc thương hiệu từ vật liệu, kiểu chữ và cá tính riêng.',
       subtitle: 'Tôi là Trịnh Tiến Đạt, chuyên viên thiết kế đồ họa',
-      exploreCta: 'Khám phá 6 dự án',
+      exploreCta: 'Khám phá 7 dự án',
       quickViewPrefix: 'Xem nhanh',
       spotlightPrefix: 'Dự án tiêu điểm',
       openSpotlightAria: 'Mở nhanh dự án tiêu điểm',
@@ -120,7 +122,7 @@ export const UI_TEXT = {
     },
     gallery: {
       eyebrow: 'Tuyển tập tác phẩm chọn lọc · 2024 – 2026',
-      heading: 'Sáu hồ sơ nhận diện thương hiệu',
+      heading: 'Bảy hồ sơ nhận diện thương hiệu',
       description:
         'Mỗi dự án được định hình bằng một kiểu chữ nghệ thuật riêng và cặp màu sắc tương phản đặc trưng, phản ánh đúng về câu chuyện thương hiệu.',
       filterAria: 'Lọc dự án theo lĩnh vực',
@@ -132,7 +134,7 @@ export const UI_TEXT = {
       cta: 'Xem hồ sơ dự án',
     },
     detail: {
-      backToWorks: 'Quay lại 6 dự án',
+      backToWorks: 'Quay lại 7 dự án',
       caseStudyCounter: 'Hồ sơ',
       artisticTypePrefix: 'Kiểu chữ nghệ thuật:',
       primaryPlateLabel: '01 · Sản phẩm & Bao bì chính',
@@ -166,7 +168,7 @@ export const UI_TEXT = {
       bio1: 'Là một người yêu thích sáng tạo và có niềm đam mê với thiết kế đồ họa. Tôi luôn hứng thú với việc khám phá những ý tưởng mới, kết hợp màu sắc, hình ảnh và typography để tạo nên những sản phẩm thiết kế mang tính thẩm mỹ và truyền tải thông điệp hiệu quả.',
       bio2: 'Đối với tôi, thiết kế không chỉ đơn thuần là tạo ra những hình ảnh đẹp, mà còn là cách kể một câu chuyện, thể hiện cảm xúc và tạo nên sự kết nối thông qua ngôn ngữ thị giác.',
       bio3: 'Không ngừng học hỏi, trải nghiệm và phát triển tư duy sáng tạo để hoàn thiện bản thân qua từng dự án.',
-      exploreCta: 'Xem 6 hồ sơ dự án',
+      exploreCta: 'Xem 7 hồ sơ dự án',
       connectCta: 'Kết nối với tôi',
       avatarAlt: 'Ảnh đại diện Trịnh Tiến Đạt',
       processEyebrow: 'Phương pháp thực hành',
@@ -189,7 +191,7 @@ export const UI_TEXT = {
     footer: {
       copyright: '© 2026 Trịnh Tiến Đạt · Graphic Designer.',
       navAria: 'Liên kết chân trang',
-      featuredLink: '6 Dự án tiêu biểu',
+      featuredLink: '7 Dự án tiêu biểu',
     },
   },
   en: {
@@ -208,7 +210,7 @@ export const UI_TEXT = {
     },
     curtain: {
       portfolioEyebrow: 'Trinh Tien Dat · Portfolio',
-      sixProjectsTitle: '06 Case Studies',
+      sixProjectsTitle: '07 Case Studies',
       homeTitle: 'Home',
       aboutEyebrow: 'Trinh Tien Dat · Graphic Design',
       processTitle: '4-Stage Process',
@@ -218,7 +220,7 @@ export const UI_TEXT = {
     hero: {
       headline: 'Crafting distinctive brand identities through material, typography, and character.',
       subtitle: 'I am Trinh Tien Dat, Graphic Designer',
-      exploreCta: 'Explore 6 Projects',
+      exploreCta: 'Explore 7 Projects',
       quickViewPrefix: 'Quick view',
       spotlightPrefix: 'Spotlight',
       openSpotlightAria: 'Quick open spotlight project',
@@ -234,7 +236,7 @@ export const UI_TEXT = {
     },
     gallery: {
       eyebrow: 'Selected Works · 2024 – 2026',
-      heading: 'Six Brand Identity Case Studies',
+      heading: 'Seven Brand Identity Case Studies',
       description:
         'Each project is shaped by an expressive display typeface and a signature high-contrast palette, reflecting the true character of the brand.',
       filterAria: 'Filter projects by discipline',
@@ -246,7 +248,7 @@ export const UI_TEXT = {
       cta: 'View Case Study',
     },
     detail: {
-      backToWorks: 'Back to 6 projects',
+      backToWorks: 'Back to 7 projects',
       caseStudyCounter: 'Case Study',
       artisticTypePrefix: 'Display Typeface:',
       primaryPlateLabel: '01 · Flagship Product & Packaging',
@@ -280,7 +282,7 @@ export const UI_TEXT = {
       bio1: 'I am a creative practitioner with a deep passion for graphic design. I thrive on exploring fresh concepts—combining color, imagery, and typography to craft visual systems that feel tactile, memorable, and purposeful.',
       bio2: 'To me, design is never merely about making attractive visuals; it is a way to tell a story, evoke emotion, and build lasting resonance through visual language.',
       bio3: 'Continuously learning, experimenting, and sharpening creative thinking across every commission.',
-      exploreCta: 'Explore 6 Case Studies',
+      exploreCta: 'Explore 7 Case Studies',
       connectCta: 'Connect with me',
       avatarAlt: 'Portrait of Trinh Tien Dat',
       processEyebrow: 'Practice Methodology',
@@ -303,7 +305,7 @@ export const UI_TEXT = {
     footer: {
       copyright: '© 2026 Trinh Tien Dat · Graphic Designer.',
       navAria: 'Footer links',
-      featuredLink: '6 Featured Projects',
+      featuredLink: '7 Featured Projects',
     },
   },
 } as const;

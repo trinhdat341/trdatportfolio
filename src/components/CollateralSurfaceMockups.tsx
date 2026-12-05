@@ -279,6 +279,7 @@ export function CollateralSurfaceMockups({
     const isTramMayStationery = project.id === 'tram-may' && Boolean(customStationeryPath);
     const isDatDoStationery = project.id === 'dat-do' && Boolean(customStationeryPath);
     const isVongAmStationery = project.id === 'vong-am' && Boolean(customStationeryPath);
+    const isSkycampingStationery = project.id === 'skycamping' && Boolean(customStationeryPath);
 
     if (isKhoraStationery) {
       return (
@@ -1244,6 +1245,205 @@ export function CollateralSurfaceMockups({
       );
     }
 
+    if (isSkycampingStationery) {
+      return (
+        <RealPhotoFrame
+          project={project}
+          imagePath={customStationeryPath}
+          imageAlt={`Ảnh thực tế bộ thẻ thành viên, thẻ treo hành lý du lịch, bảng định danh kim loại và thẻ độ cao ${project.brandName}`}
+        >
+          {/* 1. Top-Left Deep Forest-Pine Heavy Cotton Member Card (17.7%..47.8% x 15.4%..40.8%) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute flex flex-col justify-between px-[1.9cqw] py-[1.6cqw]"
+            style={{
+              left: '17.7%',
+              top: '15.4%',
+              width: '30.1%',
+              height: '25.4%',
+              color: '#ECF4F6',
+            }}
+          >
+            <div className="flex items-center justify-between font-shell-mono font-bold" style={{ fontSize: '0.52cqw', color: '#7DD3FC' }}>
+              <span>THẺ THÀNH VIÊN · 1.450M</span>
+              <span>#SCP-01</span>
+            </div>
+
+            <div className="flex items-center gap-[1.0cqw]">
+              <ProjectLogo
+                projectId={project.id}
+                inkColor="#ECF4F6"
+                accentColor="#7DD3FC"
+                surfaceColor="#1E4634"
+                decorative
+                className="h-[4.4cqw] w-[4.4cqw] shrink-0"
+              />
+              <div className="min-w-0">
+                <div
+                  className="font-bold leading-[1.02]"
+                  style={{ fontFamily: project.artisticFontFamily, letterSpacing: project.artisticFontTracking, fontSize: '1.35cqw' }}
+                >
+                  SKYCAMPING
+                </div>
+                <div className="font-shell-mono font-semibold tracking-[0.12em]" style={{ fontSize: '0.58cqw', color: '#7DD3FC' }}>
+                  ADVENTURE
+                </div>
+              </div>
+            </div>
+
+            <div className="font-shell-mono flex justify-between border-t pt-[0.5cqw] opacity-85" style={{ borderColor: 'rgba(236, 244, 246, 0.22)', fontSize: '0.5cqw' }}>
+              <span>MỘC CHÂU · SƠN LA</span>
+              <span>hanhtrinh@skycamping.vn</span>
+            </div>
+          </div>
+
+          {/* 2. Bottom-Left Pastel Sky-Blue Luggage Hangtag below brass eyelet (30.7%..47.8% x 52.9%..92.7%) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute flex flex-col items-center justify-between px-[1.2cqw] pb-[1.5cqw] pt-[7.6cqw] text-center"
+            style={{
+              left: '30.7%',
+              top: '52.9%',
+              width: '17.1%',
+              height: '39.8%',
+              mixBlendMode: 'multiply',
+              opacity: 0.92,
+              color: '#0F3931',
+            }}
+          >
+            <div className="font-shell-mono font-bold" style={{ fontSize: '0.48cqw', color: '#0369A1' }}>
+              THẺ TREO HÀNH LÝ
+            </div>
+
+            <div className="flex flex-col items-center">
+              <ProjectLogo
+                projectId={project.id}
+                inkColor="#0F3931"
+                accentColor="#0369A1"
+                surfaceColor="#B6D1E4"
+                decorative
+                className="h-[5.2cqw] w-[5.2cqw]"
+              />
+              <div
+                className="mt-[0.65cqw] font-bold leading-none"
+                style={{ fontFamily: project.artisticFontFamily, letterSpacing: project.artisticFontTracking, fontSize: '1.12cqw' }}
+              >
+                SKYCAMPING
+              </div>
+              <div className="font-shell-mono mt-[0.25cqw] font-bold" style={{ fontSize: '0.48cqw', color: '#0369A1' }}>
+                MỘC CHÂU · 1.450M
+              </div>
+            </div>
+
+            <div className="font-shell-mono w-full border-t pt-[0.55cqw]" style={{ borderColor: 'rgba(15, 57, 49, 0.24)', fontSize: '0.46cqw' }}>
+              {project.collateralSpecs.staffRoleLabel}
+            </div>
+          </div>
+
+          {/* 3. Top-Right Brushed Aluminum Metallic Identification Plate inside 4 corner rivets (52.7%..83.5% x 24.4%..50.0%) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute flex flex-col justify-between px-[2.5cqw] py-[1.9cqw]"
+            style={{
+              left: '52.7%',
+              top: '24.4%',
+              width: '30.8%',
+              height: '25.6%',
+              mixBlendMode: 'multiply',
+              opacity: 0.88,
+              color: '#132A24',
+            }}
+          >
+            <div className="flex items-center justify-between border-b pb-[0.5cqw] font-shell-mono font-bold" style={{ borderColor: 'rgba(19, 42, 36, 0.25)', fontSize: '0.5cqw' }}>
+              <span>BẢNG ĐỊNH DANH KIM LOẠI</span>
+              <span style={{ color: '#0369A1' }}>20°50&apos;N 104°38&apos;E</span>
+            </div>
+
+            <div className="flex items-center gap-[0.95cqw]">
+              <ProjectLogo
+                projectId={project.id}
+                inkColor="#132A24"
+                accentColor="#0369A1"
+                surfaceColor="#C8CDD1"
+                decorative
+                className="h-[4.0cqw] w-[4.0cqw] shrink-0"
+              />
+              <div className="min-w-0">
+                <div
+                  className="font-bold leading-none"
+                  style={{ fontFamily: project.artisticFontFamily, letterSpacing: project.artisticFontTracking, fontSize: '1.3cqw' }}
+                >
+                  {project.brandName}
+                </div>
+                <div className="font-shell-mono mt-[0.28cqw] font-semibold" style={{ fontSize: '0.52cqw', color: '#0369A1' }}>
+                  TRẠM CẮM TRẠI CAO NGUYÊN MỘC CHÂU
+                </div>
+              </div>
+            </div>
+
+            <div className="font-shell-mono flex items-center justify-between border-t pt-[0.5cqw]" style={{ borderColor: 'rgba(19, 42, 36, 0.25)', fontSize: '0.48cqw' }}>
+              <span>RỪNG THÔNG BẢN ÁNG · SƠN LA</span>
+              <span className="font-bold">SCP · 01</span>
+            </div>
+          </div>
+
+          {/* 4. Bottom-Right Crisp Ivory Cotton Mountain Elevation Pass Card (52.7%..83.4% x 56.2%..81.7%) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute flex flex-col justify-between px-[1.9cqw] py-[1.6cqw]"
+            style={{
+              left: '52.7%',
+              top: '56.2%',
+              width: '30.7%',
+              height: '25.5%',
+              mixBlendMode: 'multiply',
+              opacity: 0.93,
+              color: '#0F3931',
+            }}
+          >
+            <div className="flex items-center justify-between border-b pb-[0.5cqw]" style={{ borderColor: 'rgba(15, 57, 49, 0.22)' }}>
+              <div>
+                <div className="font-shell-mono font-bold" style={{ fontSize: '0.54cqw', color: '#0369A1' }}>
+                  THẺ ĐỘ CAO · MỘC CHÂU
+                </div>
+                <div className="font-bold leading-none mt-[0.15cqw]" style={{ fontFamily: project.artisticFontFamily, fontSize: '1.08cqw' }}>
+                  SKYCAMPING ADVENTURE
+                </div>
+              </div>
+              <ProjectLogo
+                projectId={project.id}
+                inkColor="#0F3931"
+                accentColor="#0369A1"
+                surfaceColor="#F6F3EA"
+                decorative
+                className="h-[2.8cqw] w-[2.8cqw] shrink-0"
+              />
+            </div>
+
+            <div className="grid grid-cols-3 gap-[0.55cqw] font-shell-mono">
+              <div className="rounded-[0.25cqw] border px-[0.5cqw] py-[0.4cqw]" style={{ borderColor: 'rgba(15, 57, 49, 0.2)' }}>
+                <div style={{ fontSize: '0.44cqw', color: '#0369A1' }}>BẢN ÁNG</div>
+                <div className="font-bold mt-[0.15cqw]" style={{ fontSize: '0.72cqw' }}>1.050M</div>
+              </div>
+              <div className="rounded-[0.25cqw] border px-[0.5cqw] py-[0.4cqw]" style={{ borderColor: 'rgba(3, 105, 161, 0.45)', backgroundColor: 'rgba(3, 105, 161, 0.08)' }}>
+                <div style={{ fontSize: '0.44cqw', color: '#0369A1' }}>TRẠM MÂY</div>
+                <div className="font-bold mt-[0.15cqw]" style={{ fontSize: '0.72cqw' }}>1.450M</div>
+              </div>
+              <div className="rounded-[0.25cqw] border px-[0.5cqw] py-[0.4cqw]" style={{ borderColor: 'rgba(15, 57, 49, 0.2)' }}>
+                <div style={{ fontSize: '0.44cqw', color: '#0369A1' }}>PHA LUÔNG</div>
+                <div className="font-bold mt-[0.15cqw]" style={{ fontSize: '0.72cqw' }}>2.000M</div>
+              </div>
+            </div>
+
+            <div className="font-shell-mono flex justify-between border-t pt-[0.5cqw]" style={{ borderColor: 'rgba(15, 57, 49, 0.22)', fontSize: '0.48cqw' }}>
+              <span>{project.collateralSpecs.editionTag}</span>
+              <span className="font-bold" style={{ color: '#0369A1' }}>20.84°N</span>
+            </div>
+          </div>
+        </RealPhotoFrame>
+      );
+    }
+
     return (
       <RealPhotoFrame
         project={project}
@@ -1515,6 +1715,7 @@ export function CollateralSurfaceMockups({
   const isTramMayLetterhead = project.id === 'tram-may' && Boolean(customLetterheadPath);
   const isKhoi09Letterhead = project.id === 'khoi-09' && Boolean(customLetterheadPath);
   const isVongAmLetterhead = project.id === 'vong-am' && Boolean(customLetterheadPath);
+  const isSkycampingLetterhead = project.id === 'skycamping' && Boolean(customLetterheadPath);
 
   return (
     <RealPhotoFrame
@@ -1529,15 +1730,17 @@ export function CollateralSurfaceMockups({
               ? `Ảnh thực tế tài liệu thông số chiếu sáng công trình chuẩn A4 của ${project.brandName} trên bàn bê tông than bên khối đèn chữ L, thước kẹp, mẫu thẻ vàng và ê-ke đồng thau`
               : isVongAmLetterhead
                 ? `Ảnh thực tế thông cáo phát hành lưu trữ âm thanh chuẩn A4 của ${project.brandName} bên đĩa than 180g xanh coban và cục chặn đĩa nhôm phay`
-                : `Ảnh thực tế tiêu đề thư A4 và tài liệu vật liệu ${project.brandName} trên bàn thiết kế`
+                : isSkycampingLetterhead
+                  ? `Ảnh thực tế cẩm nang hành trình Mộc Châu chuẩn A4 của ${project.brandName} trên bàn gỗ bên cốc cà phê dã ngoại, la bàn đồng, lá chè tươi và móc leo núi`
+                  : `Ảnh thực tế tiêu đề thư A4 và tài liệu vật liệu ${project.brandName} trên bàn thiết kế`
       }
       imageClassName={customLetterheadPath ? '' : photoFilterClass}
     >
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute flex flex-col justify-between ${
-          isVongAmLetterhead
-            ? 'px-[2.2cqw] py-[2.4cqw]'
+          isVongAmLetterhead || isSkycampingLetterhead
+            ? 'px-[2.2cqw] py-[2.2cqw]'
             : isKhoraLetterhead || isKhoi09Letterhead
               ? 'px-[2.5cqw] py-[2.8cqw]'
               : 'px-[3.0cqw] py-[3.4cqw]'
@@ -1583,15 +1786,24 @@ export function CollateralSurfaceMockups({
                       color: colors.printInk,
                       opacity: 0.94,
                     }
-                  : {
-                      left: '28.9%',
-                      top: '10.0%',
-                      width: '42.1%',
-                      height: '79.2%',
-                      mixBlendMode: 'multiply',
-                      color: colors.printInk,
-                      opacity: 0.93,
-                    }
+                  : isSkycampingLetterhead
+                    ? {
+                        left: '10.1%',
+                        top: '12.3%',
+                        width: '40.0%',
+                        height: '75.5%',
+                        color: colors.printInk,
+                        opacity: 0.96,
+                      }
+                    : {
+                        left: '28.9%',
+                        top: '10.0%',
+                        width: '42.1%',
+                        height: '79.2%',
+                        mixBlendMode: 'multiply',
+                        color: colors.printInk,
+                        opacity: 0.93,
+                      }
         }
       >
         {pattern === 'apothecary-seal' ? (
@@ -1833,6 +2045,113 @@ export function CollateralSurfaceMockups({
             <div className="font-shell-mono flex justify-between border-t pt-[0.9cqw]" style={{ borderColor: 'rgba(6, 78, 59, 0.25)', fontSize: '0.72cqw' }}>
               <span>{project.collateralSpecs.studioAddress}</span>
               <span>{project.collateralSpecs.contactPhone}</span>
+            </div>
+          </div>
+        ) : pattern === 'alpine-horizon' ? (
+          /* SKYCAMPING ADVENTURE: Unique Photo-Editorial Moc Chau Expedition Dossier & Timeline (Left-Anchored Veranda Desk A4) */
+          <div className="flex h-full flex-col justify-between gap-[1.0cqw]">
+            {/* Top Editorial Masthead */}
+            <div className="flex items-center justify-between border-b border-[#0F3931]/22 pb-[0.9cqw]">
+              <div>
+                <div className="font-shell-mono font-bold tracking-[0.14em]" style={{ fontSize: '0.52cqw', color: '#0369A1' }}>
+                  MỘC CHÂU EXPEDITION DOSSIER · #01
+                </div>
+                <div
+                  className="mt-[0.2cqw] font-bold leading-none"
+                  style={{ fontFamily: project.artisticFontFamily, letterSpacing: project.artisticFontTracking, fontSize: '1.42cqw', color: '#0F3931' }}
+                >
+                  {project.brandName}
+                </div>
+              </div>
+              <ProjectLogo
+                projectId={project.id}
+                inkColor="#0F3931"
+                accentColor="#0369A1"
+                surfaceColor="transparent"
+                decorative
+                className="h-[3.6cqw] w-[3.6cqw] shrink-0"
+              />
+            </div>
+
+            {/* Real Embedded Mộc Châu Glamping Photography Band */}
+            <div className="relative h-[10.8cqw] w-full overflow-hidden rounded-[0.45cqw] border border-[#0F3931]/16">
+              <img
+                src="./src/assets/images/skycamping_banner_mocchau_1796496194146.jpg"
+                alt=""
+                referrerPolicy="no-referrer"
+                className="h-full w-full object-cover object-center"
+              />
+              <div
+                className="absolute inset-x-0 bottom-0 h-[48%]"
+                style={{
+                  background: 'linear-gradient(0deg, rgba(15, 57, 49, 0.88) 0%, transparent 100%)',
+                }}
+              />
+              <div className="font-shell-mono absolute bottom-[0.55cqw] left-[0.8cqw] right-[0.8cqw] flex items-center justify-between text-[0.54cqw] font-bold text-[#F8FCFE]">
+                <span>BẢN ÁNG · PHA LUÔNG</span>
+                <span className="text-[#BAE6FD]">1.450M · 20°50&apos;N 104°38&apos;E</span>
+              </div>
+            </div>
+
+            {/* 2-Column Narrative + Vertical Chronological Route Timeline */}
+            <div className="grid flex-1 grid-cols-12 items-start gap-[1.1cqw] py-[0.3cqw]">
+              <div className="col-span-6 flex h-full flex-col justify-between">
+                <div>
+                  <div className="font-bold leading-snug" style={{ fontFamily: project.artisticFontFamily, fontSize: '1.16cqw', color: '#0F3931' }}>
+                    {project.collateralSpecs.letterheadHeadline}
+                  </div>
+                  <p className="mt-[0.55cqw] leading-relaxed" style={{ fontSize: '0.7cqw', color: '#2C564D' }}>
+                    {project.collateralSpecs.letterheadBody}
+                  </p>
+                </div>
+
+                <div className="rounded-[0.35cqw] bg-[#0F3931]/8 px-[0.7cqw] py-[0.5cqw] font-shell-mono" style={{ fontSize: '0.52cqw', color: '#0F3931' }}>
+                  <span className="font-bold text-[#0369A1]">ĐIỂM ĐÓN:</span> Rừng Thông Bản Áng · 14°C
+                </div>
+              </div>
+
+              <div className="col-span-6 flex h-full flex-col justify-between border-l pl-[1.0cqw]" style={{ borderColor: 'rgba(15, 57, 49, 0.2)' }}>
+                <div className="font-shell-mono font-bold tracking-[0.12em]" style={{ fontSize: '0.52cqw', color: '#0369A1' }}>
+                  LỊCH TRÌNH CUNG ĐƯỜNG
+                </div>
+
+                <div className="my-auto space-y-[0.7cqw]">
+                  <div className="flex items-start gap-[0.45cqw]">
+                    <span className="mt-[0.22cqw] h-[0.42cqw] w-[0.42cqw] shrink-0 rounded-full bg-[#0369A1]" />
+                    <div className="leading-tight">
+                      <div className="font-shell-mono font-bold" style={{ fontSize: '0.54cqw', color: '#0369A1' }}>05:15</div>
+                      <div className="font-semibold" style={{ fontSize: '0.68cqw' }}>Đón biển mây đồi chè</div>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-[0.45cqw]">
+                    <span className="mt-[0.22cqw] h-[0.42cqw] w-[0.42cqw] shrink-0 rounded-full bg-[#0F3931]" />
+                    <div className="leading-tight">
+                      <div className="font-shell-mono font-bold" style={{ fontSize: '0.54cqw', color: '#0369A1' }}>08:30</div>
+                      <div className="font-semibold" style={{ fontSize: '0.68cqw' }}>Trek rừng thông Bản Áng</div>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-[0.45cqw]">
+                    <span className="mt-[0.22cqw] h-[0.42cqw] w-[0.42cqw] shrink-0 rounded-full bg-[#0369A1]" />
+                    <div className="leading-tight">
+                      <div className="font-shell-mono font-bold" style={{ fontSize: '0.54cqw', color: '#0369A1' }}>14:00</div>
+                      <div className="font-semibold" style={{ fontSize: '0.68cqw' }}>Chinh phục đỉnh Pha Luông</div>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-[0.45cqw]">
+                    <span className="mt-[0.22cqw] h-[0.42cqw] w-[0.42cqw] shrink-0 rounded-full bg-[#0F3931]" />
+                    <div className="leading-tight">
+                      <div className="font-shell-mono font-bold" style={{ fontSize: '0.54cqw', color: '#0369A1' }}>19:00</div>
+                      <div className="font-semibold" style={{ fontSize: '0.68cqw' }}>Lửa trại &amp; lều glamping</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Clean Contact Footer Strip */}
+            <div className="font-shell-mono flex items-center justify-between border-t pt-[0.65cqw]" style={{ borderColor: 'rgba(15, 57, 49, 0.24)', fontSize: '0.54cqw', color: '#2C564D' }}>
+              <span>{project.collateralSpecs.studioAddress}</span>
+              <span className="font-bold text-[#0369A1]">{project.collateralSpecs.contactPhone}</span>
             </div>
           </div>
         ) : (

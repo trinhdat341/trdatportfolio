@@ -1,6 +1,8 @@
 import { useState } from 'react';
-import { CASE_STUDIES, CaseStudy } from '../data/projects';
+import { CaseStudy } from '../data/projects';
+import { UI_TEXT } from '../i18n/translations';
 import { getProjectMockupPlan, ProjectMockupSlot } from '../utils/mockupInk';
+import { Language } from '../utils/region';
 import { ProjectHeroSceneMockup } from './ProjectHeroSceneMockup';
 import { CollateralSurfaceMockups } from './CollateralSurfaceMockups';
 import { ExtendedCollateralMockups } from './ExtendedCollateralMockups';
@@ -9,6 +11,8 @@ type MockupViewMode = 'all' | 'packaging-stationery' | 'space-digital';
 
 interface BrandCollateralMockupsProps {
   project: CaseStudy;
+  allProjects: CaseStudy[];
+  lang: Language;
 }
 
 function renderSlotMockup(
@@ -43,9 +47,14 @@ function renderSlotMockup(
   }
 }
 
-export function BrandCollateralMockups({ project }: BrandCollateralMockupsProps) {
+export function BrandCollateralMockups({
+  project,
+  allProjects,
+  lang,
+}: BrandCollateralMockupsProps) {
   const [viewMode, setViewMode] = useState<MockupViewMode>('all');
-  const plan = getProjectMockupPlan(project, CASE_STUDIES);
+  const plan = getProjectMockupPlan(project, allProjects, lang);
+  const t = UI_TEXT[lang].collateral;
 
   const visibleSlots = plan.slots.filter(
     (slot) => viewMode === 'all' || slot.group === viewMode
@@ -65,14 +74,14 @@ export function BrandCollateralMockups({ project }: BrandCollateralMockupsProps)
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold tracking-wide" style={{ color: project.palette.accent }}>
-            04. Hệ thống ấn phẩm & Ứng dụng thực tế (02 – 08)
+            {t.eyebrow}
           </p>
           <h2
             id={`collateral-heading-${project.id}`}
             className="font-shell-display mt-1 text-xl font-bold lg:text-2xl"
             style={{ color: project.palette.ink }}
           >
-            Ứng dụng thực tế
+            {t.heading}
           </h2>
           <p className="mt-1.5 text-xs leading-relaxed" style={{ color: project.palette.inkMuted }}>
             {summaryLine}
@@ -81,7 +90,7 @@ export function BrandCollateralMockups({ project }: BrandCollateralMockupsProps)
 
         <div
           role="group"
-          aria-label="Chọn nhóm ấn phẩm bộ nhận diện"
+          aria-label={t.filterAria}
           className="flex flex-wrap items-center gap-1 self-start rounded-lg border p-1 lg:self-auto lg:shrink-0"
           style={{
             borderColor: project.palette.border,
@@ -102,7 +111,7 @@ export function BrandCollateralMockups({ project }: BrandCollateralMockupsProps)
                 : { color: project.palette.inkMuted }
             }
           >
-            Toàn bộ (07)
+            {t.filterAll}
           </button>
           <button
             type="button"
@@ -118,7 +127,7 @@ export function BrandCollateralMockups({ project }: BrandCollateralMockupsProps)
                 : { color: project.palette.inkMuted }
             }
           >
-            Bao bì & Văn phòng
+            {t.filterPackaging}
           </button>
           <button
             type="button"
@@ -134,7 +143,7 @@ export function BrandCollateralMockups({ project }: BrandCollateralMockupsProps)
                 : { color: project.palette.inkMuted }
             }
           >
-            Số hóa & Không gian
+            {t.filterSpaceDigital}
           </button>
         </div>
       </div>

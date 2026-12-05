@@ -1,27 +1,34 @@
 import { useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Copy } from 'lucide-react';
 import { CaseStudy } from '../data/projects';
+import { UI_TEXT } from '../i18n/translations';
+import { Language } from '../utils/region';
 import { ProjectLogo } from './ProjectLogo';
 import { BrandedProductMockup } from './BrandedProductMockup';
 import { BrandCollateralMockups } from './BrandCollateralMockups';
 
 interface CaseStudyDetailProps {
   project: CaseStudy;
+  allProjects: CaseStudy[];
   prevProject: CaseStudy | null;
   nextProject: CaseStudy | null;
+  lang: Language;
   onBack: () => void;
   onSelectProject: (id: string) => void;
 }
 
 export function CaseStudyDetail({
   project,
+  allProjects,
   prevProject,
   nextProject,
+  lang,
   onBack,
   onSelectProject,
 }: CaseStudyDetailProps) {
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
   const [showLogoGrid, setShowLogoGrid] = useState(true);
+  const t = UI_TEXT[lang].detail;
 
   const handleCopyHex = async (hex: string) => {
     try {
@@ -44,11 +51,13 @@ export function CaseStudyDetail({
           className="inline-flex items-center gap-2 text-sm font-semibold text-[#F5F4EF] whitespace-nowrap shrink-0 cursor-pointer transition-opacity duration-150 hover:opacity-75"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>Quay lại 6 dự án</span>
+          <span>{t.backToWorks}</span>
         </button>
 
         <div className="flex items-center gap-3 text-xs font-medium text-[#A1A6B0]">
-          <span className="font-shell-mono">Hồ sơ {project.index} / 06</span>
+          <span className="font-shell-mono">
+            {t.caseStudyCounter} {project.index} / 06
+          </span>
           <span aria-hidden="true">·</span>
           <span>{project.clientLocation}</span>
           <span aria-hidden="true">·</span>
@@ -70,7 +79,9 @@ export function CaseStudyDetail({
           <div className="flex flex-wrap items-center gap-3 text-xs font-medium" style={{ color: project.palette.inkMuted }}>
             <span>{project.categoryLabel}</span>
             <span aria-hidden="true">·</span>
-            <span>Kiểu chữ nghệ thuật: {project.artisticFontName}</span>
+            <span>
+              {t.artisticTypePrefix} {project.artisticFontName}
+            </span>
           </div>
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-6">
@@ -130,7 +141,7 @@ export function CaseStudyDetail({
                 {project.imageAlt}
               </span>
               <span className="font-shell-mono shrink-0" style={{ color: project.palette.inkMuted }}>
-                01 · Sản phẩm & Bao bì chính
+                {t.primaryPlateLabel}
               </span>
             </div>
           </div>
@@ -144,7 +155,7 @@ export function CaseStudyDetail({
           {/* Left: Live Artistic Typography Specimen */}
           <div className="lg:col-span-7">
             <p className="text-xs font-semibold tracking-wide" style={{ color: project.palette.accent }}>
-              01. Nghệ thuật kiểu chữ — {project.artisticFontName}
+              {t.typeSectionPrefix} {project.artisticFontName}
             </p>
             <p className="mt-1 text-xs" style={{ color: project.palette.inkMuted }}>
               {project.artisticFontStyle}
@@ -175,7 +186,7 @@ export function CaseStudyDetail({
                   color: project.palette.inkMuted,
                 }}
               >
-                A Ă Â B C D Đ E Ê G H I K L M N O Ô Ơ P Q R S T U Ư V X Y · 0123456789
+                {t.glyphStrip}
               </p>
             </div>
           </div>
@@ -183,10 +194,10 @@ export function CaseStudyDetail({
           {/* Right: Contrasting Color Palette Inspector */}
           <div className="lg:col-span-5">
             <p className="text-xs font-semibold tracking-wide" style={{ color: project.palette.accent }}>
-              02. Bảng màu
+              {t.paletteHeading}
             </p>
             <p className="mt-1 text-xs" style={{ color: project.palette.inkMuted }}>
-              Nhấn vào từng ô màu để sao chép mã HEX.
+              {t.paletteHint}
             </p>
             <div className="mt-5 flex flex-col gap-3">
               {project.swatches.map((swatch) => {
@@ -208,7 +219,7 @@ export function CaseStudyDetail({
                       <div className="text-xs opacity-80">{swatch.role}</div>
                     </div>
                     <div className="font-shell-mono flex items-center gap-1.5 text-xs font-semibold">
-                      <span>{isCopied ? 'Đã chép' : swatch.hex}</span>
+                      <span>{isCopied ? t.copied : swatch.hex}</span>
                       {isCopied ? (
                         <Check className="h-3.5 w-3.5" aria-hidden="true" />
                       ) : (
@@ -230,7 +241,7 @@ export function CaseStudyDetail({
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <p className="text-xs font-semibold tracking-wide" style={{ color: project.palette.accent }}>
-                03. Phân tích Logo & Hình khối
+                {t.logoHeading}
               </p>
               <h2 className="font-shell-display mt-1 text-xl font-bold" style={{ color: project.palette.ink }}>
                 {project.logoAnalysis.conceptTitle}
@@ -240,7 +251,7 @@ export function CaseStudyDetail({
             {/* Construction Grid Toggle */}
             <div
               role="group"
-              aria-label="Chế độ hiển thị lưới logo"
+              aria-label={t.logoGridAria}
               className="flex items-center gap-1 rounded-lg border p-1"
               style={{ borderColor: project.palette.border }}
             >
@@ -258,7 +269,7 @@ export function CaseStudyDetail({
                     : { color: project.palette.inkMuted }
                 }
               >
-                Lưới dựng hình
+                {t.gridOn}
               </button>
               <button
                 type="button"
@@ -274,7 +285,7 @@ export function CaseStudyDetail({
                     : { color: project.palette.inkMuted }
                 }
               >
-                Hoàn thiện
+                {t.gridOff}
               </button>
             </div>
           </div>
@@ -312,7 +323,7 @@ export function CaseStudyDetail({
               >
                 <div>
                   <span className="font-semibold" style={{ color: project.palette.ink }}>
-                    Tỷ lệ dựng hình:{' '}
+                    {t.geometryLabel}{' '}
                   </span>
                   <span style={{ color: project.palette.inkMuted }}>
                     {project.logoAnalysis.geometryRule}
@@ -320,7 +331,7 @@ export function CaseStudyDetail({
                 </div>
                 <div>
                   <span className="font-semibold" style={{ color: project.palette.ink }}>
-                    Vùng an toàn:{' '}
+                    {t.clearspaceLabel}{' '}
                   </span>
                   <span style={{ color: project.palette.inkMuted }}>
                     {project.logoAnalysis.clearspaceRule}
@@ -333,7 +344,7 @@ export function CaseStudyDetail({
                 style={{ borderColor: project.palette.border }}
               >
                 <p className="text-xs font-semibold" style={{ color: project.palette.ink }}>
-                  Ứng dụng thực tế của biểu trưng
+                  {t.usageHeading}
                 </p>
                 <ul className="mt-2.5 flex flex-col gap-2">
                   {project.logoAnalysis.usageVariants.map((variant, idx) => (
@@ -355,7 +366,7 @@ export function CaseStudyDetail({
         </div>
 
         {/* Section 04: Expanded Full Brand Identity Collateral & Mockup Suite */}
-        <BrandCollateralMockups project={project} />
+        <BrandCollateralMockups project={project} allProjects={allProjects} lang={lang} />
       </div>
 
       {/* Editorial Narrative Section on Dark Gallery Card */}
@@ -363,7 +374,7 @@ export function CaseStudyDetail({
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-12">
           <div>
             <h2 className="font-shell-display text-xl font-bold text-[#F5F4EF]">
-              Bối cảnh & Thách thức
+              {t.challengeHeading}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-[#B8BCC6]">
               {project.challenge}
@@ -372,7 +383,7 @@ export function CaseStudyDetail({
 
           <div className="border-t border-white/10 pt-8 md:border-l md:border-t-0 md:pl-10 md:pt-0 lg:pl-12">
             <h2 className="font-shell-display text-xl font-bold text-[#F5F4EF]">
-              Định hướng sáng tạo
+              {t.directionHeading}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-[#B8BCC6]">
               {project.direction}
@@ -391,7 +402,7 @@ export function CaseStudyDetail({
           >
             <div>
               <span className="text-xs font-medium text-[#A1A6B0]">
-                Dự án trước · {prevProject.index}
+                {t.prevPrefix} · {prevProject.index}
               </span>
               <div
                 className="mt-1 text-2xl font-bold text-[#F5F4EF]"
@@ -415,7 +426,7 @@ export function CaseStudyDetail({
           >
             <div>
               <span className="text-xs font-medium text-[#A1A6B0]">
-                Dự án tiếp theo · {nextProject.index}
+                {t.nextPrefix} · {nextProject.index}
               </span>
               <div
                 className="mt-1 text-2xl font-bold text-[#F5F4EF]"

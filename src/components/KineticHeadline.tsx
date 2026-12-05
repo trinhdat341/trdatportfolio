@@ -63,6 +63,25 @@ export function KineticHeadline({
   const disabledRef = useRef(false);
 
   useEffect(() => {
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+    wordRefs.current = wordRefs.current.slice(0, words.length);
+    metricsRef.current = [];
+    statesRef.current = words.map(() => ({
+      y: 0,
+      rotate: 0,
+      scale: 1,
+      glow: 0,
+      targetY: 0,
+      targetRotate: 0,
+      targetScale: 1,
+      targetGlow: 0,
+    }));
+  }, [words]);
+
+  useEffect(() => {
     if (typeof window === 'undefined') return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const coarse = window.matchMedia('(pointer: coarse)').matches;

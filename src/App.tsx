@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  CASE_STUDIES,
-  CATEGORY_FILTERS,
-  ProjectCategory,
-} from './data/projects';
+import { ProjectCategory } from './data/projects';
+import { getLocalizedProjects } from './i18n/projectsEn';
+import { CATEGORY_FILTERS_I18N, UI_TEXT } from './i18n/translations';
+import { useRegionLanguage } from './utils/region';
 import {
   filterProjects,
   getAdjacentProjects,
@@ -25,6 +24,7 @@ import { BrandAuraBackground } from './components/BrandAuraBackground';
 import { CREST_RGB_BY_PROJECT } from './components/KineticHeadline';
 
 export default function App() {
+  const { lang, setLanguage, showLanguageToggle } = useRegionLanguage();
   const [activePage, setActivePage] = useState<ActivePage>('works');
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('all');
@@ -44,22 +44,27 @@ export default function App() {
     return () => clearTransitionTimers();
   }, []);
 
+  const localizedProjects = useMemo(() => getLocalizedProjects(lang), [lang]);
+  const categoryFilters = CATEGORY_FILTERS_I18N[lang];
+  const curtainText = UI_TEXT[lang].curtain;
+  const galleryText = UI_TEXT[lang].gallery;
+
   const visibleProjects = useMemo(
-    () => filterProjects(CASE_STUDIES, activeCategory),
-    [activeCategory]
+    () => filterProjects(localizedProjects, activeCategory),
+    [localizedProjects, activeCategory]
   );
 
   const selectedProject = useMemo(
-    () => getProjectById(CASE_STUDIES, selectedProjectId),
-    [selectedProjectId]
+    () => getProjectById(localizedProjects, selectedProjectId),
+    [localizedProjects, selectedProjectId]
   );
 
   const adjacent = useMemo(
     () =>
       selectedProject
-        ? getAdjacentProjects(CASE_STUDIES, selectedProject.id)
+        ? getAdjacentProjects(localizedProjects, selectedProject.id)
         : { prev: null, next: null },
-    [selectedProject]
+    [localizedProjects, selectedProject]
   );
 
   const scrollToElement = (id: string, behavior: ScrollBehavior = 'smooth') => {
@@ -149,8 +154,8 @@ export default function App() {
         surface: '#141518',
         ink: '#F7F7F5',
         accent: '#D9B36C',
-        eyebrow: 'Trịnh Tiến Đạt · Portfolio',
-        title: anchorId === 'case-studies' ? '06 Hồ Sơ Dự Án' : 'Trang Chủ',
+        eyebrow: curtainText.portfolioEyebrow,
+        title: anchorId === 'case-studies' ? curtainText.sixProjectsTitle : curtainText.homeTitle,
       },
       () => {
         setSelectedProjectId(null);
@@ -174,8 +179,8 @@ export default function App() {
         surface: '#141518',
         ink: '#F7F7F5',
         accent: '#D9B36C',
-        eyebrow: 'Trịnh Tiến Đạt · Graphic Design',
-        title: anchorId === 'quy-trinh' ? 'Quy Trình 4 Giai Đoạn' : 'Giới Thiệu Studio',
+        eyebrow: curtainText.aboutEyebrow,
+        title: anchorId === 'quy-trinh' ? curtainText.processTitle : curtainText.aboutTitle,
       },
       () => {
         setSelectedProjectId(null);
@@ -186,7 +191,7 @@ export default function App() {
   };
 
   const handleSelectProject = (id: string) => {
-    const targetProject = getProjectById(CASE_STUDIES, id);
+    const targetProject = getProjectById(localizedProjects, id);
     if (!targetProject || selectedProjectId === id) {
       scrollToTopImmediate();
       return;
@@ -197,7 +202,7 @@ export default function App() {
         surface: targetProject.palette.surface,
         ink: targetProject.palette.ink,
         accent: targetProject.palette.accent,
-        eyebrow: `Hồ sơ ${targetProject.index} · ${targetProject.categoryLabel}`,
+        eyebrow: `${curtainText.caseStudyPrefix} ${targetProject.index} · ${targetProject.categoryLabel}`,
         title: targetProject.brandName,
         fontFamily: targetProject.artisticFontFamily,
         italic: targetProject.artisticFontItalic,
@@ -219,7 +224,7 @@ export default function App() {
   const activeAuraProject =
     selectedProject ??
     (activePage === 'works'
-      ? CASE_STUDIES[spotlightIndex] ?? CASE_STUDIES[0]
+      ? localizedProjects[spotlightIndex] ?? localizedProjects[0]
       : null);
 
   return (
@@ -234,6 +239,9 @@ export default function App() {
       <Header
         activePage={activePage}
         hasSelectedProject={Boolean(selectedProject)}
+        lang={lang}
+        showLanguageToggle={showLanguageToggle}
+        onChangeLang={setLanguage}
         onNavigateWorks={handleNavigateWorks}
         onNavigateAbout={handleNavigateAbout}
         onOpenContact={() => handleOpenContact()}
@@ -248,21 +256,25 @@ export default function App() {
           {selectedProject ? (
             <CaseStudyDetail
               project={selectedProject}
+              allProjects={localizedProjects}
               prevProject={adjacent.prev}
               nextProject={adjacent.next}
+              lang={lang}
               onBack={() => handleNavigateWorks('case-studies')}
               onSelectProject={handleSelectProject}
             />
           ) : activePage === 'about' ? (
             <AboutView
+              lang={lang}
               onExploreWorks={() => handleNavigateWorks('case-studies')}
               onOpenContact={() => handleOpenContact()}
             />
           ) : (
             <>
               <HeroSection
-                featuredProjects={CASE_STUDIES}
+                featuredProjects={localizedProjects}
                 spotlightIndex={spotlightIndex}
+                lang={lang}
                 onSpotlightChange={setSpotlightIndex}
                 onSelectProject={handleSelectProject}
                 onScrollToWorks={() => scrollToElement('case-studies')}
@@ -277,26 +289,26 @@ export default function App() {
                 <div className="flex flex-col gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between">
                   <div>
                     <p className="text-xs font-medium tracking-wide text-[#A1A6B0]">
-                      Tuyển tập tác phẩm chọn lọc · 2024 – 2026
+                      {galleryText.eyebrow}
                     </p>
                     <h2
                       id="works-heading"
                       className="font-shell-display mt-2 text-[clamp(1.85rem,3.2vw,2.75rem)] font-bold tracking-tight text-[#F5F4EF]"
                     >
-                      Sáu hồ sơ nhận diện thương hiệu
+                      {galleryText.heading}
                     </h2>
                     <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#B8BCC6]">
-                      Mỗi dự án được định hình bằng một kiểu chữ nghệ thuật riêng và cặp màu sắc tương phản đặc trưng, phản ánh đúng về câu chuyện thương hiệu.
+                      {galleryText.description}
                     </p>
                   </div>
 
                   {/* Interactive Filter Controls */}
                   <div
                     role="group"
-                    aria-label="Lọc dự án theo lĩnh vực"
+                    aria-label={galleryText.filterAria}
                     className="flex flex-wrap items-center gap-1.5 rounded-lg border border-white/12 bg-white/[0.05] p-1"
                   >
-                    {CATEGORY_FILTERS.map((filter) => {
+                    {categoryFilters.map((filter) => {
                       const isActive = activeCategory === filter.id;
                       return (
                         <button
@@ -326,6 +338,7 @@ export default function App() {
                     <CaseStudyCard
                       key={project.id}
                       project={project}
+                      lang={lang}
                       onSelect={handleSelectProject}
                     />
                   ))}
@@ -337,6 +350,7 @@ export default function App() {
 
         {/* Unified Contact Section available across all pages */}
         <ContactSection
+          lang={lang}
           prefillBrand={contactPrefillBrand}
           crestRgb={
             activeAuraProject
@@ -346,7 +360,7 @@ export default function App() {
         />
       </main>
 
-      <Footer onNavigateWorks={handleNavigateWorks} />
+      <Footer lang={lang} onNavigateWorks={handleNavigateWorks} />
     </div>
   );
 }

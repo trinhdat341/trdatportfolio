@@ -1,36 +1,12 @@
 import { ArrowRight } from 'lucide-react';
+import { PROCESS_STEPS_I18N, UI_TEXT } from '../i18n/translations';
+import { Language } from '../utils/region';
 
 interface AboutViewProps {
+  lang: Language;
   onExploreWorks: () => void;
   onOpenContact: () => void;
 }
-
-const PROCESS_STEPS = [
-  {
-    step: '01',
-    title: 'Khám phá',
-    description:
-      'Tìm hiểu thương hiệu, nghiên cứu thị trường, đối tượng và thu thập những chất liệu hình ảnh để hình thành định hướng sáng tạo.',
-  },
-  {
-    step: '02',
-    title: 'Định hình',
-    description:
-      'Phát triển ý tưởng chủ đạo, xây dựng ngôn ngữ thị giác, lựa chọn phong cách, màu sắc và kiểu chữ.',
-  },
-  {
-    step: '03',
-    title: 'Triển khai',
-    description:
-      'Hiện thực hóa concept thành các thiết kế cụ thể: logo, ấn phẩm, bao bì, hệ thống nhận diện và các ứng dụng.',
-  },
-  {
-    step: '04',
-    title: 'Hoàn thiện',
-    description:
-      'Kiểm tra tính nhất quán, tinh chỉnh chi tiết, hoàn thiện file thiết kế và trình bày sản phẩm cuối cùng.',
-  },
-];
 
 const CREATIVE_JOURNEY = [
   {
@@ -163,7 +139,10 @@ const BASIC_SKILLS: Array<
   },
 ];
 
-export function AboutView({ onExploreWorks, onOpenContact }: AboutViewProps) {
+export function AboutView({ lang, onExploreWorks, onOpenContact }: AboutViewProps) {
+  const t = UI_TEXT[lang].about;
+  const processSteps = PROCESS_STEPS_I18N[lang];
+
   return (
     <section className="mx-auto max-w-[1280px] px-6 py-12 lg:px-10 lg:py-16">
       {/* Intro Split */}
@@ -171,7 +150,7 @@ export function AboutView({ onExploreWorks, onOpenContact }: AboutViewProps) {
         <div className="lg:col-span-7 flex flex-col justify-center">
           <div>
             <p className="text-[15px] font-bold tracking-wide text-[#A1A6B0]">
-              Về tôi - Trịnh Tiến Đạt
+              {t.eyebrow}
             </p>
             <h1
               className="font-shell-display mt-3 text-[clamp(2.25rem,4vw,3.5rem)] font-bold leading-[1.08] tracking-tight text-[#F5F4EF]"
@@ -180,13 +159,13 @@ export function AboutView({ onExploreWorks, onOpenContact }: AboutViewProps) {
               Graphic Design
             </h1>
             <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-[#B8BCC6]">
-              Là một người yêu thích sáng tạo và có niềm đam mê với thiết kế đồ họa. Tôi luôn hứng thú với việc khám phá những ý tưởng mới, kết hợp màu sắc, hình ảnh và typography để tạo nên những sản phẩm thiết kế mang tính thẩm mỹ và truyền tải thông điệp hiệu quả.
+              {t.bio1}
             </p>
             <p className="mt-3.5 max-w-[60ch] text-base leading-relaxed text-[#B8BCC6]">
-              Đối với tôi, thiết kế không chỉ đơn thuần là tạo ra những hình ảnh đẹp, mà còn là cách kể một câu chuyện, thể hiện cảm xúc và tạo nên sự kết nối thông qua ngôn ngữ thị giác.
+              {t.bio2}
             </p>
             <p className="mt-3.5 max-w-[60ch] text-base leading-relaxed text-[#B8BCC6]">
-              Không ngừng học hỏi, trải nghiệm và phát triển tư duy sáng tạo để hoàn thiện bản thân qua từng dự án.
+              {t.bio3}
             </p>
           </div>
 
@@ -196,7 +175,7 @@ export function AboutView({ onExploreWorks, onOpenContact }: AboutViewProps) {
               onClick={onExploreWorks}
               className="inline-flex items-center gap-2 rounded-md bg-[#F5F4EF] px-6 py-3 text-sm font-semibold text-[#111214] cursor-pointer transition-colors duration-150 hover:bg-white"
             >
-              <span>Xem 6 hồ sơ dự án</span>
+              <span>{t.exploreCta}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
             <button
@@ -204,7 +183,7 @@ export function AboutView({ onExploreWorks, onOpenContact }: AboutViewProps) {
               onClick={onOpenContact}
               className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-[#F5F4EF] cursor-pointer transition-colors duration-150 hover:bg-white/[0.1]"
             >
-              <span>Kết nối với tôi</span>
+              <span>{t.connectCta}</span>
             </button>
           </div>
         </div>
@@ -214,7 +193,7 @@ export function AboutView({ onExploreWorks, onOpenContact }: AboutViewProps) {
           <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#1B1E25]">
             <img
               src="./assets/aistudio/IMG_3069_c8f0cadb.PNG"
-              alt="Ảnh đại diện Trịnh Tiến Đạt"
+              alt={t.avatarAlt}
               className="block w-full h-auto object-cover"
             />
           </div>
@@ -225,15 +204,15 @@ export function AboutView({ onExploreWorks, onOpenContact }: AboutViewProps) {
       <div id="quy-trinh" className="scroll-mt-20 border-b border-white/10 py-14">
         <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-xs font-medium text-[#A1A6B0]">Phương pháp thực hành</p>
+            <p className="text-xs font-medium text-[#A1A6B0]">{t.processEyebrow}</p>
             <h2 className="font-shell-display mt-2 text-2xl font-bold tracking-tight text-[#F5F4EF] lg:text-3xl">
-              Quy trình 4 giai đoạn
+              {t.processHeading}
             </h2>
           </div>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {PROCESS_STEPS.map((item) => (
+          {processSteps.map((item) => (
             <div
               key={item.step}
               className="flex flex-col justify-between rounded-xl border border-white/12 bg-[#14161B]/90 p-6 backdrop-blur-sm"
@@ -259,7 +238,7 @@ export function AboutView({ onExploreWorks, onOpenContact }: AboutViewProps) {
         {/* Left Column: Creative Journey */}
         <div className="lg:col-span-6">
           <h2 className="font-shell-display text-2xl font-bold text-[#F5F4EF]">
-            HÀNH TRÌNH SÁNG TẠO
+            {t.journeyHeading}
           </h2>
           <div className="mt-6 flex flex-col">
             {CREATIVE_JOURNEY.map((item) => (
@@ -289,12 +268,12 @@ export function AboutView({ onExploreWorks, onOpenContact }: AboutViewProps) {
         <div className="lg:col-span-6 flex flex-col gap-8">
           <div>
             <h2 className="font-shell-display text-2xl font-bold text-[#F5F4EF]">
-              Học Vấn
+              {t.educationHeading}
             </h2>
             <div className="mt-5 border-y border-white/10 py-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <span className="text-base font-semibold text-[#F5F4EF]">
-                  Master Media - chuyên viên thiết kế đồ họa
+                  {t.educationDegree}
                 </span>
                 <span className="font-shell-mono text-xs font-semibold text-[#A1A6B0] shrink-0">
                   2024–2026
@@ -305,13 +284,13 @@ export function AboutView({ onExploreWorks, onOpenContact }: AboutViewProps) {
 
           <div>
             <h2 className="font-shell-display text-2xl font-bold text-[#F5F4EF]">
-              Kĩ năng chuyên môn
+              {t.skillsHeading}
             </h2>
             <div className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2">
               {/* Proficient Skills */}
               <div>
                 <h3 className="border-b border-white/10 pb-2.5 text-sm font-semibold tracking-wide text-[#F5F4EF]">
-                  Thành thạo
+                  {t.proficientHeading}
                 </h3>
                 <div className="mt-3.5 flex flex-col gap-3">
                   {PROFICIENT_ADOBE_SKILLS.map((skill) => (
@@ -342,7 +321,7 @@ export function AboutView({ onExploreWorks, onOpenContact }: AboutViewProps) {
               {/* Basic Skills */}
               <div>
                 <h3 className="border-b border-white/10 pb-2.5 text-sm font-semibold tracking-wide text-[#A1A6B0]">
-                  Cơ bản
+                  {t.basicHeading}
                 </h3>
                 <div className="mt-3.5 flex flex-col gap-3">
                   {BASIC_SKILLS.map((skill) => (

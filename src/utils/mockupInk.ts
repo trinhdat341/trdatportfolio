@@ -115,8 +115,14 @@ export interface ProjectMockupPlan {
   slots: ProjectMockupSlot[];
 }
 
-export function buildProjectMockupPlans(projects: CaseStudy[]): Record<string, ProjectMockupPlan> {
+import { Language } from './region';
+
+export function buildProjectMockupPlans(
+  projects: CaseStudy[],
+  lang: Language = 'vi'
+): Record<string, ProjectMockupPlan> {
   const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
+  const isEn = lang === 'en';
 
   return {
     khora: {
@@ -128,56 +134,86 @@ export function buildProjectMockupPlans(projects: CaseStudy[]): Record<string, P
           kind: 'stationery',
           group: 'packaging-stationery',
           title: `${byId.khora?.collateralSpecs.stationeryTitle} & ${byId.khora?.collateralSpecs.packagingTitle}`,
-          summaryLabel: 'Danh thiếp cotton 600gsm & Tem nhôm anod',
-          spec: '85 × 55 mm · Khắc laser mã seri loa',
+          summaryLabel: isEn
+            ? '600gsm cotton cards & Anodized aluminum badge'
+            : 'Danh thiếp cotton 600gsm & Tem nhôm anod',
+          spec: isEn
+            ? '85 × 55 mm · Laser-etched speaker serial code'
+            : '85 × 55 mm · Khắc laser mã seri loa',
         },
         {
           number: '03',
           kind: 'hero-scene',
           group: 'packaging-stationery',
-          title: 'Hộp phụ kiện đá bazan, Tấm chuẩn nhôm anod & Thẻ bảo hành',
-          summaryLabel: 'Hộp phụ kiện đá bazan & Tấm chuẩn nhôm',
-          spec: 'Nhôm anod hóa xước mờ · Carton đen nhuộm xơ 1200gsm',
+          title: isEn
+            ? 'Basalt Accessory Box, Anodized Aluminum Calibration Plate & Warranty Card'
+            : 'Hộp phụ kiện đá bazan, Tấm chuẩn nhôm anod & Thẻ bảo hành',
+          summaryLabel: isEn
+            ? 'Basalt accessory box & Anodized plate'
+            : 'Hộp phụ kiện đá bazan & Tấm chuẩn nhôm',
+          spec: isEn
+            ? 'Brushed anodized aluminum · 1200gsm dyed-core black board'
+            : 'Nhôm anod hóa xước mờ · Carton đen nhuộm xơ 1200gsm',
         },
         {
           number: '04',
           kind: 'letterhead',
           group: 'packaging-stationery',
-          title: 'Chứng nhận đo đáp tuyến âm học chuẩn A4 (210 × 297 mm)',
-          summaryLabel: 'Chứng nhận đo âm học chuẩn A4',
-          spec: 'Lưới bất đối xứng 5:7 · Kèm số seri xưởng gốm',
+          title: isEn
+            ? 'A4 Acoustic Frequency Calibration Certificate (210 × 297 mm)'
+            : 'Chứng nhận đo đáp tuyến âm học chuẩn A4 (210 × 297 mm)',
+          summaryLabel: isEn
+            ? 'A4 acoustic calibration certificate'
+            : 'Chứng nhận đo âm học chuẩn A4',
+          spec: isEn
+            ? '5:7 asymmetric grid · Ceramic workshop serial'
+            : 'Lưới bất đối xứng 5:7 · Kèm số seri xưởng gốm',
         },
         {
           number: '05',
           kind: 'signage',
           group: 'space-digital',
-          title: `${byId.khora?.collateralSpecs.signageTitle} & Áp phích phòng nghe`,
-          summaryLabel: 'Biển thép CNC & Áp phích phòng nghe',
-          spec: byId.khora?.collateralSpecs.signageSpec ?? 'Thép 3mm CNC',
+          title: `${byId.khora?.collateralSpecs.signageTitle} & ${isEn ? 'Listening Room Poster' : 'Áp phích phòng nghe'}`,
+          summaryLabel: isEn
+            ? 'CNC steel signage & Listening room poster'
+            : 'Biển thép CNC & Áp phích phòng nghe',
+          spec: byId.khora?.collateralSpecs.signageSpec ?? (isEn ? '3mm CNC steel' : 'Thép 3mm CNC'),
         },
         {
           number: '06',
           kind: 'apparel',
           group: 'space-digital',
-          title: byId.khora?.collateralSpecs.uniformItemTitle ?? 'Áo xưởng gốm & Túi vải',
-          summaryLabel: 'Áo xưởng gốm & Túi vải phụ kiện',
-          spec: byId.khora?.collateralSpecs.uniformMaterialSpec ?? 'Cotton 280gsm',
+          title: byId.khora?.collateralSpecs.uniformItemTitle ?? (isEn ? 'Workshop Tee & Canvas Tote' : 'Áo xưởng gốm & Túi vải'),
+          summaryLabel: isEn
+            ? 'Workshop tee & Technician accessory tote'
+            : 'Áo xưởng gốm & Túi vải phụ kiện',
+          spec: byId.khora?.collateralSpecs.uniformMaterialSpec ?? '280gsm Cotton',
         },
         {
           number: '07',
           kind: 'digital',
           group: 'space-digital',
-          title: byId.khora?.collateralSpecs.digitalOrPrintTitle ?? 'Giao diện ứng dụng âm học',
-          summaryLabel: 'Ứng dụng đo âm học OLED',
-          spec: 'EQ phòng nghe 38 Hz – 22 kHz · Dark Mode OLED',
+          title: byId.khora?.collateralSpecs.digitalOrPrintTitle ?? (isEn ? 'Acoustic Companion App UI' : 'Giao diện ứng dụng âm học'),
+          summaryLabel: isEn
+            ? 'OLED acoustic tuning app'
+            : 'Ứng dụng đo âm học OLED',
+          spec: isEn
+            ? 'Room EQ 38 Hz – 22 kHz · OLED Dark Mode'
+            : 'EQ phòng nghe 38 Hz – 22 kHz · Dark Mode OLED',
         },
         {
           number: '08',
           kind: 'banner',
           group: 'space-digital',
-          title: 'Banner mặt tiền showroom ngoài trời (Billboard 21:9)',
-          summaryLabel: 'Banner mặt tiền showroom',
-          spec: 'Bạt vinyl đen mờ căng khung nhôm anod hóa · Đèn rọi kiến trúc',
+          title: isEn
+            ? 'Outdoor Showroom Facade Billboard Banner (21:9)'
+            : 'Banner mặt tiền showroom ngoài trời (Billboard 21:9)',
+          summaryLabel: isEn
+            ? 'Showroom facade banner'
+            : 'Banner mặt tiền showroom',
+          spec: isEn
+            ? 'Matte black vinyl in anodized frame · Architectural spotlights'
+            : 'Bạt vinyl đen mờ căng khung nhôm anod hóa · Đèn rọi kiến trúc',
         },
       ],
     },
@@ -189,57 +225,87 @@ export function buildProjectMockupPlans(projects: CaseStudy[]): Record<string, P
           number: '02',
           kind: 'packaging',
           group: 'packaging-stationery',
-          title: byId['vuon-suong']?.collateralSpecs.bagAndBoxTitle ?? 'Hộp nước hoa & Túi giấy',
-          summaryLabel: 'Hộp nước hoa & Túi giấy quai lụa',
-          spec: byId['vuon-suong']?.collateralSpecs.bagAndBoxSpec ?? 'Ép nhũ vàng đồng thau',
+          title: byId['vuon-suong']?.collateralSpecs.bagAndBoxTitle ?? (isEn ? 'Perfume Box & Boutique Bag' : 'Hộp nước hoa & Túi giấy'),
+          summaryLabel: isEn
+            ? 'Perfume coffret & Silk-handle paper bag'
+            : 'Hộp nước hoa & Túi giấy quai lụa',
+          spec: byId['vuon-suong']?.collateralSpecs.bagAndBoxSpec ?? (isEn ? 'Brushed brass foil' : 'Ép nhũ vàng đồng thau'),
         },
         {
           number: '03',
           kind: 'hero-scene',
           group: 'packaging-stationery',
-          title: 'Túi vải lanh rêu thông & Cặp thẻ thử hương giấy dó Đà Lạt',
-          summaryLabel: 'Túi vải lanh rêu thông & Cặp thẻ thử hương',
-          spec: 'Vải lanh thô nhuộm rêu · Giấy cotton mép xé tay 380gsm',
+          title: isEn
+            ? 'Pine-Moss Linen Pouch & Da Lat Do-Paper Scent Blotter Pair'
+            : 'Túi vải lanh rêu thông & Cặp thẻ thử hương giấy dó Đà Lạt',
+          summaryLabel: isEn
+            ? 'Pine-moss linen pouch & Scent blotters'
+            : 'Túi vải lanh rêu thông & Cặp thẻ thử hương',
+          spec: isEn
+            ? 'Moss-dyed raw linen · 380gsm deckle-edge cotton paper'
+            : 'Vải lanh thô nhuộm rêu · Giấy cotton mép xé tay 380gsm',
         },
         {
           number: '04',
           kind: 'letterhead',
           group: 'packaging-stationery',
-          title: 'Ghi chép chưng cất tinh dầu cao nguyên chuẩn A4',
-          summaryLabel: 'Ghi chép chưng cất chuẩn A4',
-          spec: 'Bố cục trục tâm bào chế · Mẻ số 14 Đà Lạt',
+          title: isEn
+            ? 'Highland Essential Oil Distillation Record (A4)'
+            : 'Ghi chép chưng cất tinh dầu cao nguyên chuẩn A4',
+          summaryLabel: isEn
+            ? 'A4 distillation log sheet'
+            : 'Ghi chép chưng cất chuẩn A4',
+          spec: isEn
+            ? 'Apothecary central-axis layout · Batch 14 Da Lat'
+            : 'Bố cục trục tâm bào chế · Mẻ số 14 Đà Lạt',
         },
         {
           number: '05',
           kind: 'signage',
           group: 'space-digital',
-          title: `${byId['vuon-suong']?.collateralSpecs.signageTitle} & Tranh thảo mộc A2`,
-          summaryLabel: 'Biển đồng thau & Tranh thảo mộc A2',
-          spec: byId['vuon-suong']?.collateralSpecs.signageSpec ?? 'Đồng thau xước mờ 4mm',
+          title: `${byId['vuon-suong']?.collateralSpecs.signageTitle} & ${isEn ? 'A2 Botanical Print' : 'Tranh thảo mộc A2'}`,
+          summaryLabel: isEn
+            ? 'Brushed brass plaque & A2 botanical print'
+            : 'Biển đồng thau & Tranh thảo mộc A2',
+          spec: byId['vuon-suong']?.collateralSpecs.signageSpec ?? (isEn ? '4mm brushed brass' : 'Đồng thau xước mờ 4mm'),
         },
         {
           number: '06',
           kind: 'apparel',
           group: 'space-digital',
-          title: byId['vuon-suong']?.collateralSpecs.uniformItemTitle ?? 'Tạp dề bào chế & Túi lanh',
-          summaryLabel: 'Tạp dề pha chế & Túi vải lanh',
-          spec: byId['vuon-suong']?.collateralSpecs.uniformMaterialSpec ?? 'Vải lanh 320gsm',
+          title: byId['vuon-suong']?.collateralSpecs.uniformItemTitle ?? (isEn ? 'Compounding Apron & Linen Tote' : 'Tạp dề bào chế & Túi lanh'),
+          summaryLabel: isEn
+            ? 'Compounding apron & Linen tote'
+            : 'Tạp dề pha chế & Túi vải lanh',
+          spec: byId['vuon-suong']?.collateralSpecs.uniformMaterialSpec ?? '320gsm Linen',
         },
         {
           number: '07',
           kind: 'digital',
           group: 'space-digital',
-          title: 'Trải nghiệm đặt lịch thử hương & Bản đồ tầng mùi cao nguyên',
-          summaryLabel: 'Đặt lịch thử hương & Bản đồ tầng mùi',
-          spec: byId['vuon-suong']?.collateralSpecs.appWidgetValue ?? 'Thông ba lá · Rêu đá',
+          title: isEn
+            ? 'Scent Consultation Booking & Highland Fragrance Pyramid Map'
+            : 'Trải nghiệm đặt lịch thử hương & Bản đồ tầng mùi cao nguyên',
+          summaryLabel: isEn
+            ? 'Scent booking & Fragrance map UI'
+            : 'Đặt lịch thử hương & Bản đồ tầng mùi',
+          spec: isEn
+            ? 'Three-Needle Pine · Stone Moss · Cedar'
+            : byId['vuon-suong']?.collateralSpecs.appWidgetValue ?? 'Thông ba lá · Rêu đá',
         },
         {
           number: '08',
           kind: 'banner',
           group: 'space-digital',
-          title: 'Banner vải lanh treo trần showroom thảo mộc',
-          summaryLabel: 'Banner vải lanh treo trần boutique',
-          spec: 'Vải lanh dệt thô 320gsm · Thanh treo đồng thau xước mờ',
+          title: isEn
+            ? 'Ceiling-Suspended Raw Linen Boutique Banner'
+            : 'Banner vải lanh treo trần showroom thảo mộc',
+          summaryLabel: isEn
+            ? 'Suspended linen boutique banner'
+            : 'Banner vải lanh treo trần boutique',
+          spec: isEn
+            ? '320gsm raw woven linen · Brushed brass suspension rod'
+            : 'Vải lanh dệt thô 320gsm · Thanh treo đồng thau xước mờ',
         },
       ],
     },
@@ -252,56 +318,88 @@ export function buildProjectMockupPlans(projects: CaseStudy[]): Record<string, P
           kind: 'stationery',
           group: 'packaging-stationery',
           title: `${byId['tram-may']?.collateralSpecs.stationeryTitle} & ${byId['tram-may']?.collateralSpecs.packagingTitle}`,
-          summaryLabel: 'Bưu thiếp quầy trà & Thẻ ghi chú hương trà',
-          spec: 'Bưu thiếp quầy trà · Mực Ngọc Lục Bảo & Đỏ Chu Sa',
+          summaryLabel: isEn
+            ? 'Tea-bar postcards & Tasting note tags'
+            : 'Bưu thiếp quầy trà & Thẻ ghi chú hương trà',
+          spec: isEn
+            ? 'Tea-bar postcards · Emerald & Vermilion inks'
+            : 'Bưu thiếp quầy trà · Mực Ngọc Lục Bảo & Đỏ Chu Sa',
         },
         {
           number: '03',
           kind: 'hero-scene',
           group: 'packaging-stationery',
-          title: 'Hộp xách 2 chai trà Ô Long, Đế lót ly gốm & Khăn vải quầy bar',
-          summaryLabel: 'Hộp xách 2 chai Ô Long & Lót ly gốm',
-          spec: 'Kraft ngà không tẩy trắng · Gốm mộc men lì · Vải lanh tự nhiên',
+          title: isEn
+            ? 'Twin-Bottle Oolong Carrier, Ceramic Coaster & Tea-Bar Linen Cloth'
+            : 'Hộp xách 2 chai trà Ô Long, Đế lót ly gốm & Khăn vải quầy bar',
+          summaryLabel: isEn
+            ? 'Twin Oolong carrier & Ceramic coaster'
+            : 'Hộp xách 2 chai Ô Long & Lót ly gốm',
+          spec: isEn
+            ? 'Unbleached ivory kraft · Matte ceramic · Natural linen'
+            : 'Kraft ngà không tẩy trắng · Gốm mộc men lì · Vải lanh tự nhiên',
         },
         {
           number: '04',
           kind: 'letterhead',
           group: 'packaging-stationery',
-          title: 'Bảng phân tích hương vị Ô Long Bảo Lộc chuẩn A4',
-          summaryLabel: 'Bảng phân tích hương vị chuẩn A4',
-          spec: 'Đồi cao 1.100m · Nước suối 4°C trong 18 giờ',
+          title: isEn
+            ? 'Bao Loc Oolong Tasting Profile Sheet (A4)'
+            : 'Bảng phân tích hương vị Ô Long Bảo Lộc chuẩn A4',
+          summaryLabel: isEn
+            ? 'A4 flavor profile sheet'
+            : 'Bảng phân tích hương vị chuẩn A4',
+          spec: isEn
+            ? '1,100m highland · 4°C spring water for 18 hours'
+            : 'Đồi cao 1.100m · Nước suối 4°C trong 18 giờ',
         },
         {
           number: '05',
           kind: 'signage',
           group: 'space-digital',
-          title: `${byId['tram-may']?.collateralSpecs.signageTitle} & Áp phích vụ Xuân A2`,
-          summaryLabel: 'Đèn hộp treo hiên & Áp phích vụ Xuân A2',
-          spec: byId['tram-may']?.collateralSpecs.signageSpec ?? 'Mica sữa · Viền Ngọc Lục Bảo',
+          title: `${byId['tram-may']?.collateralSpecs.signageTitle} & ${isEn ? 'Spring Harvest A2 Poster' : 'Áp phích vụ Xuân A2'}`,
+          summaryLabel: isEn
+            ? 'Porch lightbox & Spring Harvest A2 poster'
+            : 'Đèn hộp treo hiên & Áp phích vụ Xuân A2',
+          spec: byId['tram-may']?.collateralSpecs.signageSpec ?? (isEn ? 'Opal acrylic · Emerald rim' : 'Mica sữa · Viền Ngọc Lục Bảo'),
         },
         {
           number: '06',
           kind: 'apparel',
           group: 'space-digital',
-          title: byId['tram-may']?.collateralSpecs.uniformItemTitle ?? 'Áo sơ mi pha chế cổ tàu & Túi giữ nhiệt quầy trà',
-          summaryLabel: 'Áo sơ mi pha chế & Túi giữ nhiệt',
-          spec: byId['tram-may']?.collateralSpecs.uniformMaterialSpec ?? 'Cotton linen mộc 240gsm · Túi giữ nhiệt 4°C',
+          title: byId['tram-may']?.collateralSpecs.uniformItemTitle ?? (isEn ? 'Mandarin-Collar Shirt & Chiller Bag' : 'Áo sơ mi pha chế cổ tàu & Túi giữ nhiệt quầy trà'),
+          summaryLabel: isEn
+            ? 'Barista shirt & Insulated chiller bag'
+            : 'Áo sơ mi pha chế & Túi giữ nhiệt',
+          spec: byId['tram-may']?.collateralSpecs.uniformMaterialSpec ?? '240gsm Cotton linen · 4°C insulated',
         },
         {
           number: '07',
           kind: 'digital',
           group: 'space-digital',
-          title: 'Ứng dụng đặt trà ủ lạnh 18 giờ & Thực đơn trực tuyến',
-          summaryLabel: 'Ứng dụng đặt trà ủ lạnh 18 giờ',
-          spec: 'Hai dòng hương Lục trà / Hồng trà · Giao định kỳ',
+          title: isEn
+            ? '18-Hour Cold-Brew Ordering App & Digital Menu'
+            : 'Ứng dụng đặt trà ủ lạnh 18 giờ & Thực đơn trực tuyến',
+          summaryLabel: isEn
+            ? '18-hour cold-brew ordering app'
+            : 'Ứng dụng đặt trà ủ lạnh 18 giờ',
+          spec: isEn
+            ? 'Dual Green / Black Oolong lines · Scheduled delivery'
+            : 'Hai dòng hương Lục trà / Hồng trà · Giao định kỳ',
         },
         {
           number: '08',
           kind: 'banner',
           group: 'space-digital',
-          title: 'Banner mặt tiền mái hiên gỗ quầy trà ủ lạnh',
-          summaryLabel: 'Banner mái hiên quầy trà',
-          spec: 'Vải canvas mộc căng khoen thép · Song lập Ngọc Lục Bảo / Chu Sa',
+          title: isEn
+            ? 'Timber Awning Facade Banner for Cold-Brew Tea Bar'
+            : 'Banner mặt tiền mái hiên gỗ quầy trà ủ lạnh',
+          summaryLabel: isEn
+            ? 'Tea-bar awning banner'
+            : 'Banner mái hiên quầy trà',
+          spec: isEn
+            ? 'Raw canvas grommeted banner · Emerald / Vermilion diptych'
+            : 'Vải canvas mộc căng khoen thép · Song lập Ngọc Lục Bảo / Chu Sa',
         },
       ],
     },
@@ -314,56 +412,88 @@ export function buildProjectMockupPlans(projects: CaseStudy[]): Record<string, P
           kind: 'stationery',
           group: 'packaging-stationery',
           title: `${byId['khoi-09']?.collateralSpecs.stationeryTitle} & ${byId['khoi-09']?.collateralSpecs.packagingTitle}`,
-          summaryLabel: 'Danh thiếp dập chìm & Thẻ treo dệt vàng',
-          spec: 'Giấy cotton 600gsm dập chìm · Thẻ vải dệt đinh tán',
+          summaryLabel: isEn
+            ? 'Blind-debossed cards & Woven yellow tags'
+            : 'Danh thiếp dập chìm & Thẻ treo dệt vàng',
+          spec: isEn
+            ? '600gsm debossed cotton stock · Riveted woven fabric tags'
+            : 'Giấy cotton 600gsm dập chìm · Thẻ vải dệt đinh tán',
         },
         {
           number: '03',
           kind: 'hero-scene',
           group: 'packaging-stationery',
-          title: 'Bìa hồ sơ dự án than chì, Thẻ mẫu vàng & Ống bản vẽ kỹ thuật',
-          summaryLabel: 'Bìa hồ sơ dự án & Ống bản vẽ kỹ thuật',
-          spec: 'Vải bọc sách đen than · Bìa màu vàng công trường 400gsm',
+          title: isEn
+            ? 'Charcoal Project Binder, Safety-Yellow Material Swatch & Blueprint Tube'
+            : 'Bìa hồ sơ dự án than chì, Thẻ mẫu vàng & Ống bản vẽ kỹ thuật',
+          summaryLabel: isEn
+            ? 'Project spec binder & Blueprint tube'
+            : 'Bìa hồ sơ dự án & Ống bản vẽ kỹ thuật',
+          spec: isEn
+            ? 'Charcoal bookcloth · 400gsm safety-yellow specification cover'
+            : 'Vải bọc sách đen than · Bìa màu vàng công trường 400gsm',
         },
         {
           number: '04',
           kind: 'letterhead',
           group: 'packaging-stationery',
-          title: 'Tài liệu thông số chiếu sáng công trình chuẩn A4',
-          summaryLabel: 'Tài liệu thông số chiếu sáng chuẩn A4',
-          spec: 'Mô-đun LED 2700K CRI > 95 · Lưới bản vẽ 12 × 6',
+          title: isEn
+            ? 'Architectural Lighting Specification Sheet (A4)'
+            : 'Tài liệu thông số chiếu sáng công trình chuẩn A4',
+          summaryLabel: isEn
+            ? 'A4 lighting specification sheet'
+            : 'Tài liệu thông số chiếu sáng chuẩn A4',
+          spec: isEn
+            ? '2700K CRI > 95 LED engine · 12 × 6 blueprint grid'
+            : 'Mô-đun LED 2700K CRI > 95 · Lưới bản vẽ 12 × 6',
         },
         {
           number: '05',
           kind: 'signage',
           group: 'space-digital',
-          title: `${byId['khoi-09']?.collateralSpecs.signageTitle} & Bản vẽ treo tường A2`,
-          summaryLabel: 'Biển bê tông showroom & Bản vẽ A2',
-          spec: byId['khoi-09']?.collateralSpecs.signageSpec ?? 'Bê tông sợi thủy tinh 25mm',
+          title: `${byId['khoi-09']?.collateralSpecs.signageTitle} & ${isEn ? 'A2 Wall Blueprint Poster' : 'Bản vẽ treo tường A2'}`,
+          summaryLabel: isEn
+            ? 'Concrete showroom plaque & A2 blueprint'
+            : 'Biển bê tông showroom & Bản vẽ A2',
+          spec: byId['khoi-09']?.collateralSpecs.signageSpec ?? (isEn ? '25mm GFRC concrete' : 'Bê tông sợi thủy tinh 25mm'),
         },
         {
           number: '06',
           kind: 'apparel',
           group: 'space-digital',
-          title: byId['khoi-09']?.collateralSpecs.uniformItemTitle ?? 'Áo khoác công trình & Túi A3',
-          summaryLabel: 'Áo khoác công trình & Túi đựng bản vẽ A3',
-          spec: byId['khoi-09']?.collateralSpecs.uniformMaterialSpec ?? 'Canvas 420gsm',
+          title: byId['khoi-09']?.collateralSpecs.uniformItemTitle ?? (isEn ? 'Site Jacket & A3 Portfolio Bag' : 'Áo khoác công trình & Túi A3'),
+          summaryLabel: isEn
+            ? 'Site work jacket & A3 drawing bag'
+            : 'Áo khoác công trình & Túi đựng bản vẽ A3',
+          spec: byId['khoi-09']?.collateralSpecs.uniformMaterialSpec ?? '420gsm Canvas',
         },
         {
           number: '07',
           kind: 'digital',
           group: 'space-digital',
-          title: 'Cổng thư viện CAD/BIM & Thông số trắc quang cho kiến trúc sư',
-          summaryLabel: 'Cổng thư viện CAD/BIM & Trắc quang',
-          spec: 'Định dạng .DWG / .RVT · Mã cấu kiện K09-A',
+          title: isEn
+            ? 'CAD/BIM Asset Portal & Photometric Spec Explorer for Architects'
+            : 'Cổng thư viện CAD/BIM & Thông số trắc quang cho kiến trúc sư',
+          summaryLabel: isEn
+            ? 'CAD/BIM library & Photometric portal'
+            : 'Cổng thư viện CAD/BIM & Trắc quang',
+          spec: isEn
+            ? '.DWG / .RVT formats · Module code K09-A'
+            : 'Định dạng .DWG / .RVT · Mã cấu kiện K09-A',
         },
         {
           number: '08',
           kind: 'banner',
           group: 'space-digital',
-          title: 'Standee đứng kiến trúc tại sảnh showroom bê tông',
-          summaryLabel: 'Standee đứng kiến trúc K09-A',
-          spec: 'Khung nhôm đen anodized 80×180cm · In PP mờ cán lụa',
+          title: isEn
+            ? 'Vertical Architectural Monolith Standee in Concrete Lobby'
+            : 'Standee đứng kiến trúc tại sảnh showroom bê tông',
+          summaryLabel: isEn
+            ? 'Vertical monolith standee K09-A'
+            : 'Standee đứng kiến trúc K09-A',
+          spec: isEn
+            ? '80×180cm black anodized aluminum frame · Silk-matte print'
+            : 'Khung nhôm đen anodized 80×180cm · In PP mờ cán lụa',
         },
       ],
     },
@@ -376,56 +506,84 @@ export function buildProjectMockupPlans(projects: CaseStudy[]): Record<string, P
           kind: 'stationery',
           group: 'packaging-stationery',
           title: `${byId['dat-do']?.collateralSpecs.stationeryTitle} & ${byId['dat-do']?.collateralSpecs.packagingTitle}`,
-          summaryLabel: 'Danh thiếp ép kim & Thẻ vùng trồng Đắk Lắk',
-          spec: 'Thẻ truy xuất 12 vườn cacao xen canh mắc ca',
+          summaryLabel: isEn
+            ? 'Foil-stamped cards & Dak Lak estate origin tags'
+            : 'Danh thiếp ép kim & Thẻ vùng trồng Đắk Lắk',
+          spec: isEn
+            ? 'Traceability across 12 intercropped cacao-macadamia plots'
+            : 'Thẻ truy xuất 12 vườn cacao xen canh mắc ca',
         },
         {
           number: '03',
           kind: 'hero-scene',
           group: 'packaging-stationery',
-          title: 'Hộp quà cacao đất nung, Vải tạp dề rang xay & Thẻ vùng trồng Đắk Lắk',
-          summaryLabel: 'Hộp quà cacao đất nung & Vải tạp dề',
-          spec: 'Giấy gân đất nung · Vải bố nâu cacao · Cotton 350gsm',
+          title: isEn
+            ? 'Terracotta Cacao Box, Roastery Canvas Apron & Dak Lak Provenance Card'
+            : 'Hộp quà cacao đất nung, Vải tạp dề rang xay & Thẻ vùng trồng Đắk Lắk',
+          summaryLabel: isEn
+            ? 'Terracotta gift box & Roastery apron'
+            : 'Hộp quà cacao đất nung & Vải tạp dề',
+          spec: isEn
+            ? 'Terracotta textured paper · Cacao-brown canvas · 350gsm cotton'
+            : 'Giấy gân đất nung · Vải bố nâu cacao · Cotton 350gsm',
         },
         {
           number: '04',
           kind: 'packaging',
           group: 'packaging-stationery',
-          title: byId['dat-do']?.collateralSpecs.bagAndBoxTitle ?? 'Hộp quà tuyển chọn & Túi kraft',
-          summaryLabel: 'Hộp quà tuyển chọn & Túi kraft ép nhũ',
-          spec: byId['dat-do']?.collateralSpecs.bagAndBoxSpec ?? 'Ép nhũ san hô & kem',
+          title: byId['dat-do']?.collateralSpecs.bagAndBoxTitle ?? (isEn ? 'Curated Gift Box & Kraft Bag' : 'Hộp quà tuyển chọn & Túi kraft'),
+          summaryLabel: isEn
+            ? 'Curated gift box & Foil-stamped kraft bag'
+            : 'Hộp quà tuyển chọn & Túi kraft ép nhũ',
+          spec: byId['dat-do']?.collateralSpecs.bagAndBoxSpec ?? (isEn ? 'Coral & cream foil' : 'Ép nhũ san hô & kem'),
         },
         {
           number: '05',
           kind: 'signage',
           group: 'space-digital',
-          title: `${byId['dat-do']?.collateralSpecs.signageTitle} & Áp phích triển lãm A2`,
-          summaryLabel: 'Biển gỗ óc chó bảng đồng & Áp phích A2',
-          spec: byId['dat-do']?.collateralSpecs.signageSpec ?? 'Gỗ óc chó tự nhiên',
+          title: `${byId['dat-do']?.collateralSpecs.signageTitle} & ${isEn ? 'A2 Exhibition Poster' : 'Áp phích triển lãm A2'}`,
+          summaryLabel: isEn
+            ? 'Walnut & brass sign & A2 expo poster'
+            : 'Biển gỗ óc chó bảng đồng & Áp phích A2',
+          spec: byId['dat-do']?.collateralSpecs.signageSpec ?? (isEn ? 'Solid oiled walnut' : 'Gỗ óc chó tự nhiên'),
         },
         {
           number: '06',
           kind: 'apparel',
           group: 'space-digital',
-          title: byId['dat-do']?.collateralSpecs.uniformItemTitle ?? 'Tạp dề xưởng rang & Túi kraft',
-          summaryLabel: 'Tạp dề xưởng rang & Túi kraft',
-          spec: byId['dat-do']?.collateralSpecs.uniformMaterialSpec ?? 'Vải bố nhuộm nâu cacao',
+          title: byId['dat-do']?.collateralSpecs.uniformItemTitle ?? (isEn ? 'Roastery Apron & Kraft Bag' : 'Tạp dề xưởng rang & Túi kraft'),
+          summaryLabel: isEn
+            ? 'Roastery apron & Kraft retail bag'
+            : 'Tạp dề xưởng rang & Túi kraft',
+          spec: byId['dat-do']?.collateralSpecs.uniformMaterialSpec ?? (isEn ? 'Cacao-dyed woven canvas' : 'Vải bố nhuộm nâu cacao'),
         },
         {
           number: '07',
           kind: 'digital',
           group: 'space-digital',
-          title: 'Bản đồ vùng trồng Tây Nguyên & Nhật ký lên men trên web',
-          summaryLabel: 'Bản đồ vùng trồng & Nhật ký lên men',
-          spec: 'Độ cao 600m · Lên men 6 ngày thùng gỗ sao',
+          title: isEn
+            ? 'Central Highlands Terroir Map & Web Fermentation Log'
+            : 'Bản đồ vùng trồng Tây Nguyên & Nhật ký lên men trên web',
+          summaryLabel: isEn
+            ? 'Terroir map & Fermentation log'
+            : 'Bản đồ vùng trồng & Nhật ký lên men',
+          spec: isEn
+            ? '600m elevation · 6-day wooden box fermentation'
+            : 'Độ cao 600m · Lên men 6 ngày thùng gỗ sao',
         },
         {
           number: '08',
           kind: 'banner',
           group: 'space-digital',
-          title: 'Banner phông nền gian hàng triển lãm đặc sản Tây Nguyên',
-          summaryLabel: 'Banner gian hàng triển lãm Đắk Lắk',
-          spec: 'Vải căng tension fabric · Phía sau quầy thử vị gỗ óc chó',
+          title: isEn
+            ? 'Central Highlands Specialty Expo Booth Backdrop Banner'
+            : 'Banner phông nền gian hàng triển lãm đặc sản Tây Nguyên',
+          summaryLabel: isEn
+            ? 'Dak Lak expo booth banner'
+            : 'Banner gian hàng triển lãm Đắk Lắk',
+          spec: isEn
+            ? 'Tension fabric backdrop behind solid walnut tasting bar'
+            : 'Vải căng tension fabric · Phía sau quầy thử vị gỗ óc chó',
         },
       ],
     },
@@ -438,64 +596,100 @@ export function buildProjectMockupPlans(projects: CaseStudy[]): Record<string, P
           kind: 'stationery',
           group: 'packaging-stationery',
           title: `${byId['vong-am']?.collateralSpecs.stationeryTitle} & ${byId['vong-am']?.collateralSpecs.packagingTitle}`,
-          summaryLabel: 'Thẻ đêm diễn đánh số & Nhãn tâm đĩa vinyl',
-          spec: 'Bưu thiếp đánh số 001–500 · Nhãn tâm đĩa vinyl',
+          summaryLabel: isEn
+            ? 'Numbered live passes & Vinyl center labels'
+            : 'Thẻ đêm diễn đánh số & Nhãn tâm đĩa vinyl',
+          spec: isEn
+            ? 'Numbered postcards 001–500 · Vinyl center label'
+            : 'Bưu thiếp đánh số 001–500 · Nhãn tâm đĩa vinyl',
         },
         {
           number: '03',
           kind: 'hero-scene',
           group: 'packaging-stationery',
-          title: 'Vỏ đĩa LP 12 inch lưới 6×4, Túi đựng đĩa canvas & Thẻ đêm diễn',
-          summaryLabel: 'Vỏ đĩa LP 12 inch & Túi canvas',
-          spec: 'Bìa cứng 350gsm · Túi canvas 380gsm · Thẻ kẹp kim loại',
+          title: isEn
+            ? '6×4 Grid 12" LP Jacket, Canvas Record Tote & Concert Pass'
+            : 'Vỏ đĩa LP 12 inch lưới 6×4, Túi đựng đĩa canvas & Thẻ đêm diễn',
+          summaryLabel: isEn
+            ? '12" LP jacket & Canvas record tote'
+            : 'Vỏ đĩa LP 12 inch & Túi canvas',
+          spec: isEn
+            ? '350gsm sleeve board · 380gsm canvas tote · Metal-clipped pass'
+            : 'Bìa cứng 350gsm · Túi canvas 380gsm · Thẻ kẹp kim loại',
         },
         {
           number: '04',
           kind: 'letterhead',
           group: 'packaging-stationery',
-          title: 'Thông cáo phát hành lưu trữ âm thanh độc lập chuẩn A4',
-          summaryLabel: 'Thông cáo phát hành lưu trữ chuẩn A4',
-          spec: 'Lưới ô nhịp 6×4 · Đêm thu trực tiếp Hà Nội',
+          title: isEn
+            ? 'Independent Sound Archive Press Release (A4)'
+            : 'Thông cáo phát hành lưu trữ âm thanh độc lập chuẩn A4',
+          summaryLabel: isEn
+            ? 'A4 archive release press sheet'
+            : 'Thông cáo phát hành lưu trữ chuẩn A4',
+          spec: isEn
+            ? '6×4 measure grid · Hanoi live recording session'
+            : 'Lưới ô nhịp 6×4 · Đêm thu trực tiếp Hà Nội',
         },
         {
           number: '05',
           kind: 'signage',
           group: 'space-digital',
-          title: `${byId['vong-am']?.collateralSpecs.signageTitle} & Áp phích lụa A2`,
-          summaryLabel: 'Biển nhôm gắn tường & Áp phích lụa A2',
-          spec: byId['vong-am']?.collateralSpecs.signageSpec ?? 'Nhôm coban & đỏ giao hưởng',
+          title: `${byId['vong-am']?.collateralSpecs.signageTitle} & ${isEn ? 'A2 Silkscreen Poster' : 'Áp phích lụa A2'}`,
+          summaryLabel: isEn
+            ? 'Wall-mounted aluminum board & A2 silkscreen'
+            : 'Biển nhôm gắn tường & Áp phích lụa A2',
+          spec: byId['vong-am']?.collateralSpecs.signageSpec ?? (isEn ? 'Cobalt aluminum & crimson' : 'Nhôm coban & đỏ giao hưởng'),
         },
         {
           number: '06',
           kind: 'apparel',
           group: 'space-digital',
-          title: byId['vong-am']?.collateralSpecs.uniformItemTitle ?? 'Áo thun lưu diễn & Túi đĩa 12"',
-          summaryLabel: 'Áo thun lưu diễn & Túi đựng đĩa 12"',
-          spec: byId['vong-am']?.collateralSpecs.uniformMaterialSpec ?? 'Cotton nặng 300gsm',
+          title: byId['vong-am']?.collateralSpecs.uniformItemTitle ?? (isEn ? 'Tour Tee & 12" Vinyl Tote' : 'Áo thun lưu diễn & Túi đĩa 12"'),
+          summaryLabel: isEn
+            ? 'Tour tee & 12" vinyl record tote'
+            : 'Áo thun lưu diễn & Túi đựng đĩa 12"',
+          spec: byId['vong-am']?.collateralSpecs.uniformMaterialSpec ?? '300gsm Heavy cotton',
         },
         {
           number: '07',
           kind: 'digital',
           group: 'space-digital',
-          title: 'Trình phát lưu trữ 33 RPM trực tuyến & Lịch sử phát hành',
-          summaryLabel: 'Trình phát lưu trữ 33 RPM trực tuyến',
-          spec: 'Mã lưu trữ VA-014 · Phát trực tuyến bản thu 180g Vinyl',
+          title: isEn
+            ? 'Online 33 RPM Archive Player & Release Index'
+            : 'Trình phát lưu trữ 33 RPM trực tuyến & Lịch sử phát hành',
+          summaryLabel: isEn
+            ? 'Online 33 RPM archive player'
+            : 'Trình phát lưu trữ 33 RPM trực tuyến',
+          spec: isEn
+            ? 'Archive Cat. VA-014 · 180g Vinyl direct stream'
+            : 'Mã lưu trữ VA-014 · Phát trực tuyến bản thu 180g Vinyl',
         },
         {
           number: '08',
           kind: 'banner',
           group: 'space-digital',
-          title: 'Banner sân khấu đêm diễn thu âm trực tiếp',
-          summaryLabel: 'Banner sân khấu đêm diễn VA-014',
-          spec: 'Bạt vinyl coban căng khung giàn đèn sân khấu · Nhà máy cũ Hà Nội',
+          title: isEn
+            ? 'Live Recording Concert Stage Backdrop Banner'
+            : 'Banner sân khấu đêm diễn thu âm trực tiếp',
+          summaryLabel: isEn
+            ? 'Stage concert banner VA-014'
+            : 'Banner sân khấu đêm diễn VA-014',
+          spec: isEn
+            ? 'Cobalt vinyl truss banner · Historic Hanoi factory hall'
+            : 'Bạt vinyl coban căng khung giàn đèn sân khấu · Nhà máy cũ Hà Nội',
         },
       ],
     },
   };
 }
 
-export function getProjectMockupPlan(project: CaseStudy, allProjects: CaseStudy[]): ProjectMockupPlan {
-  const plans = buildProjectMockupPlans(allProjects);
+export function getProjectMockupPlan(
+  project: CaseStudy,
+  allProjects: CaseStudy[],
+  lang: Language = 'vi'
+): ProjectMockupPlan {
+  const plans = buildProjectMockupPlans(allProjects, lang);
   return plans[project.id] ?? plans.khora;
 }
 

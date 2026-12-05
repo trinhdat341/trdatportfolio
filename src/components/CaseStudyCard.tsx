@@ -1,16 +1,20 @@
 import { ArrowUpRight } from 'lucide-react';
 import { CaseStudy } from '../data/projects';
+import { UI_TEXT } from '../i18n/translations';
+import { Language } from '../utils/region';
 import { ProjectLogo } from './ProjectLogo';
 import { BrandedProductMockup } from './BrandedProductMockup';
 import { Tilt3DCard } from './Tilt3DCard';
 
 interface CaseStudyCardProps {
   project: CaseStudy;
+  lang: Language;
   onSelect: (id: string) => void;
 }
 
-export function CaseStudyCard({ project, onSelect }: CaseStudyCardProps) {
+export function CaseStudyCard({ project, lang, onSelect }: CaseStudyCardProps) {
   const isLightSurface = project.id === 'tram-may';
+  const t = UI_TEXT[lang].card;
 
   return (
     <Tilt3DCard
@@ -31,7 +35,7 @@ export function CaseStudyCard({ project, onSelect }: CaseStudyCardProps) {
       <button
         type="button"
         onClick={() => onSelect(project.id)}
-        aria-label={`Mở hồ sơ dự án ${project.brandName}`}
+        aria-label={`${t.openAriaPrefix} ${project.brandName}`}
         className="relative block w-full overflow-hidden text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-4px]"
         style={{ backgroundColor: project.palette.surfaceElevated }}
       >
@@ -111,7 +115,7 @@ export function CaseStudyCard({ project, onSelect }: CaseStudyCardProps) {
           <div className="flex items-center gap-3">
             <div
               className="inline-flex items-center gap-1.5 rounded-md border p-1"
-              aria-label="Bảng màu thương hiệu"
+              aria-label={t.paletteAria}
               style={{
                 backgroundColor: project.palette.surfaceElevated,
                 borderColor: `color-mix(in srgb, ${project.palette.ink} 22%, transparent)`,
@@ -133,7 +137,7 @@ export function CaseStudyCard({ project, onSelect }: CaseStudyCardProps) {
               className="text-xs"
               style={{ color: project.palette.inkMuted }}
             >
-              Kiểu chữ: {project.artisticFontName}
+              {t.fontPrefix} {project.artisticFontName}
             </span>
           </div>
 
@@ -146,7 +150,7 @@ export function CaseStudyCard({ project, onSelect }: CaseStudyCardProps) {
               color: project.palette.inkOnAccent,
             }}
           >
-            <span>Xem hồ sơ dự án</span>
+            <span>{t.cta}</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>

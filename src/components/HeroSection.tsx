@@ -1,5 +1,7 @@
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { CaseStudy } from '../data/projects';
+import { UI_TEXT } from '../i18n/translations';
+import { Language } from '../utils/region';
 import { BrandedProductMockup } from './BrandedProductMockup';
 import { ProjectLogo } from './ProjectLogo';
 import { Tilt3DCard } from './Tilt3DCard';
@@ -8,6 +10,7 @@ import { CREST_RGB_BY_PROJECT, KineticHeadline } from './KineticHeadline';
 interface HeroSectionProps {
   featuredProjects: CaseStudy[];
   spotlightIndex: number;
+  lang: Language;
   onSpotlightChange: (index: number) => void;
   onSelectProject: (id: string) => void;
   onScrollToWorks: () => void;
@@ -16,11 +19,13 @@ interface HeroSectionProps {
 export function HeroSection({
   featuredProjects,
   spotlightIndex,
+  lang,
   onSpotlightChange,
   onSelectProject,
   onScrollToWorks,
 }: HeroSectionProps) {
   const spotlight = featuredProjects[spotlightIndex] ?? featuredProjects[0];
+  const t = UI_TEXT[lang].hero;
 
   return (
     <section className="border-b border-white/10">
@@ -31,13 +36,13 @@ export function HeroSection({
           <div className="flex flex-col justify-center lg:col-span-6">
             <div>
               <KineticHeadline
-                text="Kiến tạo bản sắc thương hiệu từ vật liệu, kiểu chữ và cá tính riêng."
+                text={t.headline}
                 crestRgb={CREST_RGB_BY_PROJECT[spotlight.id] ?? [234, 208, 152]}
                 className="font-shell-display text-[clamp(2.25rem,4.1vw,3.75rem)] font-bold leading-[1.06] tracking-tight text-[#F5F4EF]"
               />
 
               <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-[#B8BCC6]">
-                Tôi là Trịnh Tiến Đạt, chuyên viên thiết kế đồ họa
+                {t.subtitle}
               </p>
             </div>
 
@@ -47,7 +52,7 @@ export function HeroSection({
                 onClick={onScrollToWorks}
                 className="inline-flex items-center gap-2.5 rounded-md bg-[#F5F4EF] px-6 py-3 text-sm font-semibold text-[#111214] whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5F4EF]"
               >
-                <span>Khám phá 6 dự án</span>
+                <span>{t.exploreCta}</span>
                 <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
               </button>
 
@@ -56,7 +61,9 @@ export function HeroSection({
                 onClick={() => onSelectProject(spotlight.id)}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#F5F4EF] underline decoration-white/30 underline-offset-8 whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 hover:decoration-[#F5F4EF]"
               >
-                <span>Xem nhanh {spotlight.brandName}</span>
+                <span>
+                  {t.quickViewPrefix} {spotlight.brandName}
+                </span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
@@ -96,7 +103,7 @@ export function HeroSection({
                         className="text-xs font-medium"
                         style={{ color: spotlight.palette.inkMuted }}
                       >
-                        Dự án tiêu điểm {spotlight.index} · {spotlight.artisticFontName}
+                        {t.spotlightPrefix} {spotlight.index} · {spotlight.artisticFontName}
                       </div>
                       <button
                         type="button"
@@ -118,7 +125,7 @@ export function HeroSection({
                   <button
                     type="button"
                     onClick={() => onSelectProject(spotlight.id)}
-                    aria-label={`Mở nhanh dự án tiêu điểm ${spotlight.brandName}`}
+                    aria-label={`${t.openSpotlightAria} ${spotlight.brandName}`}
                     className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full cursor-pointer transition-transform duration-150 hover:scale-105"
                     style={{
                       backgroundColor: spotlight.palette.accent,
@@ -138,7 +145,7 @@ export function HeroSection({
                     className="text-xs"
                     style={{ color: spotlight.palette.inkMuted }}
                   >
-                    Chuyển nhanh:
+                    {t.quickSwitch}
                   </span>
                   <div className="flex items-center gap-1.5">
                     {featuredProjects.map((proj, idx) => {
@@ -147,7 +154,7 @@ export function HeroSection({
                         <button
                           key={proj.id}
                           type="button"
-                          aria-label={`Xem trước dự án ${proj.brandName}`}
+                          aria-label={`${t.previewProjectAria} ${proj.brandName}`}
                           aria-pressed={active}
                           onClick={() => onSpotlightChange(idx)}
                           className="font-shell-mono rounded px-2 py-1 text-xs font-medium cursor-pointer transition-colors duration-150"
@@ -192,23 +199,23 @@ export function HeroSection({
               {[
                 {
                   src: './src/assets/images/artifact_3d_typography_1796227158371.jpg',
-                  alt: 'Vật thể 3D tạo hình chữ điêu khắc, vòng đồng và compa thiết kế',
+                  alt: t.artifactsAlt[0],
                 },
                 {
                   src: './src/assets/images/artifact_3d_color_1796227159390.jpg',
-                  alt: 'Bảng quạt mẫu màu giấy mỹ thuật 3D và viên sắc tố thủy tinh mờ',
+                  alt: t.artifactsAlt[1],
                 },
                 {
                   src: './src/assets/images/artifact_3d_sketching_1796227159665.jpg',
-                  alt: 'Dụng cụ phác thảo 3D với bút kỹ thuật, thước đồng và cuộn giấy cotton',
+                  alt: t.artifactsAlt[2],
                 },
                 {
                   src: './src/assets/images/artifact_3d_packaging_1796227159785.jpg',
-                  alt: 'Mẫu bao bì 3D gồm hộp giấy thô, chai gốm men lì và ấn đồng',
+                  alt: t.artifactsAlt[3],
                 },
                 {
                   src: './src/assets/images/artifact_3d_grid_1796227159895.jpg',
-                  alt: 'Hệ lưới tỷ lệ vàng trên kính mờ, thước nhôm và kính lúp 3D',
+                  alt: t.artifactsAlt[4],
                 },
               ].map((card, idx) => (
                 <Tilt3DCard

@@ -46,21 +46,21 @@ export function BrandedProductMockup({
           {/* Subtle print-integration overlays matched 1:1 to straight-on studio planes */}
           {project.id === 'khora' && (
             <>
-              {/* Matte debossed emblem on front grille of speaker */}
+              {/* Matte debossed emblem centered on front grille of ceramic speaker */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute flex flex-col items-center justify-center"
-                style={{ left: '20.5%', top: '36%', width: '16%', height: '30%' }}
+                className="pointer-events-none absolute flex flex-col items-center justify-center text-center"
+                style={{ left: '21.0%', top: '36.8%', width: '12.25%', height: '35.7%' }}
               >
                 <ProjectLogo
                   projectId="khora"
                   inkColor="rgba(247,247,245,0.28)"
                   accentColor="rgba(255,77,28,0.72)"
                   surfaceColor="#161719"
-                  className="h-[5.5cqw] w-[5.5cqw]"
+                  className="h-[5.4cqw] w-[5.4cqw]"
                 />
                 <span
-                  className="mt-[0.8cqw] font-bold tracking-[-0.03em]"
+                  className="mt-[0.8cqw] font-bold leading-none tracking-[-0.03em]"
                   style={{
                     fontFamily: project.artisticFontFamily,
                     fontSize: '1.5cqw',
@@ -71,11 +71,11 @@ export function BrandedProductMockup({
                 </span>
               </div>
 
-              {/* Crisp silkscreen emblem & spec typography on flat black rigid box */}
+              {/* Crisp silkscreen emblem & spec typography centered on flat black rigid box */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute flex flex-col items-center justify-between py-[3.5cqw] px-[2.5cqw] text-center"
-                style={{ left: '48.5%', top: '27.6%', width: '38.2%', height: '51%' }}
+                style={{ left: '48.35%', top: '27.25%', width: '38.7%', height: '52.85%' }}
               >
                 <span
                   className="font-shell-mono tracking-[0.14em]"

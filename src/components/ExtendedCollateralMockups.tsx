@@ -364,35 +364,35 @@ export function ExtendedCollateralMockups({
             {/* Right Structured Vertical Insulated Cold-Brew Tea Carrier Bag (Túi giữ nhiệt quầy trà) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute flex flex-col items-center justify-between px-[1.0cqw] py-[1.4cqw] text-center"
+              className="pointer-events-none absolute flex flex-col items-center justify-between px-[0.8cqw] py-[1.5cqw] text-center"
               style={{
-                left: '64.6%',
-                top: '41.2%',
-                width: '17.2%',
-                height: '33.6%',
+                left: '66.4%',
+                top: '37.8%',
+                width: '16.6%',
+                height: '37.4%',
                 mixBlendMode: 'multiply',
                 opacity: 0.92,
               }}
             >
-              <span className="font-shell-mono font-bold" style={{ fontSize: '0.52cqw', color: '#B91C1C' }}>
+              <span className="font-shell-mono w-full text-center font-bold" style={{ fontSize: '0.52cqw', color: '#B91C1C' }}>
                 GIỮ NHIỆT · 4°C
               </span>
 
-              <div className="flex flex-col items-center">
+              <div className="flex w-full flex-col items-center text-center">
                 <ProjectLogo
                   projectId={project.id}
                   inkColor="#064E3B"
                   accentColor="#B91C1C"
                   surfaceColor="#EFEADF"
                   decorative
-                  className="h-[6.4cqw] w-[6.4cqw]"
+                  className="h-[6.2cqw] w-[6.2cqw]"
                 />
                 <div
-                  className="mt-[0.85cqw] font-bold leading-none"
+                  className="mt-[0.85cqw] font-bold leading-none whitespace-nowrap"
                   style={{
                     fontFamily: project.artisticFontFamily,
                     letterSpacing: project.artisticFontTracking,
-                    fontSize: '1.95cqw',
+                    fontSize: '1.85cqw',
                     color: '#064E3B',
                   }}
                 >
@@ -401,7 +401,7 @@ export function ExtendedCollateralMockups({
               </div>
 
               <div
-                className="font-shell-mono w-full border-t pt-[0.5cqw] font-semibold leading-tight"
+                className="font-shell-mono w-full border-t pt-[0.5cqw] text-center font-semibold leading-tight"
                 style={{
                   borderColor: 'rgba(185, 28, 28, 0.35)',
                   fontSize: '0.52cqw',
@@ -620,12 +620,14 @@ export function ExtendedCollateralMockups({
             {/* T-Shirt Left-Chest Embroidery Lockup */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute flex items-center gap-[0.75cqw]"
+              className={`pointer-events-none absolute flex items-center ${
+                isKhoraCharcoal ? 'justify-center gap-[0.6cqw]' : 'gap-[0.75cqw]'
+              }`}
               style={{
-                left: isKhoraCharcoal ? '28.2%' : isVongAmApparel ? '32.6%' : '34.5%',
-                top: isKhoraCharcoal ? '36.8%' : isVongAmApparel ? '33.5%' : '33.6%',
-                width: isKhoraCharcoal ? '14.5%' : isVongAmApparel ? '12.5%' : '13.5%',
-                height: isKhoraCharcoal ? '7.5%' : '6.5%',
+                left: isKhoraCharcoal ? '33.2%' : isVongAmApparel ? '32.6%' : '34.5%',
+                top: isKhoraCharcoal ? '38.8%' : isVongAmApparel ? '33.5%' : '33.6%',
+                width: isKhoraCharcoal ? '10.6%' : isVongAmApparel ? '12.5%' : '13.5%',
+                height: isKhoraCharcoal ? '6.4%' : '6.5%',
                 mixBlendMode: isKhoraCharcoal || isVongAmApparel ? 'normal' : 'multiply',
                 opacity: isKhoraCharcoal ? 1 : isVongAmApparel ? 0.96 : 0.9,
               }}
@@ -636,25 +638,33 @@ export function ExtendedCollateralMockups({
                 accentColor={isKhoraCharcoal ? '#FF4D1C' : isVongAmApparel ? '#FF6B7D' : colors.printAccent}
                 surfaceColor={isKhoraCharcoal ? '#1E1F21' : isVongAmApparel ? '#193368' : colors.lightMaterialBase}
                 decorative
-                className={isVongAmApparel ? 'h-[2.8cqw] w-[2.8cqw] shrink-0' : 'h-[3.1cqw] w-[3.1cqw] shrink-0'}
+                className={
+                  isKhoraCharcoal
+                    ? 'h-[2.6cqw] w-[2.6cqw] shrink-0'
+                    : isVongAmApparel
+                      ? 'h-[2.8cqw] w-[2.8cqw] shrink-0'
+                      : 'h-[3.1cqw] w-[3.1cqw] shrink-0'
+                }
               />
               <div className="min-w-0 leading-none">
                 <div
-                  className="font-bold truncate"
+                  className={isKhoraCharcoal ? 'font-bold whitespace-nowrap' : 'font-bold truncate'}
                   style={{
                     fontFamily: project.artisticFontFamily,
                     fontStyle: project.artisticFontItalic ? 'italic' : 'normal',
                     letterSpacing: isKhoraCharcoal ? project.artisticFontTracking : undefined,
-                    fontSize: isKhoraCharcoal ? '1.18cqw' : isVongAmApparel ? '1.1cqw' : '1.22cqw',
+                    fontSize: isKhoraCharcoal ? '1.05cqw' : isVongAmApparel ? '1.1cqw' : '1.22cqw',
                     color: isKhoraCharcoal ? '#F7F7F5' : isVongAmApparel ? '#F8FAFC' : colors.printInk,
                   }}
                 >
                   {project.brandName}
                 </div>
                 <div
-                  className="font-shell-mono mt-[0.25cqw] truncate font-semibold"
+                  className={`font-shell-mono mt-[0.24cqw] font-semibold ${
+                    isKhoraCharcoal ? 'whitespace-nowrap' : 'truncate'
+                  }`}
                   style={{
-                    fontSize: isKhoraCharcoal ? '0.6cqw' : isVongAmApparel ? '0.56cqw' : '0.62cqw',
+                    fontSize: isKhoraCharcoal ? '0.52cqw' : isVongAmApparel ? '0.56cqw' : '0.62cqw',
                     color: isKhoraCharcoal ? '#FF4D1C' : isVongAmApparel ? '#FF6B7D' : colors.printAccent,
                   }}
                 >

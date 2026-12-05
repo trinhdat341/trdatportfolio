@@ -1126,33 +1126,62 @@ export function CollateralSurfaceMockups({
             </div>
           </div>
 
-          {/* Center-Right Crimson Vinyl Center Label Left Exposed Arc (Nhãn tâm đĩa than) */}
-          <div
+          {/* Center-Right Crimson Vinyl Center Label Left Exposed Arc (Nhãn tâm đĩa than — chữ cong đồng tâm nằm gọn ngoài vòng dập nổi tâm đĩa) */}
+          <svg
             aria-hidden="true"
-            className="pointer-events-none absolute flex flex-col items-end justify-between rounded-l-full py-[1.6cqw] pr-[1.55cqw] pl-[1.3cqw] text-right"
+            viewBox="0 0 216 216"
+            className="pointer-events-none absolute overflow-hidden"
             style={{
-              left: '66.4%',
-              top: '38.2%',
-              width: '10.6%',
-              height: '24.0%',
-              color: '#F8FAFC',
+              left: '66.0%',
+              top: '38.17%',
+              width: '18.0%',
+              height: '24.11%',
             }}
           >
-            <div className="font-shell-mono font-bold leading-none" style={{ fontSize: '0.52cqw' }}>
-              MẶT A
-            </div>
-            <div className="space-y-[0.22cqw]">
-              <div className="font-bold leading-none" style={{ fontFamily: project.artisticFontFamily, fontSize: '0.88cqw' }}>
-                {project.brandName}
-              </div>
-              <div className="font-shell-mono opacity-90" style={{ fontSize: '0.44cqw' }}>
-                33⅓ RPM · VA-014
-              </div>
-            </div>
-            <div className="font-shell-mono font-bold leading-none" style={{ fontSize: '0.48cqw' }}>
-              500 BẢN
-            </div>
-          </div>
+            <defs>
+              <clipPath id="va-stationery-vinyl-clip">
+                <rect x="0" y="0" width="135" height="216" />
+              </clipPath>
+              <path id="va-stationery-arc-inner" d="M 86.9 153.3 A 50 50 0 0 1 86.9 62.7" />
+              <path id="va-stationery-arc-title" d="M 71.4 166.5 A 69 69 0 0 1 71.4 49.5" />
+              <path id="va-stationery-arc-outer" d="M 48.2 179.2 A 93 93 0 0 1 48.2 36.8" />
+            </defs>
+
+            <g clipPath="url(#va-stationery-vinyl-clip)" fill="#F8FAFC">
+              <text
+                className="font-shell-mono font-semibold"
+                fontSize="6.4"
+                letterSpacing="1.1"
+                opacity="0.92"
+              >
+                <textPath href="#va-stationery-arc-inner" startOffset="50%" textAnchor="middle">
+                  MẶT A · 33⅓ RPM · VA-014
+                </textPath>
+              </text>
+
+              <text
+                className="font-bold"
+                fontSize="16"
+                letterSpacing="1.3"
+                style={{ fontFamily: project.artisticFontFamily }}
+              >
+                <textPath href="#va-stationery-arc-title" startOffset="50%" textAnchor="middle">
+                  {project.brandName}
+                </textPath>
+              </text>
+
+              <text
+                className="font-shell-mono font-semibold"
+                fontSize="5.8"
+                letterSpacing="1.2"
+                opacity="0.86"
+              >
+                <textPath href="#va-stationery-arc-outer" startOffset="50%" textAnchor="middle">
+                  500 BẢN · 180G VINYL
+                </textPath>
+              </text>
+            </g>
+          </svg>
 
           {/* Far-Right Archival Cardboard Slipcase Sleeve (Vỏ trượt lưu trữ) */}
           <div

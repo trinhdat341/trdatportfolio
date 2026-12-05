@@ -505,131 +505,128 @@ function renderBannerArtwork(project: CaseStudy, imagePath: string) {
       );
 
     /* ------------------------------------------------------------------------
-       4. KHỐI 09 — Grommeted Brutalist Mesh Banner on Steel Truss
-       Safe printable area inside grommets on 1376x768: x=222..1154 (932), y=172..576 (404)
+       4. KHỐI 09 — Vertical Architectural Monolith Standee in Concrete Gallery
+       Exact inner bezel bounds on 1376x768: x=585..793 (208), y=98..679 (581)
        ------------------------------------------------------------------------ */
     case 'khoi-09':
       return (
         <BannerPhotoStage
           project={project}
           imagePath={imagePath}
-          imageAlt={`Banner thực tế bạt lưới công trình căng khung thép trên tường bê tông ${project.brandName}`}
+          imageAlt={`Standee đứng kiến trúc khung nhôm đen tại sảnh showroom bê tông ${project.brandName}`}
         >
           <div
-            className="absolute overflow-hidden"
+            className="absolute overflow-hidden bg-[#181A1E]"
             style={{
-              left: '222px',
-              top: '172px',
-              width: '932px',
-              height: '404px',
-              boxShadow: 'inset 0 6px 16px rgba(0,0,0,0.18), inset 0 -4px 12px rgba(0,0,0,0.12)',
+              left: '585px',
+              top: '98px',
+              width: '208px',
+              height: '581px',
+              boxShadow: 'inset 2px 3px 8px rgba(0,0,0,0.42), inset -2px -2px 6px rgba(0,0,0,0.22)',
             }}
           >
-            {/* Architectural 12-col modular mesh grid */}
-            <div className="relative grid h-full w-full grid-cols-12 grid-rows-6 border-2 border-[#141518]">
-              {/* Top left safety-yellow industrial index block */}
-              <div className="col-span-4 row-span-4 flex flex-col justify-between border-b-2 border-r-2 border-[#141518] bg-[#FACC15] p-[22px] text-[#141518]">
-                <div className="flex items-center justify-between">
+            <div className="relative flex h-full w-full flex-col justify-between border border-[#141518]">
+              {/* Zone 1: Industrial Signal-Yellow Header + Authentic KHỐI 09 Logo */}
+              <div className="border-b-2 border-[#141518] bg-[#FACC15] px-[15px] py-[14px] text-[#141518]">
+                <div className="flex items-center justify-between border-b border-[#141518]/25 pb-[6px] font-shell-mono text-[8px] font-extrabold tracking-[0.12em]">
+                  <span>K09-A</span>
+                  <span>2700K · CRI 96+</span>
+                </div>
+
+                <div className="mt-[10px] flex items-center justify-between gap-[8px]">
+                  <div
+                    className="font-extrabold uppercase leading-[1.12] whitespace-nowrap"
+                    style={{
+                      fontFamily: project.artisticFontFamily,
+                      fontSize: '36px',
+                      letterSpacing: '0.02em',
+                    }}
+                  >
+                    KHỐI 09
+                  </div>
                   <ProjectLogo
                     projectId="khoi-09"
                     inkColor="#141518"
                     accentColor="#141518"
                     surfaceColor="#FACC15"
                     decorative
-                    className="h-[48px] w-[48px]"
+                    className="h-[30px] w-[30px] shrink-0"
                   />
-                  <span className="font-shell-mono text-[12px] font-extrabold">
-                    K09-A
-                  </span>
                 </div>
 
-                <div>
-                  <div className="font-shell-mono text-[10.5px] font-bold">
-                    CHIẾU SÁNG KIẾN TRÚC
-                  </div>
-                  <div
-                    className="mt-[4px] font-bold uppercase leading-[0.88] whitespace-nowrap"
-                    style={{
-                      fontFamily: project.artisticFontFamily,
-                      fontSize: '58px',
-                    }}
-                  >
-                    KHỐI 09
-                  </div>
+                <div className="mt-[4px] font-shell-mono text-[7px] font-bold tracking-[0.1em]">
+                  CHIẾU SÁNG KIẾN TRÚC · ĐÀ NẴNG
                 </div>
               </div>
 
-              {/* Center dark architectural studio title */}
-              <div className="col-span-5 row-span-4 flex flex-col justify-between border-b-2 border-r-2 border-[#141518] bg-[#1C1E22] p-[22px] text-[#F4F4F6]">
-                <div className="font-shell-mono text-[10.5px] font-bold text-[#FACC15]">
-                  BÊ TÔNG ĐÚC NGUYÊN KHỐI · ĐÀ NẴNG
+              {/* Zone 2: Isometric Cantilevered Concrete Lamp Blueprint + Display Headline */}
+              <div className="relative flex flex-1 flex-col justify-between overflow-hidden border-b-2 border-[#141518] bg-[#16181C] px-[15px] py-[14px] text-[#F4F4F6]">
+                <div className="font-shell-mono text-[7.5px] font-bold tracking-[0.12em] text-[#FACC15]">
+                  BÊ TÔNG ĐÚC NGUYÊN KHỐI
+                </div>
+
+                {/* Centered Architectural CAD Blueprint Diagram */}
+                <div className="my-auto py-[6px]">
+                  <svg viewBox="0 0 180 218" className="h-[224px] w-full" aria-hidden="true">
+                    {[36, 72, 108, 144].map((x) => (
+                      <line key={x} x1={x} y1="0" x2={x} y2="218" stroke="rgba(244,244,246,0.08)" strokeWidth="0.9" />
+                    ))}
+                    {[44, 88, 132, 176].map((y) => (
+                      <line key={y} x1="0" y1={y} x2="180" y2={y} stroke="rgba(244,244,246,0.08)" strokeWidth="0.9" />
+                    ))}
+                    {/* 45-degree yellow architectural beam cone */}
+                    <polygon points="104,68 180,154 180,218 46,218" fill="#FACC15" fillOpacity="0.90" />
+                    {/* Isometric concrete lamp CAD wireframe */}
+                    <g stroke="#F4F4F6" strokeWidth="1.6" fill="#181A1E">
+                      <polygon points="28,158 76,146 92,158 44,170" />
+                      <polygon points="28,158 44,170 44,186 28,174" />
+                      <polygon points="44,170 92,158 92,174 44,186" />
+                      <polygon points="46,60 60,57 60,160 46,163" />
+                      <polygon points="46,48 128,38 138,46 60,60" />
+                      <polygon points="60,60 138,46 138,62 60,76" />
+                    </g>
+                    <line x1="90" y1="70" x2="132" y2="62" stroke="#FACC15" strokeWidth="3.2" />
+                    <text x="10" y="20" fill="#FACC15" fontSize="9.5" fontWeight="700" fontFamily="monospace">
+                      CAD · ∠45°
+                    </text>
+                  </svg>
                 </div>
 
                 <div
-                  className="font-bold uppercase leading-[0.98]"
+                  className="font-bold uppercase leading-[1.06]"
                   style={{
                     fontFamily: project.artisticFontFamily,
-                    fontSize: '38px',
+                    fontSize: '25px',
+                    letterSpacing: '0.02em',
                   }}
                 >
-                  ÁNH SÁNG TẠC TỪ KHUÔN ĐÚC
+                  ÁNH SÁNG TẠC TỪ <span className="text-[#FACC15]">KHUÔN ĐÚC</span>
                 </div>
+              </div>
 
-                <div className="font-shell-mono flex items-center gap-[12px] text-[10.5px] text-[#C5C9D2]">
-                  <span>2700K</span>
-                  <span>·</span>
-                  <span>CRI 96+</span>
-                  <span>·</span>
+              {/* Zone 3: Crisp Architectural Specification & Showroom Footer */}
+              <div className="bg-[#F4F4F6] text-[#141518]">
+                <div className="flex items-center justify-between border-b-2 border-[#141518] px-[14px] py-[8px] font-shell-mono text-[7px] font-bold">
+                  <span>↔ 1200 MM · ∠ 45°</span>
                   <span>BẢO HÀNH 5 NĂM</span>
                 </div>
-              </div>
-
-              {/* Right Isometric Architectural Concrete Lamp CAD Blueprint Graphic */}
-              <div className="col-span-3 row-span-4 overflow-hidden border-b-2 border-[#141518] bg-[#141518]">
-                <svg viewBox="0 0 232 268" className="h-full w-full" aria-hidden="true">
-                  {[46, 92, 138, 184].map((x) => (
-                    <line key={x} x1={x} y1="0" x2={x} y2="268" stroke="rgba(244,244,246,0.08)" strokeWidth="0.9" />
-                  ))}
-                  {[54, 108, 162, 216].map((y) => (
-                    <line key={y} x1="0" y1={y} x2="232" y2={y} stroke="rgba(244,244,246,0.08)" strokeWidth="0.9" />
-                  ))}
-                  {/* 45-degree yellow architectural beam cone */}
-                  <polygon points="124,78 232,186 232,268 58,268" fill="#FACC15" fillOpacity="0.90" />
-                  {/* Isometric concrete lamp CAD wireframe */}
-                  <g stroke="#F4F4F6" strokeWidth="1.8" fill="#181A1E">
-                    <polygon points="40,192 96,178 114,192 58,206" />
-                    <polygon points="40,192 58,206 58,226 40,212" />
-                    <polygon points="58,206 114,192 114,212 58,226" />
-                    <polygon points="62,74 78,70 78,194 62,198" />
-                    <polygon points="62,60 156,48 168,58 78,74" />
-                    <polygon points="78,74 168,58 168,76 78,92" />
-                  </g>
-                  <line x1="112" y1="86" x2="162" y2="77" stroke="#FACC15" strokeWidth="3.6" />
-                  <text x="18" y="26" fill="#FACC15" fontSize="11" fontWeight="700" fontFamily="monospace">
-                    CAD · ∠45°
-                  </text>
-                </svg>
-              </div>
-
-              {/* Bottom full technical dimension bar */}
-              <div className="col-span-3 row-span-2 flex items-center justify-center border-r-2 border-[#141518] bg-[#141518] px-[14px] font-shell-mono text-[11.5px] font-bold text-[#FACC15]">
-                09 BẠCH ĐẰNG · ĐÀ NẴNG
-              </div>
-              <div className="col-span-6 row-span-2 flex items-center justify-between border-r-2 border-[#141518] bg-[#F4F4F6] px-[20px] font-shell-mono text-[11.5px] font-bold text-[#141518]">
-                <span>TẢI HỒ SƠ CAD / BIM</span>
-                <span>↔ 1200 MM · ∠ 45° BEAM</span>
-              </div>
-              <div className="col-span-3 row-span-2 flex items-center justify-center bg-[#FACC15] px-[14px] font-shell-mono text-[13px] font-extrabold text-[#141518]">
-                KHOI09.VN
+                <div className="grid grid-cols-2 font-shell-mono text-[7.5px] font-extrabold">
+                  <div className="border-r-2 border-[#141518] bg-[#141518] px-[12px] py-[9px] text-[#FACC15]">
+                    09 BẠCH ĐẰNG
+                  </div>
+                  <div className="bg-[#FACC15] px-[12px] py-[9px] text-right text-[#141518]">
+                    KHOI09.VN
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Subtle left daylight falloff matching natural window on left wall */}
+            {/* Subtle showroom track-light gradient matching concrete gallery ambient light */}
             <div
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(100deg, rgba(255,255,255,0.08) 0%, transparent 45%, rgba(0,0,0,0.12) 100%)',
+                  'linear-gradient(125deg, rgba(255,255,255,0.09) 0%, transparent 44%, rgba(0,0,0,0.14) 100%)',
               }}
             />
           </div>

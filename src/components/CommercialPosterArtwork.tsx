@@ -26,12 +26,12 @@ export function CommercialPosterArtwork({
   }, [poster.imagePath]);
 
   const isEn = lang === 'en';
-  const campaignName = isEn ? poster.campaignNameEn : poster.campaignName;
-  const tagline = isEn ? poster.taglineEn : poster.tagline;
-  const message = isEn ? poster.messageEn : poster.message;
-  const details = isEn ? poster.supportingDetailsEn : poster.supportingDetails;
-  const ctaLabel = isEn ? poster.ctaLabelEn : poster.ctaLabel;
-  const badgeText = isEn ? poster.badgeTextEn : poster.badgeText;
+  const campaignName = poster.campaignName;
+  const tagline = poster.tagline;
+  const message = poster.message;
+  const details = poster.supportingDetails;
+  const ctaLabel = poster.ctaLabel;
+  const badgeText = poster.badgeText;
   const imageAlt = isEn ? poster.imageAltEn : poster.imageAlt;
 
   const renderPhoto = (extraClassName = 'object-cover object-center') =>
@@ -63,8 +63,8 @@ export function CommercialPosterArtwork({
   // Photo + Staggered Slanted Display Type + Crisp White/Magenta Corner Strip
   // ============================================================================
   if (poster.discipline === 'fashion') {
-    const line1 = isEn ? 'BREAK THE' : 'BỨT PHÁ';
-    const line2 = isEn ? 'SPECTRUM' : 'SẮC MÀU';
+    const line1 = 'BỨT PHÁ';
+    const line2 = 'SẮC MÀU';
 
     return (
       <div
@@ -232,10 +232,10 @@ export function CommercialPosterArtwork({
   // + Combo Starburst Sticker + Multi-Color Bento Footer Strip (No CTA Button)
   // ============================================================================
   if (poster.discipline === 'food-beverage') {
-    const headlineLine1 = isEn ? 'POP THE' : 'BẬT VỊ';
-    const headlineLine2 = isEn ? 'FRESHNESS!' : 'TƯƠI VUI!';
-    const flavorLeft = isEn ? 'MANGO · PASSIONFRUIT' : 'XOÀI CÁT · CHANH DÂY';
-    const flavorRight = isEn ? 'STRAWBERRY · LIME' : 'DÂU TÂY · CHANH TƯƠI';
+    const headlineLine1 = 'BẬT VỊ';
+    const headlineLine2 = 'TƯƠI VUI!';
+    const flavorLeft = 'XOÀI CÁT · CHANH DÂY';
+    const flavorRight = 'DÂU TÂY · CHANH TƯƠI';
 
     return (
       <div
@@ -353,7 +353,7 @@ export function CommercialPosterArtwork({
               className="mt-[0.2cqw] font-bold uppercase text-white/95"
               style={{ fontSize: '1.45cqw' }}
             >
-              {isEn ? 'ALL DAY' : 'CẢ NGÀY'}
+              CẢ NGÀY
             </span>
           </div>
         </div>
@@ -389,8 +389,8 @@ export function CommercialPosterArtwork({
   // + Slanted Equalizer Strip + Split Orange Venue / Cyan Perforated Ticket Stub
   // ============================================================================
   if (poster.discipline === 'entertainment') {
-    const line1 = isEn ? 'ELECTRIC' : 'NHỊP ĐẬP';
-    const line2 = isEn ? 'PULSE 2026' : 'ÁNH SÁNG 2026';
+    const line1 = 'NHỊP ĐẬP';
+    const line2 = 'ÁNH SÁNG 2026';
 
     return (
       <div
@@ -530,8 +530,8 @@ export function CommercialPosterArtwork({
   // Architecture: High-Saturation Sunset-to-Turquoise Chromatic Poster
   // Flowing Fat Artistic Lobster Script + Sweeping Panorama + Coral-Gold Ledger
   // ============================================================================
-  const travelLine1 = isEn ? 'Awaken New' : 'Đánh Thức';
-  const travelLine2 = isEn ? 'Horizons' : 'Chân Trời Mới';
+  const travelLine1 = 'Đánh Thức';
+  const travelLine2 = 'Chân Trời Mới';
 
   return (
     <div
@@ -653,7 +653,7 @@ export function CommercialPosterArtwork({
         <div className="grid grid-cols-3 gap-[1.8cqw] rounded-[2cqw] border border-[#00F0FF]/45 bg-[#03045E]/88 px-[3cqw] py-[2cqw] backdrop-blur-md">
           <div>
             <div className="font-bold uppercase tracking-wider text-[#00F0FF]" style={{ fontSize: '1.62cqw' }}>
-              {isEn ? 'DEPARTURE' : 'KHỞI HÀNH'}
+              KHỞI HÀNH
             </div>
             <div className="mt-[0.35cqw] font-bold text-white" style={{ fontSize: '1.98cqw' }}>
               {details[0]}
@@ -661,7 +661,7 @@ export function CommercialPosterArtwork({
           </div>
           <div>
             <div className="font-bold uppercase tracking-wider text-[#FFE600]" style={{ fontSize: '1.62cqw' }}>
-              {isEn ? 'HIGHLIGHTS' : 'TRẢI NGHIỆM'}
+              TRẢI NGHIỆM
             </div>
             <div className="mt-[0.35cqw] font-bold text-white" style={{ fontSize: '1.98cqw' }}>
               {details[1]}
@@ -669,7 +669,7 @@ export function CommercialPosterArtwork({
           </div>
           <div>
             <div className="font-bold uppercase tracking-wider text-[#FF5E8E]" style={{ fontSize: '1.62cqw' }}>
-              {isEn ? 'PACKAGE' : 'TRỌN GÓI'}
+              TRỌN GÓI
             </div>
             <div className="mt-[0.35cqw] font-extrabold text-[#FFE600]" style={{ fontSize: '1.98cqw' }}>
               {details[2]}

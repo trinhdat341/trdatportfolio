@@ -1,39 +1,27 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Check, ChevronLeft, ChevronRight, X } from 'lucide-react';
-import {
-  COMMERCIAL_POSTERS,
-  CommercialPoster,
-  POSTER_FILTERS_I18N,
-  PosterDiscipline,
-} from '../data/posters';
+import { COMMERCIAL_POSTERS, CommercialPoster } from '../data/posters';
 import { UI_TEXT } from '../i18n/translations';
 import { Language } from '../utils/region';
 import { CommercialPosterArtwork } from './CommercialPosterArtwork';
-import { Tilt3DCard } from './Tilt3DCard';
 
 interface PostersShowcaseSectionProps {
   lang: Language;
 }
 
 export function PostersShowcaseSection({ lang }: PostersShowcaseSectionProps) {
-  const [activeDiscipline, setActiveDiscipline] = useState<PosterDiscipline>('all');
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [lightboxPosterId, setLightboxPosterId] = useState<string | null>(null);
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
 
   const isEn = lang === 'en';
   const t = UI_TEXT[lang].posters;
-  const filters = POSTER_FILTERS_I18N[lang];
 
-  const visiblePosters = useMemo(() => {
-    if (activeDiscipline === 'all') return COMMERCIAL_POSTERS;
-    return COMMERCIAL_POSTERS.filter((p) => p.discipline === activeDiscipline);
-  }, [activeDiscipline]);
-
-  const lightboxIndex = useMemo(
-    () => COMMERCIAL_POSTERS.findIndex((p) => p.id === lightboxPosterId),
-    [lightboxPosterId]
+  const activePoster = COMMERCIAL_POSTERS[activeIndex] ?? COMMERCIAL_POSTERS[0];
+  const lightboxIndex = COMMERCIAL_POSTERS.findIndex(
+    (p) => p.id === lightboxPosterId
   );
-
   const activeLightboxPoster: CommercialPoster | null =
     lightboxIndex >= 0 ? COMMERCIAL_POSTERS[lightboxIndex] : null;
 
@@ -46,10 +34,13 @@ export function PostersShowcaseSection({ lang }: PostersShowcaseSectionProps) {
       } else if (event.key === 'ArrowRight') {
         const nextIdx = (lightboxIndex + 1) % COMMERCIAL_POSTERS.length;
         setLightboxPosterId(COMMERCIAL_POSTERS[nextIdx].id);
+        setActiveIndex(nextIdx);
       } else if (event.key === 'ArrowLeft') {
         const prevIdx =
-          (lightboxIndex - 1 + COMMERCIAL_POSTERS.length) % COMMERCIAL_POSTERS.length;
+          (lightboxIndex - 1 + COMMERCIAL_POSTERS.length) %
+          COMMERCIAL_POSTERS.length;
         setLightboxPosterId(COMMERCIAL_POSTERS[prevIdx].id);
+        setActiveIndex(prevIdx);
       }
     };
 
@@ -72,14 +63,47 @@ export function PostersShowcaseSection({ lang }: PostersShowcaseSectionProps) {
     }
   };
 
+  const handlePrev = () => {
+    setActiveIndex(
+      (prev) => (prev - 1 + COMMERCIAL_POSTERS.length) % COMMERCIAL_POSTERS.length
+    );
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % COMMERCIAL_POSTERS.length);
+  };
+
+  const handlePosterClick = (idx: number, posterId: string) => {
+    if (idx === activeIndex) {
+      setLightboxPosterId(posterId);
+    } else {
+      setActiveIndex(idx);
+    }
+  };
+
+  // Spotlight determines which poster is visually largest:
+  // If hovering any poster, that hovered poster stands out above all 3 others.
+  // Otherwise, the centered active poster stands out at focal scale.
+  const spotlightIndex = hoveredIndex !== null ? hoveredIndex : activeIndex;
+
+  const activeDisciplineLabel = isEn
+    ? activePoster.disciplineLabelEn
+    : activePoster.disciplineLabel;
+  const activeCampaignName = isEn
+    ? activePoster.campaignNameEn
+    : activePoster.campaignName;
+  const activeFormatLabel = isEn
+    ? activePoster.formatLabelEn
+    : activePoster.formatLabel;
+
   return (
     <section
       id="posters"
       aria-labelledby="posters-heading"
-      className="scroll-mt-20 mx-auto max-w-[1280px] border-t border-white/10 px-6 py-14 lg:px-10 lg:py-20"
+      className="scroll-mt-20 border-t border-white/10 py-14 lg:py-20"
     >
-      {/* Editorial Section Header + Interactive Discipline Filter */}
-      <div className="flex flex-col gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between">
+      {/* Editorial Section Header + Direct Carousel Jump Tabs */}
+      <div className="mx-auto flex max-w-[1280px] flex-col gap-6 border-b border-white/10 px-6 pb-8 lg:flex-row lg:items-end lg:justify-between lg:px-10">
         <div>
           <p className="text-xs font-medium tracking-wide text-[#A1A6B0]">
             {t.eyebrow}
@@ -95,121 +119,202 @@ export function PostersShowcaseSection({ lang }: PostersShowcaseSectionProps) {
           </p>
         </div>
 
+        {/* Continuous Carousel Quick Navigation Selector */}
         <div
-          role="group"
+          role="tablist"
           aria-label={t.filterAria}
-          className="flex flex-wrap items-center gap-1.5 rounded-lg border border-white/12 bg-white/[0.05] p-1"
+          className="flex flex-wrap items-center gap-1.5 rounded-lg border border-white/12 bg-white/[0.04] p-1"
         >
-          {filters.map((filter) => {
-            const isActive = activeDiscipline === filter.id;
+          {COMMERCIAL_POSTERS.map((poster, idx) => {
+            const isActive = idx === activeIndex;
+            const shortDiscipline = isEn
+              ? poster.disciplineLabelEn.split('&')[0].trim()
+              : poster.disciplineLabel.split('&')[0].trim();
+
             return (
               <button
-                key={filter.id}
+                key={poster.id}
                 type="button"
-                aria-pressed={isActive}
-                onClick={() => setActiveDiscipline(filter.id)}
-                className={`rounded-md px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 ${
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveIndex(idx)}
+                className={`rounded-md px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 ${
                   isActive
                     ? 'bg-[#F5F4EF] text-[#111214]'
                     : 'text-[#A1A6B0] hover:text-[#F5F4EF]'
                 }`}
               >
-                {filter.label}
+                {poster.index} · {shortDiscipline}
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* 2-Column Vertical A2 Commercial Poster Gallery */}
+      {/* Continuous Horizontal Center-Focus Carousel Stage (No individual poster cards or frames) */}
       <div
-        data-testid="poster-gallery-grid"
-        className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-10"
+        data-testid="poster-carousel-stage"
+        className="relative mt-6 w-full overflow-hidden py-10 sm:py-12 [--slide-w:285px] sm:[--slide-w:360px] md:[--slide-w:410px] lg:[--slide-w:435px] xl:[--slide-w:460px]"
       >
-        {visiblePosters.map((poster) => {
-          const disciplineLabel = isEn
-            ? poster.disciplineLabelEn
-            : poster.disciplineLabel;
-          const campaignName = isEn ? poster.campaignNameEn : poster.campaignName;
-          const formatLabel = isEn ? poster.formatLabelEn : poster.formatLabel;
+        {/* Left & Right Carousel Navigation Arrows */}
+        <button
+          type="button"
+          onClick={handlePrev}
+          aria-label={t.prevPoster}
+          className="absolute left-3 top-1/2 z-40 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/55 text-[#F5F4EF] backdrop-blur-md cursor-pointer transition-all duration-200 hover:scale-105 hover:border-white/35 hover:bg-black/80 sm:left-6 lg:h-11 lg:w-11"
+        >
+          <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+        </button>
 
-          return (
-            <Tilt3DCard
-              key={poster.id}
-              as="article"
-              maxTilt={3.6}
-              perspective={1200}
-              hoverScale={1.01}
-              hoverLiftY={-4}
-              glareColor="rgba(255, 255, 255, 0.14)"
-              glareSize={560}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#14161B] shadow-[0_24px_54px_-22px_rgba(0,0,0,0.85)] transition-shadow duration-300 hover:border-white/25 hover:shadow-[0_32px_68px_-20px_rgba(0,0,0,0.95)]"
-            >
-              {/* Framed A2 Vertical Poster Print */}
-              <button
-                type="button"
-                onClick={() => setLightboxPosterId(poster.id)}
-                aria-label={`${t.inspectAriaPrefix} ${poster.brandName}`}
-                className="relative block w-full cursor-pointer overflow-hidden bg-[#0B0C0F] p-4 text-left sm:p-6 focus-visible:outline-2 focus-visible:outline-offset-[-4px]"
+        <button
+          type="button"
+          onClick={handleNext}
+          aria-label={t.nextPoster}
+          className="absolute right-3 top-1/2 z-40 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/55 text-[#F5F4EF] backdrop-blur-md cursor-pointer transition-all duration-200 hover:scale-105 hover:border-white/35 hover:bg-black/80 sm:right-6 lg:h-11 lg:w-11"
+        >
+          <ChevronRight className="h-5 w-5" aria-hidden="true" />
+        </button>
+
+        {/* Smooth Sliding Horizontal Flex Track (left-1/2 ensures exact stage centering) */}
+        <div
+          onMouseLeave={() => setHoveredIndex(null)}
+          className="relative left-1/2 flex w-max items-center will-change-transform transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+          style={{
+            transform: `translate3d(calc(var(--slide-w) * (${-0.5 - activeIndex})), 0, 0)`,
+          }}
+        >
+          {COMMERCIAL_POSTERS.map((poster, idx) => {
+            const isCentered = idx === activeIndex;
+            const isHovered = idx === hoveredIndex;
+            const isFocal = idx === spotlightIndex;
+
+            const scaleValue = isHovered
+              ? 1.07
+              : isFocal
+                ? 1.03
+                : 0.74;
+
+            const opacityClass = isFocal
+              ? 'opacity-100'
+              : 'opacity-55';
+
+            const zIndexClass = isHovered
+              ? 'z-30'
+              : isCentered
+                ? 'z-20'
+                : 'z-10';
+
+            return (
+              <div
+                key={poster.id}
+                style={{ width: 'var(--slide-w)' }}
+                className={`relative shrink-0 flex items-center justify-center ${zIndexClass}`}
               >
-                <div
-                  className="h-1 w-full rounded-t-sm"
-                  style={{ backgroundColor: poster.frameAccent }}
-                />
-                <div className="overflow-hidden shadow-[0_18px_42px_-12px_rgba(0,0,0,0.9)] ring-1 ring-white/12">
-                  <CommercialPosterArtwork poster={poster} lang={lang} />
-                </div>
-              </button>
-
-              {/* Clean Unboxed Exhibition Caption & Swatch Row */}
-              <div className="flex flex-1 flex-col justify-between border-t border-white/10 p-6 lg:p-7">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#A1A6B0]">
-                    <span className="font-shell-mono text-[#F5F4EF]">
-                      {poster.index}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span style={{ color: poster.frameAccent }}>
-                      {disciplineLabel}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span className="font-shell-mono">{formatLabel}</span>
+                <button
+                  type="button"
+                  onClick={() => handlePosterClick(idx, poster.id)}
+                  onMouseEnter={() => setHoveredIndex(idx)}
+                  aria-label={
+                    isCentered
+                      ? `${t.inspectAriaPrefix} ${poster.brandName}`
+                      : `${poster.index} · ${poster.brandName}`
+                  }
+                  aria-current={isCentered ? 'true' : undefined}
+                  style={{
+                    transform: `scale(${scaleValue})`,
+                  }}
+                  className={`group relative block w-full cursor-pointer text-left origin-center transition-[transform,opacity,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-4 ${opacityClass}`}
+                >
+                  <div
+                    className={`w-full overflow-hidden transition-shadow duration-500 ${
+                      isFocal
+                        ? 'shadow-[0_32px_72px_-14px_rgba(0,0,0,0.92)] ring-1 ring-white/20'
+                        : 'shadow-[0_14px_34px_-12px_rgba(0,0,0,0.75)] ring-1 ring-white/8'
+                    }`}
+                  >
+                    <CommercialPosterArtwork poster={poster} lang={lang} />
                   </div>
-
-                  <div className="mt-2.5 flex items-baseline justify-between gap-4">
-                    <span className="font-shell-mono text-xs font-medium text-[#B8BCC6]">
-                      {campaignName}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
-                  <div className="flex items-center gap-2.5">
-                    <div
-                      className="inline-flex items-center gap-1.5 rounded-md border border-white/12 bg-white/[0.04] p-1"
-                      aria-label={t.paletteAria}
-                    >
-                      {poster.swatches.map((sw) => (
-                        <button
-                          key={sw.hex}
-                          type="button"
-                          onClick={() => handleCopyHex(sw.hex)}
-                          title={`${isEn ? sw.nameEn : sw.name} (${sw.hex})`}
-                          aria-label={`${t.copyHexAria} ${sw.hex}`}
-                          className="h-4 w-4 cursor-pointer rounded-[3px] border border-white/25 transition-transform hover:scale-110"
-                          style={{ backgroundColor: sw.hex }}
-                        />
-                      ))}
-                    </div>
-                    <span className="font-shell-mono text-xs text-[#A1A6B0]">
-                      {copiedHex ? `${t.copied}: ${copiedHex}` : poster.typographySpec.split('·')[0].trim()}
-                    </span>
-                  </div>
-                </div>
+                </button>
               </div>
-            </Tilt3DCard>
-          );
-        })}
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Minimal Centered Editorial Metadata & Dot Navigation for Focused Poster */}
+      <div className="mx-auto mt-2 max-w-[760px] px-6 text-center">
+        <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-[#A1A6B0]">
+          <span className="font-shell-mono text-[#F5F4EF]">
+            {activePoster.index} / 04
+          </span>
+          <span aria-hidden="true">·</span>
+          <span style={{ color: activePoster.frameAccent }}>
+            {activeDisciplineLabel}
+          </span>
+          <span aria-hidden="true">·</span>
+          <span className="font-shell-mono">{activeFormatLabel}</span>
+        </div>
+
+        <div className="mt-2 flex flex-wrap items-baseline justify-center gap-x-2.5 gap-y-1">
+          <h3 className="font-shell-display text-lg font-bold tracking-tight text-[#F5F4EF] sm:text-xl">
+            {activePoster.brandName}
+          </h3>
+          <span aria-hidden="true" className="text-[#A1A6B0]">
+            —
+          </span>
+          <span className="font-shell-mono text-xs font-medium text-[#B8BCC6] sm:text-sm">
+            {activeCampaignName}
+          </span>
+        </div>
+
+        {/* Minimal Palette Swatches & Typeface Row */}
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+          <div
+            className="inline-flex items-center gap-1.5 rounded-md border border-white/12 bg-white/[0.04] p-1"
+            aria-label={t.paletteAria}
+          >
+            {activePoster.swatches.map((sw) => (
+              <button
+                key={sw.hex}
+                type="button"
+                onClick={() => handleCopyHex(sw.hex)}
+                title={`${isEn ? sw.nameEn : sw.name} (${sw.hex})`}
+                aria-label={`${t.copyHexAria} ${sw.hex}`}
+                className="h-4 w-4 cursor-pointer rounded-[3px] border border-white/25 transition-transform hover:scale-110"
+                style={{ backgroundColor: sw.hex }}
+              />
+            ))}
+          </div>
+          <span className="font-shell-mono text-xs text-[#A1A6B0]">
+            {copiedHex
+              ? `${t.copied}: ${copiedHex}`
+              : activePoster.typographySpec.split('·')[0].trim()}
+          </span>
+        </div>
+
+        {/* Minimal Carousel Progress Indicators */}
+        <div
+          className="mt-5 flex items-center justify-center gap-2"
+          aria-label={t.filterAria}
+        >
+          {COMMERCIAL_POSTERS.map((poster, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <button
+                key={poster.id}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                aria-label={`${poster.index} · ${poster.brandName}`}
+                aria-current={isActive ? 'true' : undefined}
+                className={`h-1.5 rounded-full cursor-pointer transition-all duration-300 ${
+                  isActive
+                    ? 'w-7 bg-[#F5F4EF]'
+                    : 'w-2 bg-white/25 hover:bg-white/50'
+                }`}
+              />
+            );
+          })}
+        </div>
       </div>
 
       {/* Fullscreen High-Resolution A2 Poster Lightbox Modal */}
@@ -354,6 +459,7 @@ export function PostersShowcaseSection({ lang }: PostersShowcaseSectionProps) {
                       (lightboxIndex - 1 + COMMERCIAL_POSTERS.length) %
                       COMMERCIAL_POSTERS.length;
                     setLightboxPosterId(COMMERCIAL_POSTERS[prevIdx].id);
+                    setActiveIndex(prevIdx);
                   }}
                   className="inline-flex items-center gap-1.5 rounded-md border border-white/15 px-3.5 py-2 text-xs font-semibold text-[#F5F4EF] cursor-pointer transition-colors hover:bg-white/10"
                 >
@@ -365,6 +471,7 @@ export function PostersShowcaseSection({ lang }: PostersShowcaseSectionProps) {
                   onClick={() => {
                     const nextIdx = (lightboxIndex + 1) % COMMERCIAL_POSTERS.length;
                     setLightboxPosterId(COMMERCIAL_POSTERS[nextIdx].id);
+                    setActiveIndex(nextIdx);
                   }}
                   className="inline-flex items-center gap-1.5 rounded-md bg-[#F5F4EF] px-3.5 py-2 text-xs font-semibold text-[#111214] cursor-pointer transition-opacity hover:opacity-90"
                 >

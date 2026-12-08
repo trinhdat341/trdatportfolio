@@ -13,6 +13,7 @@ import { HeroSection } from './components/HeroSection';
 import { CaseStudyCard } from './components/CaseStudyCard';
 import { CaseStudyDetail } from './components/CaseStudyDetail';
 import { AboutView } from './components/AboutView';
+import { PostersShowcaseSection } from './components/PostersShowcaseSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import {
@@ -155,7 +156,12 @@ export default function App() {
         ink: '#F7F7F5',
         accent: '#D9B36C',
         eyebrow: curtainText.portfolioEyebrow,
-        title: anchorId === 'case-studies' ? curtainText.sixProjectsTitle : curtainText.homeTitle,
+        title:
+          anchorId === 'case-studies'
+            ? curtainText.sixProjectsTitle
+            : anchorId === 'posters'
+              ? UI_TEXT[lang].posters.heading
+              : curtainText.homeTitle,
       },
       () => {
         setSelectedProjectId(null);
@@ -344,6 +350,9 @@ export default function App() {
                   ))}
                 </div>
               </section>
+
+              {/* Four A2 Commercial Advertising Posters Showcase */}
+              <PostersShowcaseSection lang={lang} />
             </>
           )}
         </div>

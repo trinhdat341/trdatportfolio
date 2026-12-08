@@ -85,6 +85,7 @@ export const UI_TEXT = {
       navAria: 'Điều hướng chính',
       mobileNavAria: 'Điều hướng di động',
       works: 'Tác phẩm',
+      posters: 'Poster',
       about: 'Giới thiệu',
       process: 'Quy trình',
       contact: 'Liên hệ',
@@ -126,6 +127,24 @@ export const UI_TEXT = {
       description:
         'Mỗi dự án được định hình bằng một kiểu chữ nghệ thuật riêng và cặp màu sắc tương phản đặc trưng, phản ánh đúng về câu chuyện thương hiệu.',
       filterAria: 'Lọc dự án theo lĩnh vực',
+    },
+    posters: {
+      eyebrow: 'Bộ sưu tập ấn phẩm quảng cáo · Khổ dọc A2 (420 × 594 mm)',
+      heading: 'Bốn poster chọn lọc đa lĩnh vực',
+      description:
+        'Bốn thiết kế poster quảng cáo thương mại độc lập thuộc 4 lĩnh vực khác nhau',
+      filterAria: 'Lọc poster theo lĩnh vực',
+      inspectAriaPrefix: 'Phóng to poster A2',
+      paletteAria: 'Bảng màu poster',
+      copyHexAria: 'Sao chép mã màu',
+      copied: 'Đã chép',
+      inspectCta: 'Phóng to khổ A2',
+      closeModalAria: 'Đóng cửa sổ xem poster',
+      layoutLabel: 'Ý tưởng bố cục & Xử lý hình ảnh',
+      typographyLabel: 'Hệ thống kiểu chữ:',
+      paletteHint: 'Bảng màu rực rỡ (nhấn để sao chép HEX)',
+      prevPoster: 'Poster trước',
+      nextPoster: 'Poster tiếp theo',
     },
     card: {
       openAriaPrefix: 'Mở hồ sơ dự án',
@@ -192,6 +211,7 @@ export const UI_TEXT = {
       copyright: '© 2026 Trịnh Tiến Đạt · Graphic Designer.',
       navAria: 'Liên kết chân trang',
       featuredLink: '7 Dự án tiêu biểu',
+      postersLink: '4 Poster quảng cáo A2',
     },
   },
   en: {
@@ -199,6 +219,7 @@ export const UI_TEXT = {
       navAria: 'Primary navigation',
       mobileNavAria: 'Mobile navigation',
       works: 'Works',
+      posters: 'Posters',
       about: 'About',
       process: 'Process',
       contact: 'Contact',
@@ -240,6 +261,24 @@ export const UI_TEXT = {
       description:
         'Each project is shaped by an expressive display typeface and a signature high-contrast palette, reflecting the true character of the brand.',
       filterAria: 'Filter projects by discipline',
+    },
+    posters: {
+      eyebrow: 'Commercial Advertising Collection · Vertical A2 (420 × 594 mm)',
+      heading: 'Four Selected Multi-Sector Posters',
+      description:
+        'Four standalone commercial advertising posters across four distinct industries',
+      filterAria: 'Filter posters by industry',
+      inspectAriaPrefix: 'Inspect A2 poster',
+      paletteAria: 'Poster color palette',
+      copyHexAria: 'Copy color code',
+      copied: 'Copied',
+      inspectCta: 'Inspect A2 Print',
+      closeModalAria: 'Close poster preview',
+      layoutLabel: 'Layout Architecture & Visual Direction',
+      typographyLabel: 'Typography Pairing:',
+      paletteHint: 'High-Saturation Palette (click to copy HEX)',
+      prevPoster: 'Previous Poster',
+      nextPoster: 'Next Poster',
     },
     card: {
       openAriaPrefix: 'Open case study',
@@ -306,6 +345,7 @@ export const UI_TEXT = {
       copyright: '© 2026 Trinh Tien Dat · Graphic Designer.',
       navAria: 'Footer links',
       featuredLink: '7 Featured Projects',
+      postersLink: '4 A2 Advertising Posters',
     },
   },
 } as const;

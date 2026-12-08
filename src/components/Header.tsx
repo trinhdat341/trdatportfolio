@@ -105,6 +105,13 @@ export function Header({
           </button>
           <button
             type="button"
+            onClick={() => onNavigateWorks('posters')}
+            className="whitespace-nowrap shrink-0 cursor-pointer py-1 transition-colors duration-150 hover:text-[#F5F4EF]"
+          >
+            {t.posters}
+          </button>
+          <button
+            type="button"
             onClick={() => onNavigateAbout()}
             className={`whitespace-nowrap shrink-0 cursor-pointer py-1 transition-colors duration-150 hover:text-[#F5F4EF] ${
               activePage === 'about'
@@ -162,6 +169,13 @@ export function Header({
               className="py-2 text-left text-base font-medium text-[#F5F4EF] cursor-pointer"
             >
               {t.works}
+            </button>
+            <button
+              type="button"
+              onClick={() => handleLinkClick(() => onNavigateWorks('posters'))}
+              className="py-2 text-left text-base font-medium text-[#F5F4EF] cursor-pointer"
+            >
+              {t.posters}
             </button>
             <button
               type="button"

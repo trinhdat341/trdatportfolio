@@ -32,6 +32,13 @@ export function Footer({
           >
             {t.featuredLink}
           </button>
+          <button
+            type="button"
+            onClick={() => onNavigateWorks('posters')}
+            className="whitespace-nowrap shrink-0 cursor-pointer transition-colors hover:text-[#F5F4EF]"
+          >
+            {t.postersLink}
+          </button>
         </nav>
       </div>
     </footer>

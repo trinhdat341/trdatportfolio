@@ -586,12 +586,12 @@ export function CommercialPosterArtwork({
           </div>
         </div>
 
-        <div className="mt-[2.0cqw] flex flex-col items-center gap-[0.8cqw] text-center">
+        <div className="mt-[1.6cqw] flex flex-col items-center gap-[0.5cqw] text-center">
           <div
-            className="leading-[1.3] text-white"
+            className="whitespace-nowrap leading-[1.26] text-white"
             style={{
               fontFamily: "'Lobster', cursive",
-              fontSize: '8.4cqw',
+              fontSize: '10.0cqw',
               letterSpacing: '0.01em',
               textShadow: '0 0.55cqw 1.6cqw rgba(3, 4, 94, 0.52)',
             }}
@@ -599,10 +599,10 @@ export function CommercialPosterArtwork({
             {travelLine1}
           </div>
           <div
-            className="leading-[1.32] text-[#FFE600]"
+            className="whitespace-nowrap leading-[1.28] text-[#FFE600]"
             style={{
               fontFamily: "'Lobster', cursive",
-              fontSize: '9.4cqw',
+              fontSize: '11.2cqw',
               letterSpacing: '0.01em',
               textShadow: '0 0.55cqw 0 #9B0B43, 0 1cqw 2.4cqw rgba(3, 4, 94, 0.65)',
             }}
@@ -611,7 +611,7 @@ export function CommercialPosterArtwork({
           </div>
         </div>
 
-        <div className="mt-[1.4cqw] flex justify-center">
+        <div className="mt-[1.1cqw] flex justify-center">
           <span
             className="rounded-md bg-[#03045E]/82 px-[2.6cqw] py-[0.75cqw] font-bold tracking-[0.06em] text-[#72EFDD]"
             style={{ fontSize: '2.1cqw' }}

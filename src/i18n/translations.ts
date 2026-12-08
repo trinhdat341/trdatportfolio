@@ -130,7 +130,7 @@ export const UI_TEXT = {
     },
     posters: {
       eyebrow: 'Bộ sưu tập ấn phẩm quảng cáo · Khổ dọc A2 (420 × 594 mm)',
-      heading: 'Bốn poster chọn lọc đa lĩnh vực',
+      heading: 'Tuyển chọn bốn thiết kế poster tiêu biểu',
       description:
         'Bốn thiết kế poster quảng cáo thương mại độc lập thuộc 4 lĩnh vực khác nhau',
       filterAria: 'Lọc poster theo lĩnh vực',
@@ -264,7 +264,7 @@ export const UI_TEXT = {
     },
     posters: {
       eyebrow: 'Commercial Advertising Collection · Vertical A2 (420 × 594 mm)',
-      heading: 'Four Selected Multi-Sector Posters',
+      heading: 'Selected Four Signature Poster Designs',
       description:
         'Four standalone commercial advertising posters across four distinct industries',
       filterAria: 'Filter posters by industry',

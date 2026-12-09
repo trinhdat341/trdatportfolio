@@ -130,9 +130,9 @@ export const UI_TEXT = {
     },
     posters: {
       eyebrow: 'Bộ sưu tập ấn phẩm quảng cáo · Khổ dọc A2 (420 × 594 mm)',
-      heading: 'Tuyển chọn bốn thiết kế poster tiêu biểu',
+      heading: 'Tuyển chọn sáu thiết kế poster tiêu biểu',
       description:
-        'Bốn thiết kế poster quảng cáo thương mại độc lập thuộc 4 lĩnh vực khác nhau',
+        'Sáu thiết kế poster quảng cáo thương mại độc lập thuộc 6 lĩnh vực khác nhau',
       filterAria: 'Lọc poster theo lĩnh vực',
       inspectAriaPrefix: 'Phóng to poster A2',
       paletteAria: 'Bảng màu poster',
@@ -211,7 +211,7 @@ export const UI_TEXT = {
       copyright: '© 2026 Trịnh Tiến Đạt · Graphic Designer.',
       navAria: 'Liên kết chân trang',
       featuredLink: '7 Dự án tiêu biểu',
-      postersLink: '4 Poster quảng cáo A2',
+      postersLink: '6 Poster quảng cáo A2',
     },
   },
   en: {
@@ -264,9 +264,9 @@ export const UI_TEXT = {
     },
     posters: {
       eyebrow: 'Commercial Advertising Collection · Vertical A2 (420 × 594 mm)',
-      heading: 'Selected Four Signature Poster Designs',
+      heading: 'Selected Six Signature Poster Designs',
       description:
-        'Four standalone commercial advertising posters across four distinct industries',
+        'Six standalone commercial advertising posters across six distinct industries',
       filterAria: 'Filter posters by industry',
       inspectAriaPrefix: 'Inspect A2 poster',
       paletteAria: 'Poster color palette',
@@ -345,7 +345,7 @@ export const UI_TEXT = {
       copyright: '© 2026 Trinh Tien Dat · Graphic Designer.',
       navAria: 'Footer links',
       featuredLink: '7 Featured Projects',
-      postersLink: '4 A2 Advertising Posters',
+      postersLink: '6 A2 Advertising Posters',
     },
   },
 } as const;

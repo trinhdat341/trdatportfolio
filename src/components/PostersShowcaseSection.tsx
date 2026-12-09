@@ -245,7 +245,7 @@ export function PostersShowcaseSection({ lang }: PostersShowcaseSectionProps) {
       <div className="mx-auto mt-2 max-w-[760px] px-6 text-center">
         <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-[#A1A6B0]">
           <span className="font-shell-mono text-[#F5F4EF]">
-            {activePoster.index} / 04
+            {activePoster.index} / {String(COMMERCIAL_POSTERS.length).padStart(2, '0')}
           </span>
           <span aria-hidden="true">·</span>
           <span style={{ color: activePoster.frameAccent }}>
@@ -352,7 +352,8 @@ export function PostersShowcaseSection({ lang }: PostersShowcaseSectionProps) {
               <div>
                 <div className="flex flex-wrap items-center gap-2 pr-12 text-xs font-medium text-[#A1A6B0]">
                   <span className="font-shell-mono text-[#F5F4EF]">
-                    POSTER {activeLightboxPoster.index} / 04
+                    POSTER {activeLightboxPoster.index} /{' '}
+                    {String(COMMERCIAL_POSTERS.length).padStart(2, '0')}
                   </span>
                   <span aria-hidden="true">·</span>
                   <span style={{ color: activeLightboxPoster.frameAccent }}>

@@ -129,11 +129,74 @@
   animation: page-curtain-reveal 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Kinetic poster decorative motion (GPU-composited) */
+@keyframes poster-float-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) rotate(-2deg);
+  }
+}
+
+@keyframes poster-float-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(3deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotate(1deg);
+  }
+}
+
+@keyframes poster-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes poster-ticker-scroll {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.poster-kinetic-float-a {
+  animation: poster-float-a 3.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.poster-kinetic-float-b {
+  animation: poster-float-b 3.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.poster-kinetic-spin {
+  animation: poster-spin-slow 24s linear infinite;
+  will-change: transform;
+}
+
+.poster-kinetic-ticker {
+  display: flex;
+  width: max-content;
+  animation: poster-ticker-scroll 14s linear infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-page-enter,
   .curtain-entering,
-  .curtain-exiting {
+  .curtain-exiting,
+  .poster-kinetic-float-a,
+  .poster-kinetic-float-b,
+  .poster-kinetic-spin,
+  .poster-kinetic-ticker {
     animation: none;
   }
 }

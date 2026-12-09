@@ -5,7 +5,9 @@ export type PosterDiscipline =
   | 'fashion'
   | 'food-beverage'
   | 'entertainment'
-  | 'travel';
+  | 'travel'
+  | 'esports'
+  | 'ecommerce';
 
 export interface PosterSwatch {
   name: string;
@@ -251,6 +253,108 @@ export const COMMERCIAL_POSTERS: CommercialPoster[] = [
       { name: 'Xanh Đại Dương', nameEn: 'Deep Ocean Navy', hex: '#03045E' },
     ],
   },
+  {
+    id: 'esports-spark-arena',
+    index: '05',
+    discipline: 'esports',
+    disciplineLabel: 'Esports & Gaming',
+    disciplineLabelEn: 'Esports & Gaming',
+    brandName: 'SPARK ARENA 26',
+    campaignName: 'ĐẠI HỘI GAMING ĐA SẮC',
+    campaignNameEn: 'ALL-STAR GAMING CARNIVAL',
+    headline: 'BÙNG NỔ ĐẤU TRƯỜNG SẮC MÀU',
+    headlineEn: 'LEVEL UP THE COLOR ARENA',
+    tagline: '4 Tựa Game Đỉnh Cao · Sân Khấu Sắc Màu · Tổng Giải 200 Triệu',
+    taglineEn: '4 Flagship Titles · Pop Color Stage · 200M VND Prize Pool',
+    message:
+      'Đắm mình trong bầu không khí thi đấu tươi vui bùng nổ, giao lưu cùng streamer hàng đầu và trải nghiệm dàn gear đa sắc tại lễ hội Esports rực rỡ nhất năm.',
+    messageEn:
+      'Dive into an upbeat, high-energy esports festival uniting colorful pro-gear showcases, top community streamers, and joyful live arena finals.',
+    supportingDetails: [
+      '22 – 23.08.2026',
+      'Nhà Thi Đấu Phú Thọ · TP.HCM',
+      'Tổng giải thưởng 200 Triệu',
+    ],
+    supportingDetailsEn: [
+      '22 – 23 Aug 2026',
+      'Phu Tho Indoor Arena · HCMC',
+      '200M VND Prize Pool',
+    ],
+    ctaLabel: 'ĐĂNG KÝ THI ĐẤU',
+    ctaLabelEn: 'JOIN TOURNAMENT',
+    badgeText: 'SEASON 26 · LIVE',
+    badgeTextEn: 'SEASON 26 · LIVE',
+    formatLabel: 'Khổ dọc A2 · 420 × 594 mm',
+    formatLabelEn: 'A2 Vertical · 420 × 594 mm',
+    layoutNotes:
+      'Bố cục toàn tràn viền (full-bleed) hiện đại rực rỡ: ảnh dàn thiết bị gaming lơ lửng chiếm trọn mặt poster kết hợp tiêu đề Unbounded tách khối rõ dấu, tem giải thưởng 200 triệu nổi bật và các thẻ HUD thông tin giải đấu đặt mở trực tiếp ở góc dưới.',
+    layoutNotesEn:
+      'Vibrant full-bleed edge-to-edge Esports composition: levitating multi-color gaming hardware spans the entire poster beneath stacked Unbounded headlines, a floating 200M prize tag, and open lower HUD event chips without a boxed footer strip.',
+    typographySpec: 'Unbounded ExtraBold · Bricolage Grotesque · Plus Jakarta Sans',
+    imagePath: './src/assets/images/poster_v5_esports_arena_1796786509222.jpg',
+    imageAlt:
+      'Bộ thiết bị gaming gồm bàn phím cơ trong suốt hồng xanh, tay cầm ánh kim và tai nghe phát sáng lơ lửng trên bục đa sắc cùng pháo giấy tại đấu trường Esports cho poster SPARK ARENA 26',
+    imageAltEn:
+      'Floating iridescent pro controller, pastel-mint and hot-pink translucent mechanical keyboard, and glowing cyan headset over a multi-color esports confetti podium for SPARK ARENA 26',
+    frameAccent: '#00FFA3',
+    swatches: [
+      { name: 'Tím Điện Tử', nameEn: 'Electric Violet', hex: '#7A1FFF' },
+      { name: 'Xanh Bạc Hà Neon', nameEn: 'Cyber Mint', hex: '#00FFA3' },
+      { name: 'Hồng Arcade', nameEn: 'Arcade Berry', hex: '#FF2A85' },
+      { name: 'Vàng Chiến Thắng', nameEn: 'Trophy Gold', hex: '#FFE600' },
+    ],
+  },
+  {
+    id: 'ecommerce-novamall',
+    index: '06',
+    discipline: 'ecommerce',
+    disciplineLabel: 'Thương mại điện tử',
+    disciplineLabelEn: 'E-Commerce',
+    brandName: 'NOVAMALL',
+    campaignName: '12.12 MEGA DROP',
+    campaignNameEn: '12.12 MEGA DROP',
+    headline: 'SĂN SALE SIÊU ĐẬM',
+    headlineEn: '12.12 MEGA DROP',
+    tagline: 'Hàng Chính Hãng 100% · Deal Chớp Nhoáng Mỗi Giờ',
+    taglineEn: '100% Official Mall · Hourly Flash Drops',
+    message:
+      'Quy tụ hàng ngàn sản phẩm công nghệ, thời trang và phong cách sống giảm đến 50% cùng bộ sưu tập voucher hoàn tiền mỗi ngày.',
+    messageEn:
+      'Featuring thousands of flagship tech, fashion, and lifestyle essentials at up to 50% off with hourly flash vouchers and zero-fee shipping.',
+    supportingDetails: [
+      'MÃ: NOVA1212',
+      'Freeship 0Đ Toàn Quốc',
+      'Trả Góp 0% · Đổi Trả 15 Ngày',
+    ],
+    supportingDetailsEn: [
+      'CODE: NOVA1212',
+      'Free Nationwide Shipping',
+      '0% Installment · 15-Day Return',
+    ],
+    ctaLabel: 'SĂN DEAL NGAY',
+    ctaLabelEn: 'SHOP THE DROP',
+    badgeText: 'FLASH 00:12:45',
+    badgeTextEn: 'FLASH 00:12:45',
+    formatLabel: 'Khổ dọc A2 · 420 × 594 mm',
+    formatLabelEn: 'A2 Vertical · 420 × 594 mm',
+    layoutNotes:
+      'Bố cục Bento UI & Voucher chuyển động đa sắc bùng nổ: nền chuyển sắc Xanh Coban – Hồng San Hô – Cam Rực cùng dải tia tốc độ, hộp quà bung phụ kiện thời trang – công nghệ bay nổi, dải băng chạy chữ Flash Sale liên tục và thẻ vé xé NOVA1212.',
+    layoutNotesEn:
+      'Hyper-vibrant kinetic Bento UI & perforated voucher layout: electric cobalt-magenta-orange speed gradient backdrop, bursting 3D fashion-tech parcel photography, continuous diagonal Flash Sale ticker ribbon, and notched NOVA1212 discount ticket.',
+    typographySpec: 'Unbounded ExtraBold · Bricolage Grotesque · Plus Jakarta Sans',
+    imagePath: './src/assets/images/poster_v9_ecommerce_kinetic_1796787549425.jpg',
+    imageAlt:
+      'Hộp quà đỏ san hô ánh kim nổ tung trên nền vệt sáng tốc độ đa sắc xanh dương, hồng magenta và cam, bắn ra điện thoại phát sáng, tai nghe, giày sneaker cam trắng, kính râm và túi xách xanh cho poster NOVAMALL',
+    imageAltEn:
+      'Exploding glossy coral-gold parcel box over electric blue, hot magenta, and orange speed streaks launching an iridescent smartphone, wireless headphones, orange-white sneakers, sunglasses, and cobalt mini bag for NOVAMALL',
+    frameAccent: '#FF1E56',
+    swatches: [
+      { name: 'Đỏ San Hô Neon', nameEn: 'Neon Coral', hex: '#FF1E56' },
+      { name: 'Xanh Coban Điện', nameEn: 'Electric Cobalt', hex: '#0055FF' },
+      { name: 'Xanh Cyan Tốc Độ', nameEn: 'Velocity Cyan', hex: '#00E5FF' },
+      { name: 'Vàng Rực Flash', nameEn: 'Solar Flash Gold', hex: '#FFE600' },
+    ],
+  },
 ];
 
 export const POSTER_FILTERS_I18N: Record<
@@ -258,17 +362,21 @@ export const POSTER_FILTERS_I18N: Record<
   Array<{ id: PosterDiscipline; label: string }>
 > = {
   vi: [
-    { id: 'all', label: 'Tất cả (04)' },
+    { id: 'all', label: 'Tất cả (06)' },
     { id: 'fashion', label: 'Thời trang' },
     { id: 'food-beverage', label: 'Ẩm thực' },
     { id: 'entertainment', label: 'Giải trí & Sự kiện' },
     { id: 'travel', label: 'Du lịch' },
+    { id: 'esports', label: 'Esports & Gaming' },
+    { id: 'ecommerce', label: 'Thương mại điện tử' },
   ],
   en: [
-    { id: 'all', label: 'All (04)' },
+    { id: 'all', label: 'All (06)' },
     { id: 'fashion', label: 'Fashion' },
     { id: 'food-beverage', label: 'Food & Drink' },
     { id: 'entertainment', label: 'Entertainment' },
     { id: 'travel', label: 'Travel' },
+    { id: 'esports', label: 'Esports & Gaming' },
+    { id: 'ecommerce', label: 'E-Commerce' },
   ],
 };

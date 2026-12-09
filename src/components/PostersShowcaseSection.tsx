@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { MouseEvent as ReactMouseEvent, useEffect, useState } from 'react';
 import { Check, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { COMMERCIAL_POSTERS, CommercialPoster } from '../data/posters';
 import { UI_TEXT } from '../i18n/translations';
@@ -12,6 +12,9 @@ interface PostersShowcaseSectionProps {
 export function PostersShowcaseSection({ lang }: PostersShowcaseSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [tilt, setTilt] = useState<{ idx: number; x: number; y: number } | null>(
+    null
+  );
   const [lightboxPosterId, setLightboxPosterId] = useState<string | null>(null);
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
 
@@ -78,13 +81,35 @@ export function PostersShowcaseSection({ lang }: PostersShowcaseSectionProps) {
       setLightboxPosterId(posterId);
     } else {
       setActiveIndex(idx);
+      setTilt(null);
     }
   };
 
+  const handlePosterMouseMove = (
+    idx: number,
+    event: ReactMouseEvent<HTMLButtonElement>
+  ) => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const normX = Math.max(
+      -1,
+      Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1)
+    );
+    const normY = Math.max(
+      -1,
+      Math.min(1, ((event.clientY - rect.top) / rect.height) * 2 - 1)
+    );
+    setTilt({ idx, x: normX, y: normY });
+  };
+
   // Spotlight determines which poster is visually largest:
-  // If hovering any poster, that hovered poster stands out above all 3 others.
+  // If hovering any poster, that hovered poster stands out above all others.
   // Otherwise, the centered active poster stands out at focal scale.
   const spotlightIndex = hoveredIndex !== null ? hoveredIndex : activeIndex;
+  const spotlightPoster = COMMERCIAL_POSTERS[spotlightIndex] ?? activePoster;
 
   const activeDisciplineLabel = isEn
     ? activePoster.disciplineLabelEn
@@ -151,11 +176,32 @@ export function PostersShowcaseSection({ lang }: PostersShowcaseSectionProps) {
         </div>
       </div>
 
-      {/* Continuous Horizontal Center-Focus Carousel Stage (No individual poster cards or frames) */}
+      {/* Continuous Horizontal 3D Exhibition Arc Carousel Stage */}
       <div
         data-testid="poster-carousel-stage"
         className="relative mt-6 w-full overflow-hidden py-10 sm:py-12 [--slide-w:285px] sm:[--slide-w:360px] md:[--slide-w:410px] lg:[--slide-w:435px] xl:[--slide-w:460px]"
       >
+        {/* Subtle Exhibition Stage Glow synced to active/hovered poster */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+        >
+          <div
+            className="absolute left-1/2 top-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-[0.22] blur-[110px] transition-[background-color,opacity] duration-700 ease-out motion-reduce:transition-none sm:h-[500px] sm:w-[540px]"
+            style={{ backgroundColor: spotlightPoster.frameAccent }}
+          />
+        </div>
+
+        {/* Soft Exhibition Corridor Edge Vignettes (fade left & right stage borders cleanly) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-30 w-16 bg-gradient-to-r from-[#0B0C0F] via-[#0B0C0F]/75 to-transparent sm:w-28 md:w-36"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-30 w-16 bg-gradient-to-l from-[#0B0C0F] via-[#0B0C0F]/75 to-transparent sm:w-28 md:w-36"
+        />
+
         {/* Left & Right Carousel Navigation Arrows */}
         <button
           type="button"
@@ -175,34 +221,62 @@ export function PostersShowcaseSection({ lang }: PostersShowcaseSectionProps) {
           <ChevronRight className="h-5 w-5" aria-hidden="true" />
         </button>
 
-        {/* Smooth Sliding Horizontal Flex Track (left-1/2 ensures exact stage centering) */}
+        {/* Smooth Sliding Horizontal 3D Arc Flex Track (left-1/2 ensures exact stage centering) */}
         <div
-          onMouseLeave={() => setHoveredIndex(null)}
-          className="relative left-1/2 flex w-max items-center will-change-transform transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+          onMouseLeave={() => {
+            setHoveredIndex(null);
+            setTilt(null);
+          }}
+          className="relative left-1/2 z-10 flex w-max items-center will-change-transform transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
           style={{
             transform: `translate3d(calc(var(--slide-w) * (${-0.5 - activeIndex})), 0, 0)`,
           }}
         >
           {COMMERCIAL_POSTERS.map((poster, idx) => {
-            const isCentered = idx === activeIndex;
+            const offset = idx - activeIndex;
+            const absOffset = Math.abs(offset);
+            const isCentered = offset === 0;
             const isHovered = idx === hoveredIndex;
             const isFocal = idx === spotlightIndex;
+            const isTilting = isHovered && tilt?.idx === idx;
 
             const scaleValue = isHovered
               ? 1.07
               : isFocal
                 ? 1.03
-                : 0.74;
+                : absOffset === 1
+                  ? 0.78
+                  : 0.66;
 
-            const opacityClass = isFocal
-              ? 'opacity-100'
-              : 'opacity-55';
+            // Curved exhibition corridor: side posters angle inward toward the center
+            const arcRotateY = isHovered
+              ? 0
+              : offset < 0
+                ? absOffset === 1
+                  ? 20
+                  : 28
+                : offset > 0
+                  ? absOffset === 1
+                    ? -20
+                    : -28
+                  : 0;
+
+            const opacityBlurClass = isFocal
+              ? 'opacity-100 blur-0'
+              : absOffset === 1
+                ? 'opacity-65 blur-[0.4px]'
+                : 'opacity-35 blur-[1.4px]';
 
             const zIndexClass = isHovered
               ? 'z-30'
               : isCentered
                 ? 'z-20'
                 : 'z-10';
+
+            const tiltRotateX = isTilting ? (-tilt.y * 7.5).toFixed(2) : '0';
+            const tiltRotateY = isTilting ? (tilt.x * 9).toFixed(2) : '0';
+            const sheenX = isTilting ? ((tilt.x + 1) * 50).toFixed(1) : '50';
+            const sheenY = isTilting ? ((tilt.y + 1) * 50).toFixed(1) : '50';
 
             return (
               <div
@@ -214,6 +288,10 @@ export function PostersShowcaseSection({ lang }: PostersShowcaseSectionProps) {
                   type="button"
                   onClick={() => handlePosterClick(idx, poster.id)}
                   onMouseEnter={() => setHoveredIndex(idx)}
+                  onMouseMove={(e) => handlePosterMouseMove(idx, e)}
+                  onMouseLeave={() =>
+                    setTilt((curr) => (curr?.idx === idx ? null : curr))
+                  }
                   aria-label={
                     isCentered
                       ? `${t.inspectAriaPrefix} ${poster.brandName}`
@@ -221,18 +299,44 @@ export function PostersShowcaseSection({ lang }: PostersShowcaseSectionProps) {
                   }
                   aria-current={isCentered ? 'true' : undefined}
                   style={{
-                    transform: `scale(${scaleValue})`,
+                    transform: `perspective(1400px) rotateY(${arcRotateY}deg) scale(${scaleValue})`,
                   }}
-                  className={`group relative block w-full cursor-pointer text-left origin-center transition-[transform,opacity,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-4 ${opacityClass}`}
+                  className={`group relative block w-full cursor-pointer text-left origin-center transition-[transform,opacity,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-4 ${opacityBlurClass}`}
                 >
                   <div
-                    className={`w-full overflow-hidden transition-shadow duration-500 ${
-                      isFocal
-                        ? 'shadow-[0_32px_72px_-14px_rgba(0,0,0,0.92)] ring-1 ring-white/20'
-                        : 'shadow-[0_14px_34px_-12px_rgba(0,0,0,0.75)] ring-1 ring-white/8'
-                    }`}
+                    style={{
+                      transform: `perspective(1100px) rotateX(${tiltRotateX}deg) rotateY(${tiltRotateY}deg)`,
+                    }}
+                    className="will-change-transform transition-transform duration-200 ease-out motion-reduce:transition-none"
                   >
-                    <CommercialPosterArtwork poster={poster} lang={lang} />
+                    <div
+                      style={
+                        isFocal
+                          ? {
+                              boxShadow: `0 32px 72px -12px rgba(0,0,0,0.94), 0 0 60px -18px ${poster.frameAccent}60`,
+                            }
+                          : undefined
+                      }
+                      className={`relative w-full overflow-hidden transition-shadow duration-500 ${
+                        isFocal
+                          ? 'ring-1 ring-white/25'
+                          : 'shadow-[0_14px_34px_-12px_rgba(0,0,0,0.75)] ring-1 ring-white/8'
+                      }`}
+                    >
+                      <CommercialPosterArtwork poster={poster} lang={lang} />
+
+                      {/* Interactive Specular Light Sheen following cursor tilt */}
+                      <div
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute inset-0 z-20 transition-opacity duration-300 motion-reduce:hidden ${
+                          isTilting ? 'opacity-100' : 'opacity-0'
+                        }`}
+                        style={{
+                          background: `radial-gradient(circle 320px at ${sheenX}% ${sheenY}%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 40%, transparent 72%)`,
+                          mixBlendMode: 'soft-light',
+                        }}
+                      />
+                    </div>
                   </div>
                 </button>
               </div>
